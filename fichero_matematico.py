@@ -122,14 +122,16 @@ def my_GaussSeidel(A,b):
 
     return x2  
 
-#2.REGRESION LINEAL
 
-##VANDERMONDE
+
+# 2.REGRESION LINEAL
+
+## Vandermonde
 def Vandermonde(x, N, M): 
    
     return array( [  [ x[j]**i for i in range(N) ] for j in range(M) ] ) 
 
-##REGRESSION VANDERMONDE
+## Regression Vandermonde
 def regression_vandermonde(x, y, N): 
 
       M = len(x)
@@ -137,17 +139,17 @@ def regression_vandermonde(x, y, N):
      
       return solve( matmul(transpose(A), A ), matmul(transpose(A), y) ) 
 
-##POLINOMYAL
+## Polynomial
 def polynomial(w, x): 
 
    N = len(w)
    return sum(   w[k] * x**k for k in range(N) )
 
 
-#3.INTEGRACION NUMERICA 1D
+# 3.INTEGRACION NUMERICA 1D
 
 
 
-#4.INTERPOLACION 1D
-#5.DERIVACION NUMERICA 1D
-#6.ECUACION NO LINEAL
+# 4.INTERPOLACION 1D
+# 5.DERIVACION NUMERICA 1D
+# 6.ECUACION NO LINEAL

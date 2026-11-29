@@ -3,7 +3,7 @@ from matplotlib.widgets import Slider, Button, RadioButtons
 from numpy import linspace
 #1 MASAS
 def grafica_masas(ax, gauss, lu):
-    ax.clear() #limipia la grafica para q no se sobreponga con la anterior si hago un cambio 
+    ax.clear() #limpia la grafica para q no se sobreponga con la anterior si hago un cambio 
     tanques = ["Tanque 1", "Tanque 2", "Tanque 3"]
     ax.plot(tanques, gauss, "o", label="Gauss")  # dibuja masas por Gauss
     ax.plot(tanques, lu, "x", label="LU")  # dibuja masas por LU encima de la de gauss (se superponen
@@ -32,7 +32,7 @@ def grafica_sensor(ax, voltaje, presion, coeficintes):
 
 
 #3 ALTITUD
-def grafica_altitud()
+def grafica_altitud():
     ax.clear()
 
     ax.set_title("Reconstruccion de la trayectoria, altitud")
@@ -43,7 +43,7 @@ def grafica_altitud()
 
 
 #4 DENSIDAD
-def grafica_densidad()
+def grafica_densidad():
     ax.clear()
 
     ax.set_title("Estimación de la densidad atmosférica")
@@ -53,7 +53,7 @@ def grafica_densidad()
     ax.legend()
 
 #5 ACELERACION
-def grafica_aceleracion()
+def grafica_aceleracion():
     ax.clear()
 
     ax.set_title("Calculo de la aceleración estructural")
@@ -63,7 +63,7 @@ def grafica_aceleracion()
     ax.legend()
 
 #6 MACH 1
-def grafica_mach1()
+def grafica_mach1():
     ax.clear()
 
     ax.set_title("Instante crítico de Mach 1")
