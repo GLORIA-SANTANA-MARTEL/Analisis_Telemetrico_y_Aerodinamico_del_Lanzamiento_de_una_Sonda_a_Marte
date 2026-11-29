@@ -1,4 +1,3 @@
-
 # TEST GAUSS
 
 from numpy import array
