@@ -1,0 +1,209 @@
+import matplotlib.pyplot as plt
+from numpy import array
+
+
+# 1. GRÁFICA DE MASAS
+
+def grafica_masas(ax, gauss, lu):
+
+    # Limpiar el eje antes de representar los nuevos datos
+    ax.clear()
+
+    # Nombres de los tres tanques de propelente
+    tanques = ["Tanque 1", "Tanque 2", "Tanque 3"]
+
+    # Representar las masas obtenidas mediante Gauss y LU
+    ax.plot(tanques, gauss, "o-", label="Gauss")
+    ax.plot(tanques, lu, "x--", label="LU")
+
+    # Configurar tamaño, título y nombres de los ejes
+    ax.set_title("Balance de Masas de Propelente", fontsize=10)
+    ax.set_xlabel("Tanques de propelente", fontsize=9)
+    ax.set_ylabel("Masa [kg]", fontsize=9)
+    ax.tick_params(axis="both", labelsize=8)
+
+    # Establecer los límites del eje vertical
+    ax.set_ylim(0, 26000)
+
+    # Añadir cuadrícula y leyenda
+    ax.grid(True)
+    ax.set_axisbelow(True)
+    ax.legend(fontsize=8)
+
+
+
+# 2. GRÁFICA DE CALIBRACIÓN DEL SENSOR
+
+def grafica_sensor(ax, voltaje, presion, coeficientes):
+
+    # Limpiar el eje
+    ax.clear()
+
+    # Convertir las listas en arrays de NumPy
+    voltaje = array(voltaje)
+    presion = array(presion)
+
+    # Representar los datos experimentales
+    ax.plot(voltaje, presion, "o", label="Datos sensor")
+
+    # Representar la recta de calibración
+    if coeficientes is not None:
+
+        ajuste = coeficientes[0] * voltaje + coeficientes[1]
+
+        ax.plot(voltaje, ajuste, "-", label="Recta de calibración")
+
+    # Configurar título y ejes
+    ax.set_title("Calibración del Sensor de Presión Dinámica", fontsize=10)
+    ax.set_xlabel("Voltaje del sensor [V]", fontsize=9)
+    ax.set_ylabel("Presión dinámica [kPa]", fontsize=9)
+    ax.tick_params(axis="both", labelsize=8)
+
+    # Añadir cuadrícula y leyenda
+    ax.grid(True)
+    ax.set_axisbelow(True)
+    ax.legend(fontsize=8)
+
+
+
+# 3. GRÁFICA DE ALTITUD
+
+def grafica_altitud(ax, tiempo, altitud):
+
+    # Limpiar el eje antes de representar los nuevos datos
+    ax.clear()
+
+    # Representar la evolución de la altitud respecto al tiempo
+    ax.plot(tiempo, altitud, label="Altitud")
+
+    # Configurar título y nombres de los ejes
+    ax.set_title("Reconstrucción de la Trayectoria: Altitud", fontsize=10)
+    ax.set_xlabel("Tiempo [s]", fontsize=9)
+    ax.set_ylabel("Altitud [m]", fontsize=9)
+    ax.tick_params(axis="both", labelsize=8)
+
+    # Añadir cuadrícula y leyenda
+    ax.grid(True)
+    ax.set_axisbelow(True)
+    ax.legend(fontsize=8)
+
+
+
+# 4. GRÁFICA DE DENSIDAD
+
+def grafica_densidad(ax, altitud, densidad):
+
+    # Limpiar el eje antes de representar los nuevos datos
+    ax.clear()
+
+    # Representar la variación de la densidad con la altitud
+    ax.plot(altitud, densidad, label="Densidad")
+
+    # Configurar título y nombres de los ejes
+    ax.set_title("Variación de la Densidad con la Altitud", fontsize=10)
+    ax.set_xlabel("Altitud [m]", fontsize=9)
+    ax.set_ylabel("Densidad [kg/m³]", fontsize=9)
+    ax.tick_params(axis="both", labelsize=8)
+
+    # Añadir cuadrícula y leyenda
+    ax.grid(True)
+    ax.set_axisbelow(True)
+    ax.legend(fontsize=8)
+
+
+
+# 5. GRÁFICA DE ACELERACIÓN
+
+def grafica_aceleracion(ax, tiempo, aceleracion):
+
+    # Limpiar el eje antes de representar los nuevos datos
+    ax.clear()
+
+    # Representar la evolución de la aceleración respecto al tiempo
+    ax.plot(tiempo, aceleracion, label="Aceleración")
+
+    # Configurar título y nombres de los ejes
+    ax.set_title("Evolución de la Aceleración", fontsize=10)
+    ax.set_xlabel("Tiempo [s]", fontsize=9)
+    ax.set_ylabel("Aceleración [m/s²]", fontsize=9)
+    ax.tick_params(axis="both", labelsize=8)
+
+    # Añadir cuadrícula y leyenda
+    ax.grid(True)
+    ax.set_axisbelow(True)
+    ax.legend(fontsize=8)
+
+
+
+# 6. GRÁFICA DE MACH 1
+
+def grafica_mach1(ax, tiempo, mach):
+
+    # Limpiar el eje antes de representar los nuevos datos
+    ax.clear()
+
+    # Representar la evolución del número de Mach respecto al tiempo
+    ax.plot(tiempo, mach, label="Número de Mach")
+
+    # Añadir una línea horizontal que indica Mach 1
+    ax.axhline(y=1, linestyle="--", label="Mach 1")
+
+    # Configurar título y nombres de los ejes
+    ax.set_title("Evolución del Número de Mach", fontsize=10)
+    ax.set_xlabel("Tiempo [s]", fontsize=9)
+    ax.set_ylabel("Número de Mach", fontsize=9)
+    ax.tick_params(axis="both", labelsize=8)
+
+    # Añadir cuadrícula y leyenda
+    ax.grid(True)
+    ax.set_axisbelow(True)
+    ax.legend(fontsize=8)
+
+
+# ============================================================
+# EJECUCIÓN DE LAS GRÁFICAS
+# ============================================================
+
+if __name__ == "__main__":
+
+    # Crear una figura con seis espacios para representar las gráficas
+    fig, axs = plt.subplots(3, 2, figsize=(13, 12))
+
+    # --------------------------------------------------------
+    # Introducir los datos correspondientes a cada gráfica
+    # --------------------------------------------------------
+
+    # Datos para la gráfica de masas (3 tanques)
+    gauss = [0, 0, 0]
+    lu = [0, 0, 0]
+
+    # Datos para la gráfica del sensor
+    voltaje = [0, 0, 0]
+    presion = [0, 0, 0]
+    coeficientes = [0, 0]
+
+    # Datos para las gráficas de trayectoria y vuelo
+    tiempo = [0, 0, 0]
+    altitud = [0, 0, 0]
+    densidad = [0, 0, 0]
+    aceleracion = [0, 0, 0]
+    mach = [0, 0, 0]
+
+    # --------------------------------------------------------
+    # Llamar a las funciones y asignar cada gráfica a su eje
+    # --------------------------------------------------------
+
+    grafica_masas(axs[0, 0], gauss, lu)
+    grafica_sensor(axs[0, 1], voltaje, presion, coeficientes)
+
+    grafica_altitud(axs[1, 0], tiempo, altitud)
+    grafica_densidad(axs[1, 1], altitud, densidad)
+
+    grafica_aceleracion(axs[2, 0], tiempo, aceleracion)
+    grafica_mach1(axs[2, 1], tiempo, mach)
+
+    # Ajustar automáticamente los espacios entre gráficas
+    fig.tight_layout(pad=3.0)
+
+    # Mostrar todas las gráficas en pantalla
+    plt.show()
