@@ -1,8 +1,12 @@
-
 import matplotlib.pyplot as plt
 from matplotlib.widgets import RadioButtons, Slider
 from numpy import array, argmax
-from FÍSICA.fichero_fisico import calcular_masas, calibrar_sensor
+from FÍSICA.fichero_fisico import calcular_masas, calibrar_sensor, V_sensor, P_sensor
+
+# Constantes del slider de velocidad diana
+VTARGET_INICIAL_MS = 340   # [m/s] valor por defecto del enunciado (Mach 1)
+VTARGET_MIN_MS = 300       # [m/s]
+VTARGET_MAX_MS = 1000      # [m/s]
 
 
 # 1. GRÁFICA DE MASAS
@@ -34,9 +38,11 @@ def grafica_sensor(ax, voltaje, presion, coeficientes):
     ax.plot(v, p, "o", label="Datos sensor")
 
     if coeficientes is not None:
-        ax.plot(v, coeficientes[0]*v + coeficientes[1],
-                label="Recta de calibración")
-        texto = f"Pendiente: {coeficientes[0]:.4f}\nOrdenada: {coeficientes[1]:.4f}"
+        # regression_vandermonde devuelve [ordenada, pendiente]
+        ordenada, pendiente = coeficientes
+        ax.plot(v, pendiente * v + ordenada, label="Recta de calibración")
+        texto = (f"Pendiente: {pendiente:.4f} kPa/V\n"
+                 f"Ordenada: {ordenada:.4f} kPa")
     else:
         texto = "Coeficientes pendientes de calcular"
 
@@ -130,22 +136,20 @@ def grafica_mach1(ax, tiempo, mach, vtarget):
 
 
 # ============================================================
-# EJECUCIÓN DEL DASHBOARD
+# VENTANA DEL DASHBOARD
 # ============================================================
 
-if __name__ == "__main__":
+def lanzar_dashboard():
+    """Crea la ventana única con RadioButtons y Slider y la muestra."""
 
     # DATOS
     gauss, lu = calcular_masas()
     coeficientes = calibrar_sensor()
 
-    voltaje, presion = [0, 0, 0], [0, 0, 0]
-
+    # Provisionales: sustituir cuando estén calculados los apartados 3 a 6
     tiempo = [0, 0, 0]
     altitud, densidad = [0, 0, 0], [0, 0, 0]
     aceleracion, mach = [0, 0, 0], [0, 0, 0]
-    vtarget = 500
-
 
     # FIGURA Y MENÚ
     fig, ax = plt.subplots(figsize=(12, 7))
@@ -158,12 +162,11 @@ if __name__ == "__main__":
                          ["Masas", "Sensor", "Altitud", "Densidad", "Aceleración", "Mach 1"])
     ax_radio.set_title("Seleccionar apartado")
 
-
     # SLIDER
     ax_slider = plt.axes([0.40, 0.08, 0.48, 0.04])
-    slider = Slider(ax_slider, "Velocidad diana [m/s]", 300, 1000, valinit=vtarget)
+    slider = Slider(ax_slider, "Velocidad diana [m/s]",
+                    VTARGET_MIN_MS, VTARGET_MAX_MS, valinit=VTARGET_INICIAL_MS)
     ax_slider.set_visible(False)
-
 
     # ACTUALIZAR GRÁFICA
     def actualizar_grafica(apartado):
@@ -172,7 +175,7 @@ if __name__ == "__main__":
         if apartado == "Masas":
             grafica_masas(ax, gauss, lu)
         elif apartado == "Sensor":
-            grafica_sensor(ax, voltaje, presion, coeficientes)
+            grafica_sensor(ax, V_sensor, P_sensor, coeficientes)
         elif apartado == "Altitud":
             grafica_altitud(ax, tiempo, altitud)
         elif apartado == "Densidad":
@@ -180,19 +183,15 @@ if __name__ == "__main__":
         elif apartado == "Aceleración":
             grafica_aceleracion(ax, tiempo, aceleracion)
         elif apartado == "Mach 1":
-            grafica_mach1(ax, tiempo, mach, vtarget)
+            grafica_mach1(ax, tiempo, mach, slider.val)
 
         fig.canvas.draw_idle()
 
-
     # ACTUALIZAR SLIDER
     def actualizar_slider(valor):
-        global vtarget
-        vtarget = valor
-
+        # El valor lo lee actualizar_grafica directamente de slider.val
         if radio.value_selected == "Mach 1":
             actualizar_grafica("Mach 1")
-
 
     radio.on_clicked(actualizar_grafica)
     slider.on_changed(actualizar_slider)
