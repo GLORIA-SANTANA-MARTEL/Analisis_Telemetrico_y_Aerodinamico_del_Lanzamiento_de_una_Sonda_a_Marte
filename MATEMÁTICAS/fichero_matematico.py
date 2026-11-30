@@ -161,7 +161,7 @@ def my_sumas_riemann(x, y):
     ###Trapecio compuesto (devuelve un escalar, no sirve, necesito conocer los valores que va tomando para poder hacer la grafica...)
 def my_trapecio_compuesto(x, y):
     dx = x[1:] - x[:-1]  # Ancho de cada base
-    I_trapecio = np.sum (( (y[1:]) + y[:-1]) * dx / 2 )
+    I_trapecio = np.sum ( (y[1:] + y[:-1]) * dx / 2 )
     return I_trapecio
    
     ###Trapecio acumulado (devuelve un array de 121 numeros en nuestro caso, 
