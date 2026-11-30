@@ -127,7 +127,7 @@ def my_GaussSeidel(A,b):
 # 2.REGRESION LINEAL
 
 ## Vandermonde
-def Vandermonde(x, N, M): 
+def my_Vandermonde(x, N, M): 
    
     return array( [  [ x[j]**i for i in range(N) ] for j in range(M) ] ) 
 
@@ -135,12 +135,12 @@ def Vandermonde(x, N, M):
 def regression_vandermonde(x, y, N): 
 
       M = len(x)
-      A = Vandermonde(x, N, M) 
+      A = my_Vandermonde(x, N, M) 
      
       return solve( matmul(transpose(A), A ), matmul(transpose(A), y) ) 
 
 ## Polynomial
-def polynomial(w, x): 
+def my_polynomial(w, x): 
 
    N = len(w)
    return sum(   w[k] * x**k for k in range(N) )
@@ -148,6 +148,14 @@ def polynomial(w, x):
 
 # 3.INTEGRACION NUMERICA 1D
 
+  ##Sumas Riemann (grado q=0, constantes) esta no la usamos pq es poco exacta
+
+  ##Regla del Trapecio (grado q=1, rectas) usamos esta pq tenemos 121 nodos (120 trapecios)
+    ###Trapecio compuesto (devuelve un escalar, no sirve, necesito conocer los valores que va tomando para poder hacer la grafica...)
+
+    ###Trapecio acumulado (devuelve un array de 121 numeros en nuestro caso, necesito saber la altitud en un tiempo concreto para poder calcular la densidad del p4)
+
+  ##Regla de Simpson (grado q=2, parábolas)
 
 
 # 4.INTERPOLACION 1D
