@@ -1,5 +1,5 @@
 import numpy as np
-from fichero_matematico import my_Gauss, my_LU, regression_vandermonde, polynomial
+from MATEMÁTICAS.fichero_matematico import my_Gauss, my_LU, regression_vandermonde, polynomial
 
 #0.DATOS DE PARTIDA
 

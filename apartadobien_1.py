@@ -1,6 +1,6 @@
 import matplotlib.pyplot as plt
-from fichero_fisico import calcular_masas, calibrar_sensor
-from fichero_graficas import grafica_masas
+from FÍSICA.fichero_fisico import calcular_masas, calibrar_sensor
+from GRÁFICAS.fichero_graficas import grafica_masas
 
 #1.BALANCE DE MASAS DE PROPELENTE
 gauss, lu = calcular_masas()

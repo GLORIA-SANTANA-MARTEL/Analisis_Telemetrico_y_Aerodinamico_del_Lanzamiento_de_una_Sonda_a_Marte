@@ -1,0 +1,201 @@
+
+import matplotlib.pyplot as plt
+from matplotlib.widgets import RadioButtons, Slider
+from numpy import array, argmax
+
+
+# 1. GRÁFICA DE MASAS
+def grafica_masas(ax, gauss, lu):
+    ax.clear()
+
+    tanques = ["Tanque 1", "Tanque 2", "Tanque 3"]
+    ax.plot(tanques, gauss, "o-", label="Gauss")
+    ax.plot(tanques, lu, "x--", label="LU")
+
+    ax.set_title("Balance de Masas de Propelente")
+    ax.set_xlabel("Tanques de propelente")
+    ax.set_ylabel("Masa [kg]")
+    ax.set_ylim(0, 26000)
+
+    ax.text(0.02, 0.95,
+            f"Total Gauss: {sum(gauss):.2f} kg\nTotal LU: {sum(lu):.2f} kg",
+            transform=ax.transAxes, va="top")
+
+    ax.grid(True)
+    ax.legend()
+
+
+# 2. GRÁFICA DEL SENSOR
+def grafica_sensor(ax, voltaje, presion, coeficientes):
+    ax.clear()
+
+    v, p = array(voltaje), array(presion)
+    ax.plot(v, p, "o", label="Datos sensor")
+
+    if coeficientes is not None:
+        ax.plot(v, coeficientes[0]*v + coeficientes[1],
+                label="Recta de calibración")
+        texto = f"Pendiente: {coeficientes[0]:.4f}\nOrdenada: {coeficientes[1]:.4f}"
+    else:
+        texto = "Coeficientes pendientes de calcular"
+
+    ax.text(0.02, 0.95, texto, transform=ax.transAxes, va="top")
+    ax.set_title("Calibración del Sensor de Presión Dinámica")
+    ax.set_xlabel("Voltaje [V]")
+    ax.set_ylabel("Presión dinámica [kPa]")
+
+    ax.grid(True)
+    ax.legend()
+
+
+# 3. GRÁFICA DE ALTITUD
+def grafica_altitud(ax, tiempo, altitud):
+    ax.clear()
+
+    ax.plot(tiempo, altitud, label="Altitud")
+    ax.fill_between(tiempo, altitud, alpha=0.15)
+
+    i = argmax(altitud)
+    ax.plot(tiempo[i], altitud[i], "o", label="Altitud máxima")
+    ax.text(0.02, 0.95,
+            f"Máxima: {altitud[i]:.2f} m\nTiempo: {tiempo[i]:.2f} s",
+            transform=ax.transAxes, va="top")
+
+    ax.set_title("Reconstrucción de la Trayectoria: Altitud")
+    ax.set_xlabel("Tiempo [s]")
+    ax.set_ylabel("Altitud [m]")
+
+    ax.grid(True)
+    ax.legend()
+
+
+# 4. GRÁFICA DE DENSIDAD
+def grafica_densidad(ax, altitud, densidad):
+    ax.clear()
+
+    ax.plot(altitud, densidad, label="Densidad")
+    ax.fill_between(altitud, densidad, alpha=0.15)
+
+    ax.text(0.02, 0.95,
+            f"Inicial: {densidad[0]:.4f} kg/m³\nFinal: {densidad[-1]:.4f} kg/m³",
+            transform=ax.transAxes, va="top")
+
+    ax.set_title("Variación de la Densidad con la Altitud")
+    ax.set_xlabel("Altitud [m]")
+    ax.set_ylabel("Densidad [kg/m³]")
+
+    ax.grid(True)
+    ax.legend()
+
+
+# 5. GRÁFICA DE ACELERACIÓN
+def grafica_aceleracion(ax, tiempo, aceleracion):
+    ax.clear()
+
+    ax.plot(tiempo, aceleracion, label="Aceleración")
+    ax.axhline(0, linestyle="--", label="Aceleración nula")
+
+    i = argmax(aceleracion)
+    ax.plot(tiempo[i], aceleracion[i], "o", label="Máxima aceleración")
+    ax.text(0.02, 0.95,
+            f"Máxima: {aceleracion[i]:.2f} m/s²\nTiempo: {tiempo[i]:.2f} s",
+            transform=ax.transAxes, va="top")
+
+    ax.set_title("Evolución de la Aceleración")
+    ax.set_xlabel("Tiempo [s]")
+    ax.set_ylabel("Aceleración [m/s²]")
+
+    ax.grid(True)
+    ax.legend()
+
+
+# 6. GRÁFICA DE MACH 1
+def grafica_mach1(ax, tiempo, mach, vtarget):
+    ax.clear()
+
+    ax.plot(tiempo, mach, label="Número de Mach")
+    ax.axhline(1, linestyle="--", label="Mach 1")
+
+    ax.text(0.02, 0.95,
+            f"Velocidad diana: {vtarget:.0f} m/s\nTiempo crítico: pendiente de calcular",
+            transform=ax.transAxes, va="top")
+
+    ax.set_title("Evolución del Número de Mach")
+    ax.set_xlabel("Tiempo [s]")
+    ax.set_ylabel("Número de Mach")
+
+    ax.grid(True)
+    ax.legend()
+
+
+# ============================================================
+# EJECUCIÓN DEL DASHBOARD
+# ============================================================
+
+if __name__ == "__main__":
+
+    # DATOS
+    gauss, lu = [0, 0, 0], [0, 0, 0]
+    voltaje, presion = [0, 0, 0], [0, 0, 0]
+    coeficientes = [0, 0]
+
+    tiempo = [0, 0, 0]
+    altitud, densidad = [0, 0, 0], [0, 0, 0]
+    aceleracion, mach = [0, 0, 0], [0, 0, 0]
+    vtarget = 500
+
+
+    # FIGURA Y MENÚ
+    fig, ax = plt.subplots(figsize=(12, 7))
+    plt.subplots_adjust(left=0.30, bottom=0.20, top=0.85)
+
+    fig.suptitle("Análisis Telemétrico y Aerodinámico del Lanzamiento de una Sonda a Marte")
+
+    ax_radio = plt.axes([0.04, 0.35, 0.18, 0.40])
+    radio = RadioButtons(ax_radio,
+                         ["Masas", "Sensor", "Altitud", "Densidad", "Aceleración", "Mach 1"])
+    ax_radio.set_title("Seleccionar apartado")
+
+
+    # SLIDER
+    ax_slider = plt.axes([0.40, 0.08, 0.48, 0.04])
+    slider = Slider(ax_slider, "Velocidad diana [m/s]", 300, 1000, valinit=vtarget)
+    ax_slider.set_visible(False)
+
+
+    # ACTUALIZAR GRÁFICA
+    def actualizar_grafica(apartado):
+        ax_slider.set_visible(apartado == "Mach 1")
+
+        if apartado == "Masas":
+            grafica_masas(ax, gauss, lu)
+        elif apartado == "Sensor":
+            grafica_sensor(ax, voltaje, presion, coeficientes)
+        elif apartado == "Altitud":
+            grafica_altitud(ax, tiempo, altitud)
+        elif apartado == "Densidad":
+            grafica_densidad(ax, altitud, densidad)
+        elif apartado == "Aceleración":
+            grafica_aceleracion(ax, tiempo, aceleracion)
+        elif apartado == "Mach 1":
+            grafica_mach1(ax, tiempo, mach, vtarget)
+
+        fig.canvas.draw_idle()
+
+
+    # ACTUALIZAR SLIDER
+    def actualizar_slider(valor):
+        nonlocal_vtarget = valor
+        global vtarget
+        vtarget = nonlocal_vtarget
+
+        if radio.value_selected == "Mach 1":
+            actualizar_grafica("Mach 1")
+
+
+    radio.on_clicked(actualizar_grafica)
+    slider.on_changed(actualizar_slider)
+
+
+    actualizar_grafica("Masas")
+    plt.show()

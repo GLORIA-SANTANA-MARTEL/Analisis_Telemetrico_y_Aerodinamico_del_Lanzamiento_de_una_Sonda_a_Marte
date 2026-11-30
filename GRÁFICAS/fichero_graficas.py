@@ -3,7 +3,7 @@ from matplotlib.widgets import Slider, Button, RadioButtons
 from numpy import linspace
 #1 MASAS
 def grafica_masas(ax, gauss, lu):
-    ax.clear() #limipia la grafica para q no se sobreponga con la anterior si hago un cambio 
+    ax.clear() #limpia la grafica para q no se sobreponga con la anterior si hago un cambio 
     tanques = ["Tanque 1", "Tanque 2", "Tanque 3"]
     ax.plot(tanques, gauss, "o", label="Gauss")  # dibuja masas por Gauss
     ax.plot(tanques, lu, "x", label="LU")  # dibuja masas por LU encima de la de gauss (se superponen
