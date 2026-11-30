@@ -192,7 +192,28 @@ def my_simpson(x,y):
     return I_simpson
 
 
-
 # 4.INTERPOLACION 1D
+def my_interpolante(x_datos, y_datos):
+   
+
+
+
+
 # 5.DERIVACION NUMERICA 1D
-# 6.ECUACION NO LINEAL
+def my_derivative(x, y):  # x:vector tiempo ; y:vector velocidad PARA MI APARTADO 5 SI, LUEGO NO
+  dydx = np.zeros(len(x))  #Vector de ceros con la misma longitud que x
+  dydx[0] = (y[1] - y[0]) / (x[1] - x[0])  #Contorno inicial: diferencia finita adelantada
+  dydx[1:-1] = (y[2:] - y[:-2]) / (x[2:] - x[:-2])  #Puntos interiores: diferencia finita centrada
+  dydx[-1] = (y[-1] - y[-2]) / (x[-1] - x[-2]) #Contorno final: diferencia finita atrasada
+  return dydx
+
+
+# 6.ECUACION NO LINEAL                                                         
+  ##NEWTON
+def my_newton():
+   
+  ##SECANTE 
+def my_secante():
+   
+  ##BISECCION
+def my_bisection():
