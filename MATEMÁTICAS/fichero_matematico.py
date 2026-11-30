@@ -62,7 +62,7 @@ def my_LU(A,b):
   print("pivot=", piv)
 
   x = lu_solve((LU, piv), b)
-  print("x =", x, matmul(A,x)-b )
+  print("x =", x, matmul(A,x)-b)
   return x
 
 
@@ -78,7 +78,7 @@ def my_Jacobi(A,b):
     N = len(b)
     x, D, R = zeros(N), zeros(N), zeros((N,N))
     xn = 1 + x 
-    tolerance = 1e-10
+    tolerance = 1e-15
     k, max_iter = 0, 100
 
   #### Jacobi iteration
@@ -93,7 +93,7 @@ def my_Jacobi(A,b):
     while norm(xn - x) > tolerance  and  k < max_iter: 
         x = xn
         xn = (b - dot(R, x)) / D
-      
+        k += 1
 
     return x 
 
@@ -146,7 +146,7 @@ def my_polynomial(w, x):
    return sum(   w[k] * x**k for k in range(N) )
 
 
-# 3.INTEGRACION NUMERICA 1D PARTICION EQUISPACIADA Y ESO PUEDEN PREGUNTAR!!!
+# 3.INTEGRACION NUMERICA 1: TODAS SON GENERALES, VALEN SI NO SON EQUISPACIADOS (la variable respecto a la cual integro) LOS INTERVALOS (NO LOS SACO F.COMUN)
  
 ## Sumas de Riemann (grado q=0, constantes): descartada por error O(dx), pero al ser v(t) monótona acota el área real por tramos (creciente, decreciente)
 def my_sumas_riemann(x, y):
@@ -164,18 +164,32 @@ def my_trapecio_compuesto(x, y):
     I_trapecio = np.sum ( (y[1:] + y[:-1]) * dx / 2 )
     return I_trapecio
    
-    ###Trapecio acumulado (devuelve un array de 121 numeros en nuestro caso, 
-                          #necesito saber la altitud en un tiempo concreto para poder calcular la densidad del p4)
+    ###Trapecio acumulado (devuelve un array de 121 numeros en nuestro caso, necesito saber la altitud en un tiempo concreto para poder calcular la densidad del p4)
 def my_trapecio_acumulado(x, y):
     dx = x[1:] - x[:-1]  # Ancho de cada base (120 elementos)
     areas = (y[1:] + y[:-1]) * dx / 2  # Área individual de cada trapecio (120 elementos), asi vemos como va avanzando para graficar
     I_trapecio_acumulado = np.zeros (len(x)) # Vector de 121 ceros (el primero en t=0 ya vale 0)
     I_trapecio_acumulado[1:] = np.cumsum(areas)  #Rellenamos desde t_1 hasta t_N con la suma acumulada, ESTO HACE CUMSUM [A1,  A1 + A2,  A1 + A2 + A3,  ...,  suma_total], el cero en t=0 lo pongo yo en la linea anterior, no cumsum ( no puede caluclar la integral de 0 a 0 pq no tiene sentido al no existir dx)
     return I_trapecio_acumulado
-#uso np.cumsum pq np.insert obliga a Python a crear una copia nueva del array y desplazar todos los elementos una posición a la derecha.
+#uso np.cumsum pq np.insert obliga a Python a crear una copia nueva del array y desplazar todos los elementos una posición a la derecha, tardaria mas
 
   ##Regla de Simpson (grado q=2, parábolas) numero intervalos par => numero nodos impar, 120 intervalos si es par pero no sirve para dar la trayectoria en segundos impares y la necesito para graficar, si el número de nodos fuera par, quedarían subintervalos impares y tendrías que resolver el último subintervalo suelto con la regla del trapecio
 def my_simpson(x,y):
+  numero_subintervalos = len(x) - 1 #uno menos q el numero de nodos
+  if numero_subintervalos % 2 != 0: #no es par
+     raise ValueError("Número impar de intervalos") #esto interrumpe la ejecución y lanza error explicito en la entrada, a diferencia del none q no cortaria el programa ahora sino q crearia errores al llamar a la funcion mas adelante
+  else:
+    dx = x[1:] - x[:-1] #120 anchos
+    subint1 = dx[0::2] #ancho, salta 1 punto entre medias de 2 puntos
+    subint2 = dx[1::2] #ancho, recorre los índices impares que saltó subint1
+    #60 parabolas pq tenemos 120 intervalos
+    y_izq = y[0:-2:2]  #60 alturas iniciales de cada parábola (y0, y2, ..., y118)
+    y_med = y[1:-1:2]  #60 alturas centrales de cada parábola (y1, y3, ..., y119)
+    y_der = y[2::2]    #60 alturas finales de cada parábola (y2, y4, ..., y120)
+
+    areas_parabolas = ((subint1 + subint2) / 6) * ((2 - subint2 / subint1) * y_izq + ((subint1 + subint2) ** 2 / (subint1 * subint2)) * y_med + (2 - subint1 / subint2) * y_der) #Área bajo cada parábola (el 6 sale de integrar un polinomio de grado 2)
+    I_simpson = np.sum(areas_parabolas) # Sumamos las 60 áreas (una por cada pareja de intervalos) para obtener la integral total
+    return I_simpson
 
 
 
