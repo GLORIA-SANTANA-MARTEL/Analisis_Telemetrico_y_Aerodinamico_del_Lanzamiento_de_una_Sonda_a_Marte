@@ -2,6 +2,7 @@
 import matplotlib.pyplot as plt
 from matplotlib.widgets import RadioButtons, Slider
 from numpy import array, argmax
+from FÍSICA.fichero_fisico import calcular_masas, calibrar_sensor
 
 
 # 1. GRÁFICA DE MASAS
@@ -135,9 +136,10 @@ def grafica_mach1(ax, tiempo, mach, vtarget):
 if __name__ == "__main__":
 
     # DATOS
-    gauss, lu = [0, 0, 0], [0, 0, 0]
+    gauss, lu = calcular_masas()
+    coeficientes = calibrar_sensor()
+
     voltaje, presion = [0, 0, 0], [0, 0, 0]
-    coeficientes = [0, 0]
 
     tiempo = [0, 0, 0]
     altitud, densidad = [0, 0, 0], [0, 0, 0]
@@ -185,9 +187,8 @@ if __name__ == "__main__":
 
     # ACTUALIZAR SLIDER
     def actualizar_slider(valor):
-        nonlocal_vtarget = valor
         global vtarget
-        vtarget = nonlocal_vtarget
+        vtarget = valor
 
         if radio.value_selected == "Mach 1":
             actualizar_grafica("Mach 1")
@@ -195,7 +196,6 @@ if __name__ == "__main__":
 
     radio.on_clicked(actualizar_grafica)
     slider.on_changed(actualizar_slider)
-
 
     actualizar_grafica("Masas")
     plt.show()
