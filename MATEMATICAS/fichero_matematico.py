@@ -1,5 +1,3 @@
-# MÉTODOS DE SOLUCIÓN DE SISTEMAS DE ECUACIONES LINEALES
-
 ### Librerías de importación
 from scipy.linalg import lu_factor, lu_solve
 from numpy import dot, array, zeros, matmul, transpose
@@ -65,10 +63,6 @@ def my_LU(A,b):
   print("x =", x, matmul(A,x)-b)
   return x
 
-
-
-
-
 ## Iterativos
 
 ### Jacobi
@@ -124,7 +118,7 @@ def my_GaussSeidel(A,b):
 
 
 
-# 2.REGRESION LINEAL
+#2.REGRESION LINEAL
 
 ## Vandermonde
 def my_Vandermonde(x, N, M): 
@@ -194,13 +188,16 @@ def my_simpson(x,y):
 
 # 4.INTERPOLACION 1D conociendo el punto de antes y el de despues, cuanto valdria f de un punto en ese intervalo?
 def my_interpolante(x_datos, y_datos, x): #x:vector altitudes NO TIEMPO OJO ; y:vector densidades
-   y = np.zeros(len(x))
+  y = np.zeros(len(x))
+  n = len(x_datos)
+  x0, x1 = x_datos[:n-1], x_datos[1:n]
+  y0, y1 = y_datos[:n-1], y_datos[1:n]
 
 
-
+######FALTA AUN
 
 # 5.DERIVACION NUMERICA 1D
-def my_derivative(x, y):  # x:vector tiempo ; y:vector velocidad PARA MI APARTADO 5 SI, LUEGO NO
+def my_derivative(x, y):  # x:vector tiempo ; y:vector velocidad PARA EL APARTADO 5 SI, LUEGO NO
   dydx = np.zeros(len(x))  #Vector de ceros con la misma longitud que x
   dydx[0] = (y[1] - y[0]) / (x[1] - x[0])  #Contorno inicial: diferencia finita adelantada
   dydx[1:-1] = (y[2:] - y[:-2]) / (x[2:] - x[:-2])  #Puntos interiores: diferencia finita centrada
@@ -208,13 +205,43 @@ def my_derivative(x, y):  # x:vector tiempo ; y:vector velocidad PARA MI APARTAD
   return dydx
 
 
-# 6.ECUACION NO LINEAL                                                         
+# 6.ECUACION NO LINEAL  busco las raices                                                 
   ##NEWTON
-def my_newton():
-   pass
+def my_newton(f, dfdx, x0):
+  tolerance = 1e-15
+  n_iterations = 0
+  x1 = x0
+  dx = 1.0  #mayor q tol para poder entrar al while la 1vez (luego se sustituye)
+  while abs(dx) >= tolerance and n_iterations < 100:
+    n_iterations += 1
+    dx = -f(x1) / dfdx(x1) #despeja el dx de la ec de la recta tg
+    x2 = x1 + dx #lo q me desplazo para el nuevo punto
+    x1 = x2 #para actualizar el punto donde calculara la nueva tg
+  return x1
+
   ##SECANTE 
-def my_secante():
-   pass 
+def my_secante(f, x0, x1):
+  tolerance = 1e-15
+  n_iterations = 0
+  while abs (x1-x0) >= tolerance and n_iterations < 100:
+     n_iterations += 1
+     x2 = x0 - (f(x0) / (f(x1) - f(x0))) * (x1-x0)
+     x0 = x1 #para la nueva secante descarto descarto solo el punto más viejo (x0) y me quedo con x1 y x2
+     x1 = x2 #ojo se pone aqui y no antes pq sino perderia el dato de x1
+  return x1   
+  
+
   ##BISECCION 
-def my_bisection():
-   pass
+def my_bisection(f, a, b):
+  x1, x2 = a, b
+  n_iterations = 0 #empezamos en 0
+  tolerance = 1e-15
+  while abs (x1-x2) >= tolerance and n_iterations < 100:  #si pongo or y ya ha encontrado la raiz seguiria buscando
+    n_iterations += 1
+    xm = (x1+x2) / 2
+    if f(xm)*f(x2) >= 0:
+      x2 = xm
+    else: #si es negativo contiene la raiz si o si
+      x1 = xm
+  return xm  #se puede poner xm, x1 o x2 pq es representan ahora la misma raiz
+   
