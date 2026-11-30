@@ -149,5 +149,9 @@ def polynomial(w, x):
 
 
 #4.INTERPOLACION 1D
+
+
 #5.DERIVACION NUMERICA 1D
+
+
 #6.ECUACION NO LINEAL
