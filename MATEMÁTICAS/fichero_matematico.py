@@ -1,13 +1,12 @@
 # MÉTODOS DE SOLUCIÓN DE SISTEMAS DE ECUACIONES LINEALES
 
-### Librerías de importación
 from scipy.linalg import lu_factor, lu_solve
 from numpy import dot, array, zeros, matmul, transpose
 from numpy.linalg import norm
 import numpy as np
 from numpy.linalg import cond, solve
 
-#1.RESOLUCION DE SISTEMAS LINEALES
+# 1. RESOLUCION DE SISTEMAS LINEALES
 
 ## Directos
 
@@ -51,8 +50,6 @@ def pivoting_row_swapping(A,b,k,N):
         A[ [k, l] ,k:N] =  A[ [l, k], k:N]  
         ( b[k], b[l] ) =  ( b[l], b[k] )
 
-
-
 ### LU
 
 def my_LU(A,b): 
@@ -64,10 +61,6 @@ def my_LU(A,b):
   x = lu_solve((LU, piv), b)
   print("x =", x, matmul(A,x)-b )
   return x
-
-
-
-
 
 ## Iterativos
 
@@ -97,7 +90,6 @@ def my_Jacobi(A,b):
 
     return x 
 
-
 ### Gauss Seidel
 
 def my_GaussSeidel(A,b):
@@ -124,10 +116,10 @@ def my_GaussSeidel(A,b):
 
 
 
-# 2.REGRESION LINEAL
+# 2. REGRESION LINEAL
 
 ## Vandermonde
-def my_Vandermonde(x, N, M): 
+def Vandermonde(x, N, M): 
    
     return array( [  [ x[j]**i for i in range(N) ] for j in range(M) ] ) 
 
@@ -135,18 +127,33 @@ def my_Vandermonde(x, N, M):
 def regression_vandermonde(x, y, N): 
 
       M = len(x)
-      A = my_Vandermonde(x, N, M) 
+      A = Vandermonde(x, N, M) 
      
       return solve( matmul(transpose(A), A ), matmul(transpose(A), y) ) 
 
 ## Polynomial
-def my_polynomial(w, x): 
+def polynomial(w, x): 
 
    N = len(w)
    return sum(   w[k] * x**k for k in range(N) )
 
 
-# 3.INTEGRACION NUMERICA 1D
+
+# 3. INTERPOLACION 1D
+
+
+
+# 4. DERIVACIÓN NUMERICA 1D
+
+## Derivada según su definición
+
+def my_derivative(f, x0):
+    h = 1e-5
+    return (f(x0+h) - f(x0-h)) / (2*h)
+
+
+
+# 5. INTEGRACIÓN NUMERICA 1D
 
   ##Sumas Riemann (grado q=0, constantes) esta no la usamos pq es poco exacta
 
@@ -158,6 +165,35 @@ def my_polynomial(w, x):
   ##Regla de Simpson (grado q=2, parábolas)
 
 
-# 4.INTERPOLACION 1D
-# 5.DERIVACION NUMERICA 1D
-# 6.ECUACION NO LINEAL
+# 6. ECUACION NO LINEAL
+
+## Ceros de Funciones
+
+### Newton
+def my_Newton(f, dfdx, x0):
+    tolerance = 1e-15
+    dx = 1
+    i = 0
+
+    while abs(dx) >= tolerance:
+        dx = - f(x0) / dfdx(x0)
+        x1 = x0 + dx
+        i = i + 1
+        print("Iteración", i, ": dx =", format(dx, "e"))
+        x0 = x1
+    return x0
+
+# *EJEMPLO DE FUNCIÓN*
+# def f(x):
+#     return x**3 - x - 2
+# def dfdx(x):
+#     return 3*x**2 - 1
+# x0 = 1
+# print("Solución:", my_Newton(f, dfdx, x0))
+
+
+
+### Secante
+
+
+### Bisección
