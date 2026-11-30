@@ -1,5 +1,5 @@
 import numpy as np
-from MATEMÁTICAS.fichero_matematico import my_Gauss, my_LU, regression_vandermonde, polynomial
+from MATEMATICAS.fichero_matematico import my_Gauss, my_LU, regression_vandermonde, my_polynomial
 
 #0.DATOS DE PARTIDA
 
@@ -32,10 +32,12 @@ def calibrar_sensor():
 
 #3.RECONSTRUCCION DE LA TRAYECTORIA (ALTITUD)
 def reconstruir_trayectoria_altitud():
+    return None
 
 
 #4.ESTIMACION DE LA DENSIDAD ATMOSFERICA
 def estimar_densidad_atmosferica():
+    return None
 
 
 #5.CALCULO DE ACELERACION ESTRUCTURAL

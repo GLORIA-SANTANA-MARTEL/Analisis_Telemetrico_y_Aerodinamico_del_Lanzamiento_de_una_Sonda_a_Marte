@@ -1,7 +1,7 @@
 import matplotlib.pyplot as plt
 from matplotlib.widgets import RadioButtons, Slider
 from numpy import array, argmax
-from FÍSICA.fichero_fisico import calcular_masas, calibrar_sensor, V_sensor, P_sensor
+from FISICA.fichero_fisico import calcular_masas, calibrar_sensor, V_sensor, P_sensor
 
 # Constantes del slider de velocidad diana
 VTARGET_INICIAL_MS = 340   # [m/s] valor por defecto del enunciado (Mach 1)
@@ -198,3 +198,6 @@ def lanzar_dashboard():
 
     actualizar_grafica("Masas")
     plt.show()
+
+if __name__ == "__main__":
+    lanzar_dashboard()

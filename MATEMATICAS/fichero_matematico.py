@@ -192,9 +192,9 @@ def my_simpson(x,y):
     return I_simpson
 
 
-# 4.INTERPOLACION 1D
-def my_interpolante(x_datos, y_datos):
-   
+# 4.INTERPOLACION 1D conociendo el punto de antes y el de despues, cuanto valdria f de un punto en ese intervalo?
+def my_interpolante(x_datos, y_datos, x): #x:vector altitudes NO TIEMPO OJO ; y:vector densidades
+   y = np.zeros(len(x))
 
 
 
@@ -211,9 +211,10 @@ def my_derivative(x, y):  # x:vector tiempo ; y:vector velocidad PARA MI APARTAD
 # 6.ECUACION NO LINEAL                                                         
   ##NEWTON
 def my_newton():
-   
+   pass
   ##SECANTE 
 def my_secante():
-   
-  ##BISECCION
+   pass 
+  ##BISECCION 
 def my_bisection():
+   pass
