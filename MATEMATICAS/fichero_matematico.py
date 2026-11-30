@@ -15,7 +15,7 @@ def my_Gauss(A,b):
 
    N = len(b);  x = zeros(N)   
    for i in range(0, N): 
-     pivoting_row_pping( A, b, i, N)
+     my_pivoting_row_swapping( A, b, i, N)
 
      for k in range(i+1, N):  
        c = A[k,i] / A[i,i]  
