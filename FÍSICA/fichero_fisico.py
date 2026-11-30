@@ -30,9 +30,13 @@ def calibrar_sensor():
     coeficientes=regression_vandermonde(V_sensor, P_sensor, 2)
     return coeficientes
 
-#3.ESTIMACION DE LA DENSIDAD ATMOSFERICA
+#3.RECONSTRUCCION DE LA TRAYECTORIA (ALTITUD)
+def reconstruir_trayectoria_altitud():
 
 
-#4.CALCULO DE ACELERACION ESTRUCTURAL
-#5.
-#6.
+#4.ESTIMACION DE LA DENSIDAD ATMOSFERICA
+def estimar_densidad_atmosferica():
+
+
+#5.CALCULO DE ACELERACION ESTRUCTURAL
+#6.INSTANTE CRITICO DEL VUELO (MACH TARGET)
