@@ -11,11 +11,11 @@ from numpy.linalg import cond, solve
 
 ### Gauss
 
-def  my_Gauss(A,b):
+def my_Gauss(A,b):
 
    N = len(b);  x = zeros(N)   
    for i in range(0, N): 
-     pivoting_row_swapping( A, b, i, N)
+     pivoting_row_pping( A, b, i, N)
 
      for k in range(i+1, N):  
        c = A[k,i] / A[i,i]  
@@ -29,8 +29,8 @@ def  my_Gauss(A,b):
 
 #### Función de definición del pivote
 
-def pivoting_row_swapping(A,b,k,N): 
-
+def my_pivoting_row_swapping(A,b,k,N): 
+     
      s = zeros(N)
 
      for i in range(k, N):   
