@@ -141,7 +141,7 @@ def regression_vandermonde(x, y, N):
 def polynomial(w, x): 
 
    N = len(w)
-   return sum(   w[k] * x**k for k in range(N) )
+   return sum( w[k] * x**k for k in range(N) )
 
 
 #3.INTEGRACION NUMERICA 1D
@@ -152,6 +152,35 @@ def polynomial(w, x):
 
 
 #5.DERIVACION NUMERICA 1D
-
+def my_derivative(f):
+   
+   
 
 #6.ECUACION NO LINEAL
+
+##Newton-Raphson
+
+
+
+##Secante
+
+
+
+
+##Biseccion
+  def my_bisection(f, a, b, tol=1e-15, max_iter=100):
+     x1,x2 = a,b
+     n_iter=0
+     while (abs(x2-x1) >= tol) or n_iter < max_iter:
+        n_iter += 1
+        xm = (x1+x2)/2
+        if f(x1)*f(xm) >= 0:   #el cero no puede estar entre ese intervalo
+           x2 = xm
+        else:                  #si es negativo está el cero en ese intervalo si o si
+           x1 = xm
+           return xm
+
+
+
+
+ 

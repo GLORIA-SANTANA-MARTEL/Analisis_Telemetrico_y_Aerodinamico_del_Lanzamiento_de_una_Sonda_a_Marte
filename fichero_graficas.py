@@ -15,7 +15,7 @@ def grafica_masas(ax, gauss, lu):
   #mejora 2
     ax.grid(True)  # dibuja líneas de referencia para leer mejor las masas del eje y, el true la enciende, sino asumiria q siempre dberia estar
   #mejora 3
-    ax.
+    
     ax.legend() #nombre leyenda(que representa cada color etc)
 
 
@@ -32,42 +32,42 @@ def grafica_sensor(ax, voltaje, presion, coeficintes):
 
 
 #3 ALTITUD
-def grafica_altitud()
+def grafica_altitud():
     ax.clear()
 
     ax.set_title("Reconstruccion de la trayectoria, altitud")
-    ax.set_xlabel("")
-    ax.set_ylabel("")
+    ax.set_xlabel("Tiempo [s]")
+    ax.set_ylabel("Altitud [m]")
 
     ax.legend()
 
 
 #4 DENSIDAD
-def grafica_densidad()
+def grafica_densidad():
     ax.clear()
 
     ax.set_title("Estimación de la densidad atmosférica")
-    ax.set_xlabel("")
-    ax.set_ylabel("")
+    ax.set_xlabel("Tiempo [s]")
+    ax.set_ylabel("Densidad [kg/m^3]")
 
     ax.legend()
 
 #5 ACELERACION
-def grafica_aceleracion()
+def grafica_aceleracion():
     ax.clear()
 
     ax.set_title("Calculo de la aceleración estructural")
-    ax.set_xlabel("")
-    ax.set_ylabel("")
+    ax.set_xlabel("Tiempo [s]")
+    ax.set_ylabel("Aceleracion [m/s^2]")
 
     ax.legend()
 
 #6 MACH 1
-def grafica_mach1()
+def grafica_mach1():
     ax.clear()
 
     ax.set_title("Instante crítico de Mach 1")
-    ax.set_xlabel("")
-    ax.set_ylabel("")
+    ax.set_xlabel("Tiempo [s]")
+    ax.set_ylabel("Velocidad [m/s]")
 
     ax.legend()
