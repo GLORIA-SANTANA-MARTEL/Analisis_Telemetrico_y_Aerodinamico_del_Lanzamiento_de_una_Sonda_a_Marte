@@ -41,4 +41,12 @@ def estimar_densidad_atmosferica():
 
 
 #5.CALCULO DE ACELERACION ESTRUCTURAL
+def calcular_aceleracion_estructural():
+    return None
+
+
+
+
 #6.INSTANTE CRITICO DEL VUELO (MACH TARGET)
+def calcular_instante_critico():
+    return None
