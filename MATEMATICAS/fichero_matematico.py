@@ -51,7 +51,8 @@ def my_pivoting_row_swapping(A,b,k,N):
 
 
 
-### LU
+### LU CAMBIARLOOOO
+
 
 def my_LU(A,b): 
   
@@ -62,6 +63,7 @@ def my_LU(A,b):
   x = lu_solve((LU, piv), b)
   print("x =", x, matmul(A,x)-b)
   return x
+
 
 ## Iterativos
 
