@@ -1,5 +1,5 @@
 import numpy as np
-from fichero_matematico import my_Gauss, my_LU, my_Jacobi, my_GaussSeidel, my_Vandermonde, my_regression_vandermonde, my_polynomial, my_trapecio_compuesto, my_interpolante, my_derivative, my_bisection
+from fichero_matematico import my_Gauss, my_LU, my_Jacobi, my_GaussSeidel, my_Vandermonde, my_regression_vandermonde, my_polynomial, my_trapecio_compuesto, my_interpolante, my_derivative, my_newton, my_secante, my_bisection
 from numpy import array
 from numpy.linalg import solve, norm
 
@@ -186,7 +186,38 @@ def Test_derivative():
         print("Test Derivative: ERROR")
 
 
+## TEST NEWTON
+def Test_newton():
+    f = lambda x : x**2 - 4
+    dfdx = lambda x : 2*x
+    raiz_resultado = my_newton(f, dfdx, 3)
+    raiz_esperado = 2
+    if abs(raiz_resultado - raiz_esperado) < 1e-12:
+        print("Test Newton: CORRECTO")
+    else:
+        print("Test Newton: ERROR")
 
+
+## TEST SECANTE
+def Test_secante():
+    f = lambda x : x**2 - 4
+    raiz_secante = my_secante(f,1,3)
+    raiz_actual = 2
+    if abs(raiz_secante-raiz_actual) < 1e-12:
+        print("Test Secante: CORRECTO")
+    else:
+        print("Test Secante: ERROR")
+
+
+## TEST BISECCIÓN
+def Test_bisection():
+    f = lambda x : x**2 - 4
+    raiz_biseccion= my_bisection(f,0,3)
+    raiz_solucion = 2
+    if abs(raiz_biseccion - raiz_solucion) < 1e-12:
+        print("Test Bisection: CORRECTO")
+    else:
+        print("Test Bisection: ERROR")
 
 
 
@@ -199,3 +230,6 @@ if __name__ == "__main__":
     Test_polynomial()
     Test_integration()
     Test_derivative()
+    Test_newton()
+    Test_secante()
+    Test_bisection()
