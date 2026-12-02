@@ -54,7 +54,6 @@ def my_pivoting_row_swapping(A,b,k,N):
 ### LU
 
 
-
 def my_LU(A,b): 
   
   LU, piv = lu_factor(A)

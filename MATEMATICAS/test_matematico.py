@@ -1,7 +1,7 @@
-
+import numpy as np
+from MATEMATICAS.fichero_matematico import my_Gauss, my_LU, my_Jacobi, my_GaussSeidel, my_Vandermonde, regression_vandermonde, my_polynomial
 from numpy import array
 from numpy.linalg import solve, norm
-from fichero_matematico import my_Gauss, my_LU, my_Jacobi, my_GaussSeidel, 
 
 # 1.TEST RESOLUCION DE SISTEMAS LINEALES
 
@@ -93,4 +93,21 @@ if __name__ == "__main__":
 
 
 
-# 2. TEST REGRESION 
+# 2. TEST REGRESION LINEAL
+def test_vandermonde(): 
+    x = np.array([0.5, 1.2, 2.3, 3.1, 4.0, 4.8]) # Vector de entrada: voltajes reales del tubo Pitot
+    M = len(x) # Número de filas: cantidad de puntos experimentales (6)
+    N = 2  ## Grado + 1 (número de coeficientes: x^0 y x^1), 
+    A = my_Vandermonde(x, N, M) #Matriz calculada con nuestra función
+Asol = np.vander(x, N, increasing=True) # Matriz exacta de referencia con NumPy (increasing=True ordena de x^0 a x^(N-1))
+print (Asol - A) # Diferencia entre la matriz de referencia y la calculada con nuestra función, TIENE Q DAR 0, ENTONCES COINCIDEN
+
+
+
+
+
+
+
+
+
+
