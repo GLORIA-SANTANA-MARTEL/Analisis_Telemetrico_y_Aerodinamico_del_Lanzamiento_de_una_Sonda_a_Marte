@@ -1,5 +1,5 @@
 import numpy as np
-from fichero_matematico import my_Gauss, my_LU, my_Jacobi, my_GaussSeidel, my_Vandermonde, my_regression_vandermonde, my_polynomial
+from fichero_matematico import my_Gauss, my_LU, my_Jacobi, my_GaussSeidel, my_Vandermonde, my_regression_vandermonde, my_polynomial, my_trapecio_compuesto, my_interpolante, my_derivative, my_bisection
 from numpy import array
 from numpy.linalg import solve, norm
 
@@ -158,6 +158,20 @@ def Test_polynomial():
         print("Test Polynomial: CORRECTO")
     else:
         print("Test Polynomial: ERROR") 
+
+
+## TEST INTEGRACIÓN (Regla del Trapecio)
+def Test_integration():
+    # Si integramos f(x) = x entre 0 y 2, el área exacta es 2.0
+    x = np.linspace(0, 2, 100)
+    y = x
+    resultado = my_trapecio_compuesto(x, y)
+    esperado = 2.0
+    if abs(resultado - esperado) < 1e-2:
+        print("Test Integración: CORRECTO")
+    else:
+        print("Test Integración: ERROR")
+
 
 
 
