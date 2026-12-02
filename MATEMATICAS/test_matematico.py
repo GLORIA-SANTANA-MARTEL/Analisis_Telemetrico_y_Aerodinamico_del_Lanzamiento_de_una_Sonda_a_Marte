@@ -119,7 +119,14 @@ def Test_regression_vandermonde():
 
 ##TEST POLINOMIAL
 def Test_polynomial():
-    pass
+    w= np.array([1,2,3]) #Polinomio: 1 + 2*x + 3*x^2
+    x= 2.0
+    valor= my_polynomial(w, x) # 1+4+12=17
+    val_exacto= 17.0
+    if abs(valor - val_exacto) < 1e-12:
+        print("Test Polynomial: CORRECTO")
+    else:
+        print("Test Polynomial: ERROR") 
 
 
 
