@@ -1,5 +1,5 @@
 import numpy as np
-from MATEMATICAS.fichero_matematico import my_Gauss, my_LU, my_regression_vandermonde, my_polynomial
+from MATEMATICAS.fichero_matematico import my_Gauss, my_LU, my_bisection, my_derivative, my_interpolante, my_regression_vandermonde, my_polynomial, my_trapecio_acumulado
 
 #0.DATOS DE PARTIDA
 
@@ -32,21 +32,33 @@ def calibrar_sensor():
 
 #3.RECONSTRUCCION DE LA TRAYECTORIA (ALTITUD)
 def reconstruir_trayectoria_altitud():
-    return None
+    altitudes= my_trapecio_acumulado(t_vuelo, v_vuelo)
+    return altitudes
 
 
 #4.ESTIMACION DE LA DENSIDAD ATMOSFERICA
 def estimar_densidad_atmosferica():
-    return None
+    altitudes= reconstruir_trayectoria_altitud()
+    densidades= my_interpolante(altitudes_tab, densidades_tab, altitudes)
+    return densidades
 
 
 #5.CALCULO DE ACELERACION ESTRUCTURAL
 def calcular_aceleracion_estructural():
-    return None
+    #Hay que derivar la velocidad respecto al tiempo para obtener la aceleración.
+    aceleraciones= my_derivative(t_vuelo, v_vuelo)
+    return aceleraciones
 
 
 
 
 #6.INSTANTE CRITICO DEL VUELO (MACH TARGET)
 def calcular_instante_critico():
-    return None
+    v_target= 340.0 #velocidad que queremos alcanzar 
+    def f(t):
+        v_actual = 2500 * (1 / (1 + np.exp(-0.05 * (t - 60)))) - 118
+        return v_actual - v_target
+    # Aplicamos tu método de bisección entre los segundos 0 y 120 del vuelo
+    t_critico = my_bisection(f, 0.0, 120.0)
+    return t_critico
+   
