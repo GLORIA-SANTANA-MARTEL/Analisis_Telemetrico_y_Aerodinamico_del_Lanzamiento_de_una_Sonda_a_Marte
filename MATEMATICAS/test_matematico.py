@@ -1,7 +1,7 @@
 
 from numpy import array
 from numpy.linalg import solve, norm
-from fichero_matematico import my_Gauss, my_LU, my_Jacobi, my_GaussSeidel
+from fichero_matematico import my_Gauss, my_LU, my_Jacobi, my_GaussSeidel, 
 
 # 1.TEST RESOLUCION DE SISTEMAS LINEALES
 
@@ -90,3 +90,7 @@ def Test_iterative():
 if __name__ == "__main__":
     Test_direct()
     Test_iterative()
+
+
+
+# 2. TEST REGRESION 
