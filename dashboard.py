@@ -10,14 +10,13 @@ VTARGET_MAX_MS = 1000      # [m/s]
 
 
 # 1. GRÁFICA DE MASAS
-# 1. GRÁFICA DE MASAS
 def grafica_masas(ax, gauss, lu):
     ax.clear()
 
     tanques = ["Tanque 1", "Tanque 2", "Tanque 3"]
-    ax.plot(tanques, gauss, "o-", label="Gauss")
-    ax.plot(tanques, lu, "x--", label="LU")
-
+    ax.plot(tanques, gauss, "o-", color="orange", label="Gauss")
+    ax.plot(tanques, lu, "x--", color="deeppink", label="LU")
+    
     ax.set_title("Balance de Masas de Propelente", fontsize=20)
     ax.set_xlabel("Tanques de propelente", fontsize=18)
     ax.set_ylabel("Masa [kg]", fontsize=18)
@@ -37,12 +36,12 @@ def grafica_sensor(ax, voltaje, presion, coeficientes):
     ax.clear()
 
     v, p = array(voltaje), array(presion)
-    ax.plot(v, p, "o", label="Datos sensor")
+    ax.plot(v, p, "o", color="deeppink", label="Datos sensor")
 
     if coeficientes is not None:
         # regression_vandermonde devuelve [ordenada, pendiente]
         ordenada, pendiente = coeficientes
-        ax.plot(v, pendiente * v + ordenada, label="Recta de calibración")
+        ax.plot(v, pendiente * v + ordenada, color="orange", label="Recta de calibración")
         texto = (f"Pendiente: {pendiente:.4f} kPa/V\n"
                  f"Ordenada: {ordenada:.4f} kPa")
     else:
@@ -61,11 +60,11 @@ def grafica_sensor(ax, voltaje, presion, coeficientes):
 def grafica_altitud(ax, tiempo, altitud):
     ax.clear()
 
-    ax.plot(tiempo, altitud, label="Altitud")
+    ax.plot(tiempo, altitud, color="orange", label="Altitud")
     ax.fill_between(tiempo, altitud, alpha=0.15)
 
     i = argmax(altitud)
-    ax.plot(tiempo[i], altitud[i], "o", label="Altitud máxima")
+    ax.plot(tiempo[i], altitud[i], "o", color="deeppink", label="Altitud máxima")
     ax.text(0.02, 0.95,
             f"Máxima: {altitud[i]:.2f} m\nTiempo: {tiempo[i]:.2f} s",
             transform=ax.transAxes, va="top", fontsize=11)
@@ -82,7 +81,7 @@ def grafica_altitud(ax, tiempo, altitud):
 def grafica_densidad(ax, altitud, densidad):
     ax.clear()
 
-    ax.plot(altitud, densidad, label="Densidad")
+    ax.plot(altitud, densidad, color="deeppink", label="Densidad")
     ax.fill_between(altitud, densidad, alpha=0.15)
 
     ax.text(0.02, 0.95,
@@ -101,11 +100,11 @@ def grafica_densidad(ax, altitud, densidad):
 def grafica_aceleracion(ax, tiempo, aceleracion):
     ax.clear()
 
-    ax.plot(tiempo, aceleracion, label="Aceleración")
-    ax.axhline(0, linestyle="--", label="Aceleración nula")
+    ax.plot(tiempo, aceleracion, color="orange", label="Aceleración")
+    ax.axhline(0, linestyle="--", color="blue", label="Aceleración nula")
 
     i = argmax(aceleracion)
-    ax.plot(tiempo[i], aceleracion[i], "o", label="Máxima aceleración")
+    ax.plot(tiempo[i], aceleracion[i], "o", color="deeppink", label="Máxima aceleración")
     ax.text(0.02, 0.95,
             f"Máxima: {aceleracion[i]:.2f} m/s²\nTiempo: {tiempo[i]:.2f} s",
             transform=ax.transAxes, va="top", fontsize=14)
@@ -122,8 +121,8 @@ def grafica_aceleracion(ax, tiempo, aceleracion):
 def grafica_mach1(ax, tiempo, mach, vtarget):
     ax.clear()
 
-    ax.plot(tiempo, mach, label="Número de Mach")
-    ax.axhline(1, linestyle="--", label="Mach 1")
+    ax.plot(tiempo, mach, color="deeppink", label="Número de Mach")
+    ax.axhline(1, linestyle="--", color="blue", label="Mach 1")
 
     ax.text(0.02, 0.95,
             f"Velocidad diana: {vtarget:.0f} m/s\nTiempo crítico: pendiente de calcular",
@@ -142,7 +141,7 @@ def grafica_mach1(ax, tiempo, mach, vtarget):
 # ============================================================
 
 def lanzar_dashboard():
-    """Crea la ventana única con RadioButtons y Slider y la muestra."""
+    # Crea la ventana única con RadioButtons y Slider y la muestra.
 
     # DATOS
     gauss, lu = calcular_masas()
@@ -162,18 +161,16 @@ def lanzar_dashboard():
     ax_radio = plt.axes([0.04, 0.35, 0.18, 0.40])
     radio = RadioButtons(ax_radio,
                         ["Masas", "Sensor", "Altitud", "Densidad", "Aceleración", "Mach 1"],
-                        activecolor="pink")
+                        activecolor="deeppink")
 
     # Tamaño de las etiquetas
     for etiqueta in radio.labels:
         etiqueta.set_fontsize(16)
 
-    # Tamaño de los círculos
-    for linea in radio.ax.get_children():
-        if hasattr(linea, "set_markersize"):
-            linea.set_markersize(12)
-    
+    # Título del menú
     ax_radio.set_title("Seleccionar apartado", fontsize=20, pad=20)
+
+
 
     # SLIDER
     ax_slider = plt.axes([0.40, 0.08, 0.48, 0.04])
@@ -211,6 +208,8 @@ def lanzar_dashboard():
 
     actualizar_grafica("Masas")
     plt.show()
+
+
 
 if __name__ == "__main__":
     lanzar_dashboard()
