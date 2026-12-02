@@ -128,7 +128,7 @@ def my_Vandermonde(x, N, M):
     return array( [  [ x[j]**i for i in range(N) ] for j in range(M) ] ) 
 
 ## Regression Vandermonde
-def regression_vandermonde(x, y, N): 
+def my_regression_vandermonde(x, y, N): 
 
       M = len(x)
       A = my_Vandermonde(x, N, M) 
@@ -173,7 +173,7 @@ def my_trapecio_acumulado(x, y):
 def my_simpson(x,y):
   numero_subintervalos = len(x) - 1 #uno menos q el numero de nodos
   if numero_subintervalos % 2 != 0: #no es par
-     raise ValueError("Número impar de intervalos") #esto interrumpe la ejecución y lanza error explicito en la entrada, a diferencia del none q no cortaria el programa ahora sino q crearia errores al llamar a la funcion mas adelante
+     raise ValueError("Número impar de intervalos, no se puede aplicar la regla de Simpson") #esto interrumpe la ejecución y lanza error explicito en la entrada, a diferencia del none q no cortaria el programa ahora sino q crearia errores al llamar a la funcion mas adelante
   else:
     dx = x[1:] - x[:-1] #120 anchos
     subint1 = dx[0::2] #ancho, salta 1 punto entre medias de 2 puntos
