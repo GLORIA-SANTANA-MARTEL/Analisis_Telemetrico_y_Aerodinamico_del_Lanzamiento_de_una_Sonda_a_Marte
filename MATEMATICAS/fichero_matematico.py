@@ -54,52 +54,17 @@ def my_Gauss(A, b):
 
 ### LU
 
-def my_LU_factorizar(A):
-    # Factoriza A en P·A = L·U con pivoteo parcial, sin modificar A.
-
-    # Devuelve L (triangular inferior con unos en la diagonal), U (triangular superior) y orden, vector de enteros tal que A[orden] == L @ U.
-    # Supone A cuadrada. Si es singular lanza ValueError.
-    
-    U = np.array(A, dtype=float)  # copia en float: no toca A y evita el casting
-    N = U.shape[0]
-    L = np.eye(N)                 # aquí se guardan los multiplicadores
-    orden = np.arange(N)          # registra cómo se reordenan las filas
-
-    # Bucle justificado: el paso k usa la matriz ya transformada por el paso k-1
-    for k in range(N):
-        fila_pivote = my_elegir_pivote(U, k)
-        if fila_pivote != k:
-            U[[k, fila_pivote], :] = U[[fila_pivote, k], :]
-            orden[[k, fila_pivote]] = orden[[fila_pivote, k]]
-            L[[k, fila_pivote], :k] = L[[fila_pivote, k], :k]
-
-        # Multiplicadores de todas las filas de debajo, a la vez (sin bucle)
-        L[k + 1:, k] = U[k + 1:, k] / U[k, k]
-        # Fila_i <- Fila_i - multiplicador_i * Fila_k, para todas las filas a la vez
-        U[k + 1:, k:] -= np.outer(L[k + 1:, k], U[k, k:])
-        U[k + 1:, k] = 0.0  # por construcción valen 0; evita restos de ~1e-17
-
-    return L, U, orden
 
 
-def my_LU_resolver(L, U, orden, b):
-    # Resuelve A·x = b con la factorización P·A = L·U de my_LU_factorizar.
-    # Dos pasos: L·y = b[orden] (hacia delante) y U·x = y (hacia atrás).
-    # No modifica b, x sale en las unidades de la incógnita del sistema.
+def my_LU(A,b): 
   
-    N = len(b)
-    b_ordenado = np.array(b, dtype=float)[orden]  # indexar con un array copia
+  LU, piv = lu_factor(A)
+  print("LU=", LU)
+  print("pivot=", piv)
 
-    # Bucles justificados: cada y[i] necesita los y anteriores y cada x[i]
-    # necesita los x posteriores, así que no se pueden calcular a la vez
-    y = np.zeros(N)
-    for i in range(N):
-        y[i] = b_ordenado[i] - np.dot(L[i, :i], y[:i])  # diagonal de L = 1
-
-    x = np.zeros(N)
-    for i in range(N - 1, -1, -1):
-        x[i] = (y[i] - np.dot(U[i, i + 1:], x[i + 1:])) / U[i, i]
-    return x
+  x = lu_solve((LU, piv), b)
+  print("x =", x, matmul(A,x)-b)
+  return x
 
 
 def my_LU(A, b):
@@ -171,7 +136,7 @@ def my_Vandermonde(x, N, M):
     return array( [  [ x[j]**i for i in range(N) ] for j in range(M) ] ) 
 
 ## Regression Vandermonde
-def regression_vandermonde(x, y, N): 
+def my_regression_vandermonde(x, y, N): 
 
       M = len(x)
       A = my_Vandermonde(x, N, M) 
@@ -216,7 +181,7 @@ def my_trapecio_acumulado(x, y):
 def my_simpson(x,y):
   numero_subintervalos = len(x) - 1 #uno menos q el numero de nodos
   if numero_subintervalos % 2 != 0: #no es par
-     raise ValueError("Número impar de intervalos") #esto interrumpe la ejecución y lanza error explicito en la entrada, a diferencia del none q no cortaria el programa ahora sino q crearia errores al llamar a la funcion mas adelante
+     raise ValueError("Número impar de intervalos, no se puede aplicar la regla de Simpson") #esto interrumpe la ejecución y lanza error explicito en la entrada, a diferencia del none q no cortaria el programa ahora sino q crearia errores al llamar a la funcion mas adelante
   else:
     dx = x[1:] - x[:-1] #120 anchos
     subint1 = dx[0::2] #ancho, salta 1 punto entre medias de 2 puntos

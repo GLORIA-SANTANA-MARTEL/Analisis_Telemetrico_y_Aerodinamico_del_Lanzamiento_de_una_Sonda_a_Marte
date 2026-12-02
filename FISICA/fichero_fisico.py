@@ -1,5 +1,5 @@
 import numpy as np
-from MATEMATICAS.fichero_matematico import my_Gauss, my_LU, regression_vandermonde, my_polynomial
+from MATEMATICAS.fichero_matematico import my_Gauss, my_LU, my_regression_vandermonde, my_polynomial
 
 #0.DATOS DE PARTIDA
 
@@ -27,7 +27,7 @@ def calcular_masas():
 
 #2.CALIBRACION DEL SENSOR DE PRESION DINAMICA
 def calibrar_sensor():
-    coeficientes=regression_vandermonde(V_sensor, P_sensor, 2)
+    coeficientes= my_regression_vandermonde(V_sensor, P_sensor, 2)
     return coeficientes
 
 #3.RECONSTRUCCION DE LA TRAYECTORIA (ALTITUD)

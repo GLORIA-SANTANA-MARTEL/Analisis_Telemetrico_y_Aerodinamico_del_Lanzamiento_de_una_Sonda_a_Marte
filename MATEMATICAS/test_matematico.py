@@ -1,7 +1,7 @@
-
+import numpy as np
+from fichero_matematico import my_Gauss, my_LU, my_Jacobi, my_GaussSeidel, my_Vandermonde, my_regression_vandermonde, my_polynomial
 from numpy import array
 from numpy.linalg import solve, norm
-from fichero_matematico import my_Gauss, my_LU, my_Jacobi, my_GaussSeidel
 
 # 1.TEST RESOLUCION DE SISTEMAS LINEALES
 
@@ -85,8 +85,53 @@ def Test_iterative():
     print("Scipy Error =", xsol-xscipy)
 
 
-# EJECUCION
 
+
+
+
+# 2. TEST REGRESION LINEAL
+
+##TEST VANDERMONDE
+def Test_vandermonde(): 
+    x = np.array([0.5, 1.2, 2.3, 3.1, 4.0, 4.8]) # Vector de entrada: voltajes reales del tubo Pitot
+    M = len(x) # Número de filas: cantidad de puntos experimentales (6)
+    N = 2  ## Grado + 1 (número de coeficientes: x^0 y x^1), 
+    A = my_Vandermonde(x, N, M) #Matriz calculada con nuestra función
+    Asol = np.vander(x, N, increasing=True) # Matriz exacta de referencia con NumPy (increasing=True ordena de x^0 a x^(N-1))
+    if norm(Asol - A) < 1e-15:  #es nuestro cero
+        print("Test Vandermonde: CORRECTO") #si coinciden
+    else:
+        print("Test Vandermonde: ERROR") #no coinciden
+
+  
+##TEST REGRESION VANDERMONDE
+def Test_regression_vandermonde():
+    x = np.array([0.5, 1.2, 2.3, 3.1, 4.0, 4.8])
+    y = np.array([10.1, 25.5, 48.0, 65.2, 83.9, 101.3])
+    N = 2
+    w = my_regression_vandermonde(x, y, N)
+    wsol = np.polyfit(x, y, N-1)[::-1]  # NumPy devuelve los coeficientes en orden descendente, por lo que se invierte
+    if norm(wsol - w) < 1e-12: # Norma de la diferencia: si es menor que 1e-12, los coeficientes coinciden, # Se usa 1e-12 por los pequeños redondeos de cálculo frente a NumPy
+        print("Test Regresion Vandermonde: CORRECTO")
+    else:
+        print("Test Regresion Vandermonde: ERROR")
+
+
+##TEST POLINOMIAL
+def Test_polynomial():
+    pass
+
+
+
+
+
+
+
+
+# EJECUCION
 if __name__ == "__main__":
     Test_direct()
     Test_iterative()
+    Test_vandermonde()
+    Test_regression_vandermonde()
+    Test_polynomial()
