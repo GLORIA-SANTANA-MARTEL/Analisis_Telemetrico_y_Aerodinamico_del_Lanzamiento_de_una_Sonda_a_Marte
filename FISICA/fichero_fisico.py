@@ -62,4 +62,4 @@ def calcular_instante_critico():
     t_critico = my_bisection(f, 0.0, 120.0)
     return t_critico
    
-return oki if oki
+return oki if oki #jefa
