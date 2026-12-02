@@ -174,7 +174,16 @@ def Test_integration():
         print("Test Integración: ERROR")
 
 
-
+## TEST DERIVACIÓN
+def Test_derivative():
+    x = np.linspace(0,10,100)
+    y = x**2
+    dydx_resultado = my_derivative(x,y)
+    dydx_esperado = 2*x
+    if norm(dydx_resultado[1:-1] - dydx_esperado[1:-1]) < 1e-2:
+        print("Test Derivative: CORRECTO")
+    else:
+        print("Test Derivative: ERROR")
 
 
 
@@ -188,3 +197,5 @@ if __name__ == "__main__":
     Test_vandermonde()
     Test_regression_vandermonde()
     Test_polynomial()
+    Test_integration()
+    Test_derivative()
