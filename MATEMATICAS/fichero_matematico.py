@@ -51,7 +51,8 @@ def my_pivoting_row_swapping(A,b,k,N):
 
 
 
-### LU CAMBIARLOOOO
+### LU  CAMBIARLOOOO ARRIBA CEPEDA DIPUTADO
+
 
 
 def my_LU(A,b): 
