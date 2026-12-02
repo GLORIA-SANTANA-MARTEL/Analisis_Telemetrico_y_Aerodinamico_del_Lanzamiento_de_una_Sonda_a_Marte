@@ -5,7 +5,7 @@ from numpy.linalg import solve, norm
 
 # 1.TEST RESOLUCION DE SISTEMAS LINEALES
 
-## TEST DIRECTOS
+## DIRECTOS
 
 def Test_direct():
 
@@ -26,9 +26,11 @@ def Test_direct():
     print("SISTEMA DE PRUEBA")
     print("Gauss solution: x =", x1)
     print("Gauss Error =", xsol-x1)
+    comprobar(x1, xscipy, xsol)
 
     print("\nLU solution: x =", x2)
     print("LU Error =", xsol-x2)
+    comprobar(x2, xscipy, xsol)
 
     print("\nScipy solution: x =", xscipy)
     print("Scipy Error =", xsol-xscipy)
@@ -50,9 +52,11 @@ def Test_direct():
     print("\n\nSISTEMA REAL DEL PROYECTO")
     print("Gauss solution: x =", x1)
     print("Gauss Error =", xsol-x1)
+    comprobar(x1, xscipy, xsol)
 
     print("\nLU solution: x =", x2)
     print("LU Error =", xsol-x2)
+    comprobar(x2, xscipy, xsol)
 
     print("\nScipy solution: x =", xscipy)
     print("Scipy Error =", xsol-xscipy)
@@ -77,16 +81,43 @@ def Test_iterative():
 
     print("\nJacobi solution: x =", x1)
     print("Jacobi Error =", xsol-x1)
+    comprobar(x1, xscipy, xsol)
 
     print("\nGauss-Seidel solution: x =", x2)
     print("Gauss-Seidel Error =", xsol-x2)
+    comprobar(x2, xscipy, xsol)
 
     print("\nScipy solution: x =", xscipy)
     print("Scipy Error =", xsol-xscipy)
 
+### COMPROBACIONES (se llaman desde los tests de abajo)
 
+TOLERANCIA_TEST = 1e-8  # [adimensional] diferencia máxima admitida respecto a SciPy / error máximo admitido
 
+def comprobar(x_user, x_scipy, xsol, tol=TOLERANCIA_TEST):
+    # Imprime los veredictos de un método propio frente a SciPy.
+    # No modifica nada: solo compara x_user, x_scipy y xsol.
 
+    err_user = xsol - x_user
+    err_scipy = xsol - x_scipy
+
+    # ¿La solución coincide con la de SciPy?
+    if np.allclose(x_user, x_scipy, rtol=0, atol=tol):
+        print("   -> SOLUCIÓN CORRECTA")
+    else:
+        print("   -> SOLUCIÓN INCORRECTA")
+
+    # ¿El error coincide con el de SciPy?
+    if np.allclose(err_user, err_scipy, rtol=0, atol=tol):
+        print("   -> ERROR CORRECTO")
+    else:
+        print("   -> ERROR INCORRECTO")
+
+    # ¿El error es menor que la tolerancia?
+    if np.max(np.abs(err_user)) < tol:
+        print("   -> ERROR DENTRO DE LOS LÍMITES")
+    else:
+        print("   -> ERROR FUERA DE LOS LÍMITES")
 
 
 # 2. TEST REGRESION LINEAL
