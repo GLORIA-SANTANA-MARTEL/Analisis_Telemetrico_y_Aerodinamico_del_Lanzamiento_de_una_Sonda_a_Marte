@@ -17,10 +17,10 @@ def grafica_masas(ax, gauss, lu):
     ax.plot(tanques, lu, "x--", label="LU")
 
     # Configurar tamaño, título y nombres de los ejes
-    ax.set_title("Balance de Masas de Propelente", fontsize=10)
-    ax.set_xlabel("Tanques de propelente", fontsize=9)
-    ax.set_ylabel("Masa [kg]", fontsize=9)
-    ax.tick_params(axis="both", labelsize=8)
+    ax.set_title("Balance de Masas de Propelente", fontsize=20)
+    ax.set_xlabel("Tanques de propelente", fontsize=20)
+    ax.set_ylabel("Masa [kg]", fontsize=20)
+    ax.tick_params(axis="both", labelsize=20)
 
     # Establecer los límites del eje vertical
     ax.set_ylim(0, 26000)
@@ -28,7 +28,7 @@ def grafica_masas(ax, gauss, lu):
     # Añadir cuadrícula y leyenda
     ax.grid(True)
     ax.set_axisbelow(True)
-    ax.legend(fontsize=8)
+    ax.legend(fontsize=20)
 
 
 
@@ -54,15 +54,15 @@ def grafica_sensor(ax, voltaje, presion, coeficientes):
         ax.plot(voltaje, ajuste, "-", label="Recta de calibración")
 
     # Configurar título y ejes
-    ax.set_title("Calibración del Sensor de Presión Dinámica", fontsize=10)
-    ax.set_xlabel("Voltaje del sensor [V]", fontsize=9)
-    ax.set_ylabel("Presión dinámica [kPa]", fontsize=9)
-    ax.tick_params(axis="both", labelsize=8)
+    ax.set_title("Calibración del Sensor de Presión Dinámica", fontsize=20)
+    ax.set_xlabel("Voltaje del sensor [V]", fontsize=20)
+    ax.set_ylabel("Presión dinámica [kPa]", fontsize=20)
+    ax.tick_params(axis="both", labelsize=20)
 
     # Añadir cuadrícula y leyenda
     ax.grid(True)
     ax.set_axisbelow(True)
-    ax.legend(fontsize=8)
+    ax.legend(fontsize=20)
 
 
 
@@ -77,15 +77,15 @@ def grafica_altitud(ax, tiempo, altitud):
     ax.plot(tiempo, altitud, label="Altitud")
 
     # Configurar título y nombres de los ejes
-    ax.set_title("Reconstrucción de la Trayectoria: Altitud", fontsize=10)
-    ax.set_xlabel("Tiempo [s]", fontsize=9)
-    ax.set_ylabel("Altitud [m]", fontsize=9)
-    ax.tick_params(axis="both", labelsize=8)
+    ax.set_title("Reconstrucción de la Trayectoria: Altitud", fontsize=20)
+    ax.set_xlabel("Tiempo [s]", fontsize=20)
+    ax.set_ylabel("Altitud [m]", fontsize=20)
+    ax.tick_params(axis="both", labelsize=20)
 
     # Añadir cuadrícula y leyenda
     ax.grid(True)
     ax.set_axisbelow(True)
-    ax.legend(fontsize=8)
+    ax.legend(fontsize=20)
 
 
 
@@ -100,15 +100,15 @@ def grafica_densidad(ax, tiempo, densidad):
     ax.plot(tiempo, densidad, label="Densidad")
 
     # Configurar título y nombres de los ejes
-    ax.set_title("Estimación de la Densidad con la Altitud", fontsize=10)
-    ax.set_xlabel("Tiempo [s]", fontsize=9)
-    ax.set_ylabel("Densidad [kg/m³]", fontsize=9)
-    ax.tick_params(axis="both", labelsize=8)
+    ax.set_title("Estimación de la Densidad con la Altitud", fontsize=20)
+    ax.set_xlabel("Tiempo [s]", fontsize=20)
+    ax.set_ylabel("Densidad [kg/m³]", fontsize=20)
+    ax.tick_params(axis="both", labelsize=20)
 
     # Añadir cuadrícula y leyenda
     ax.grid(True)
     ax.set_axisbelow(True)
-    ax.legend(fontsize=8)
+    ax.legend(fontsize=20)
 
 
 
@@ -123,15 +123,15 @@ def grafica_aceleracion(ax, tiempo, aceleracion):
     ax.plot(tiempo, aceleracion, label="Aceleración")
 
     # Configurar título y nombres de los ejes
-    ax.set_title("Evolución de la Aceleración", fontsize=10)
-    ax.set_xlabel("Tiempo [s]", fontsize=9)
-    ax.set_ylabel("Aceleración [m/s²]", fontsize=9)
-    ax.tick_params(axis="both", labelsize=8)
+    ax.set_title("Evolución de la Aceleración", fontsize=20)
+    ax.set_xlabel("Tiempo [s]", fontsize=20)
+    ax.set_ylabel("Aceleración [m/s²]", fontsize=20)
+    ax.tick_params(axis="both", labelsize=20)
 
     # Añadir cuadrícula y leyenda
     ax.grid(True)
     ax.set_axisbelow(True)
-    ax.legend(fontsize=8)
+    ax.legend(fontsize=20)
 
 
 
@@ -150,15 +150,15 @@ def grafica_mach1(ax, tiempo, velocidad, t_crit, v_target):
     ax.plot(t_crit, v_target, "o", label= "Instante crítico (t_crit)")
 
     # Configurar título y nombres de los ejes
-    ax.set_title("Instante Crítico del Vuelo (Mach 1 / Velocidad Diana)", fontsize=10)
-    ax.set_xlabel("Tiempo [s]", fontsize=9)
-    ax.set_ylabel("Velocidad [m/s]", fontsize=9)
-    ax.tick_params(axis="both", labelsize=8)
+    ax.set_title("Instante Crítico del Vuelo (Mach 1 / Velocidad Diana)", fontsize=20)
+    ax.set_xlabel("Tiempo [s]", fontsize=20)
+    ax.set_ylabel("Velocidad [m/s]", fontsize=20)
+    ax.tick_params(axis="both", labelsize=20)
 
     # Añadir cuadrícula y leyenda
     ax.grid(True)
     ax.set_axisbelow(True)
-    ax.legend(fontsize=8)
+    ax.legend(fontsize=20)
 
 
 

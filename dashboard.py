@@ -10,6 +10,7 @@ VTARGET_MAX_MS = 1000      # [m/s]
 
 
 # 1. GRÁFICA DE MASAS
+# 1. GRÁFICA DE MASAS
 def grafica_masas(ax, gauss, lu):
     ax.clear()
 
@@ -17,18 +18,19 @@ def grafica_masas(ax, gauss, lu):
     ax.plot(tanques, gauss, "o-", label="Gauss")
     ax.plot(tanques, lu, "x--", label="LU")
 
-    ax.set_title("Balance de Masas de Propelente")
-    ax.set_xlabel("Tanques de propelente")
-    ax.set_ylabel("Masa [kg]")
+    ax.set_title("Balance de Masas de Propelente", fontsize=20)
+    ax.set_xlabel("Tanques de propelente", fontsize=18)
+    ax.set_ylabel("Masa [kg]", fontsize=18)
     ax.set_ylim(0, 26000)
+
+    ax.tick_params(axis="both", labelsize=14)
 
     ax.text(0.02, 0.95,
             f"Total Gauss: {sum(gauss):.2f} kg\nTotal LU: {sum(lu):.2f} kg",
-            transform=ax.transAxes, va="top")
+            transform=ax.transAxes, va="top", fontsize=11)
 
     ax.grid(True)
-    ax.legend()
-
+    ax.legend(fontsize=14)
 
 # 2. GRÁFICA DEL SENSOR
 def grafica_sensor(ax, voltaje, presion, coeficientes):
@@ -46,13 +48,13 @@ def grafica_sensor(ax, voltaje, presion, coeficientes):
     else:
         texto = "Coeficientes pendientes de calcular"
 
-    ax.text(0.02, 0.95, texto, transform=ax.transAxes, va="top")
-    ax.set_title("Calibración del Sensor de Presión Dinámica")
-    ax.set_xlabel("Voltaje [V]")
-    ax.set_ylabel("Presión dinámica [kPa]")
+    ax.text(0.02, 0.95, texto, transform=ax.transAxes, va="top", fontsize=11)
+    ax.set_title("Calibración del Sensor de Presión Dinámica", fontsize=20)
+    ax.set_xlabel("Voltaje [V]", fontsize=18)
+    ax.set_ylabel("Presión dinámica [kPa]", fontsize=18)
 
     ax.grid(True)
-    ax.legend()
+    ax.legend(fontsize=14)
 
 
 # 3. GRÁFICA DE ALTITUD
@@ -66,14 +68,14 @@ def grafica_altitud(ax, tiempo, altitud):
     ax.plot(tiempo[i], altitud[i], "o", label="Altitud máxima")
     ax.text(0.02, 0.95,
             f"Máxima: {altitud[i]:.2f} m\nTiempo: {tiempo[i]:.2f} s",
-            transform=ax.transAxes, va="top")
+            transform=ax.transAxes, va="top", fontsize=11)
 
-    ax.set_title("Reconstrucción de la Trayectoria: Altitud")
-    ax.set_xlabel("Tiempo [s]")
-    ax.set_ylabel("Altitud [m]")
+    ax.set_title("Reconstrucción de la Trayectoria: Altitud", fontsize=20)
+    ax.set_xlabel("Tiempo [s]", fontsize=18)
+    ax.set_ylabel("Altitud [m]", fontsize=18)
 
     ax.grid(True)
-    ax.legend()
+    ax.legend(fontsize=14)
 
 
 # 4. GRÁFICA DE DENSIDAD
@@ -85,14 +87,14 @@ def grafica_densidad(ax, altitud, densidad):
 
     ax.text(0.02, 0.95,
             f"Inicial: {densidad[0]:.4f} kg/m³\nFinal: {densidad[-1]:.4f} kg/m³",
-            transform=ax.transAxes, va="top")
-
-    ax.set_title("Variación de la Densidad con la Altitud")
-    ax.set_xlabel("Altitud [m]")
-    ax.set_ylabel("Densidad [kg/m³]")
+            transform=ax.transAxes, va="top", fontsize=14)
+    
+    ax.set_title("Variación de la Densidad con la Altitud", fontsize=20)
+    ax.set_xlabel("Altitud [m]", fontsize=18)
+    ax.set_ylabel("Densidad [kg/m³]", fontsize=18)
 
     ax.grid(True)
-    ax.legend()
+    ax.legend(fontsize=14)
 
 
 # 5. GRÁFICA DE ACELERACIÓN
@@ -106,14 +108,14 @@ def grafica_aceleracion(ax, tiempo, aceleracion):
     ax.plot(tiempo[i], aceleracion[i], "o", label="Máxima aceleración")
     ax.text(0.02, 0.95,
             f"Máxima: {aceleracion[i]:.2f} m/s²\nTiempo: {tiempo[i]:.2f} s",
-            transform=ax.transAxes, va="top")
+            transform=ax.transAxes, va="top", fontsize=14)
 
-    ax.set_title("Evolución de la Aceleración")
-    ax.set_xlabel("Tiempo [s]")
-    ax.set_ylabel("Aceleración [m/s²]")
+    ax.set_title("Evolución de la Aceleración", fontsize=20)
+    ax.set_xlabel("Tiempo [s]", fontsize=18)
+    ax.set_ylabel("Aceleración [m/s²]", fontsize=18)
 
     ax.grid(True)
-    ax.legend()
+    ax.legend(fontsize=14)
 
 
 # 6. GRÁFICA DE MACH 1
@@ -125,14 +127,14 @@ def grafica_mach1(ax, tiempo, mach, vtarget):
 
     ax.text(0.02, 0.95,
             f"Velocidad diana: {vtarget:.0f} m/s\nTiempo crítico: pendiente de calcular",
-            transform=ax.transAxes, va="top")
+            transform=ax.transAxes, va="top", fontsize=14)
 
-    ax.set_title("Evolución del Número de Mach")
-    ax.set_xlabel("Tiempo [s]")
-    ax.set_ylabel("Número de Mach")
+    ax.set_title("Evolución del Número de Mach", fontsize=20)
+    ax.set_xlabel("Tiempo [s]", fontsize=18)
+    ax.set_ylabel("Número de Mach", fontsize=18)
 
     ax.grid(True)
-    ax.legend()
+    ax.legend(fontsize=14)
 
 
 # ============================================================
@@ -155,12 +157,23 @@ def lanzar_dashboard():
     fig, ax = plt.subplots(figsize=(12, 7))
     plt.subplots_adjust(left=0.30, bottom=0.20, top=0.85)
 
-    fig.suptitle("Análisis Telemétrico y Aerodinámico del Lanzamiento de una Sonda a Marte")
+    fig.suptitle("Análisis Telemétrico y Aerodinámico del Lanzamiento de una Sonda a Marte", fontsize=25)
 
     ax_radio = plt.axes([0.04, 0.35, 0.18, 0.40])
     radio = RadioButtons(ax_radio,
-                         ["Masas", "Sensor", "Altitud", "Densidad", "Aceleración", "Mach 1"])
-    ax_radio.set_title("Seleccionar apartado")
+                        ["Masas", "Sensor", "Altitud", "Densidad", "Aceleración", "Mach 1"],
+                        activecolor="pink")
+
+    # Tamaño de las etiquetas
+    for etiqueta in radio.labels:
+        etiqueta.set_fontsize(16)
+
+    # Tamaño de los círculos
+    for linea in radio.ax.get_children():
+        if hasattr(linea, "set_markersize"):
+            linea.set_markersize(12)
+    
+    ax_radio.set_title("Seleccionar apartado", fontsize=20, pad=20)
 
     # SLIDER
     ax_slider = plt.axes([0.40, 0.08, 0.48, 0.04])
