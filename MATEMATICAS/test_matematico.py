@@ -92,7 +92,6 @@ if __name__ == "__main__":
     Test_iterative()
 
 
-
 # 2. TEST REGRESION LINEAL
 
 ##TEST VANDERMONDE
@@ -102,6 +101,7 @@ def test_vandermonde():
     N = 2  ## Grado + 1 (número de coeficientes: x^0 y x^1), 
     A = my_Vandermonde(x, N, M) #Matriz calculada con nuestra función
     Asol = np.vander(x, N, increasing=True) # Matriz exacta de referencia con NumPy (increasing=True ordena de x^0 a x^(N-1))
+<<<<<<< HEAD
     if norm(Asol - A) < 1e-15:  #es nuestro cero
         print("Test Vandermonde: CORRECTO") #coinciden
     else:
@@ -126,3 +126,6 @@ def test_polynomial():
 
 
 
+=======
+    print(Asol - A) # Diferencia entre la matriz de referencia y la calculada con nuestra función, TIENE Q DAR 0, ENTONCES COINCIDEN
+>>>>>>> f04da6041bf9289814fc1bc4474e95d32150da28
