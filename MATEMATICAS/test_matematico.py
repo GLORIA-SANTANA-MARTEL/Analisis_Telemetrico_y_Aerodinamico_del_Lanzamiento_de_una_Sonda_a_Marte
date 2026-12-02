@@ -9,33 +9,6 @@ from numpy.linalg import solve, norm
 
 def Test_direct():
 
-    # Sistema de prueba
-    A = array([[10, -1,  2,  0],
-               [-1, 11, -1,  3],
-               [ 2, -1, 10, -1],
-               [ 0,  3, -1,  8]])
-
-    b = array([6, 25, -11, 15])
-
-    xsol = array([1, 2, -1, 1])
-
-    x1 = my_Gauss(A.copy(),b.copy())
-    x2 = my_LU(A,b)
-    xscipy = solve(A,b)
-
-    print("SISTEMA DE PRUEBA")
-    print("Gauss solution: x =", x1)
-    print("Gauss Error =", xsol-x1)
-    comprobar(x1, xscipy, xsol)
-
-    print("\nLU solution: x =", x2)
-    print("LU Error =", xsol-x2)
-    comprobar(x2, xscipy, xsol)
-
-    print("\nScipy solution: x =", xscipy)
-    print("Scipy Error =", xsol-xscipy)
-
-
     # Sistema real del proyecto
     A = array([[1, 1, 1],
                [1, 1, -1],
@@ -49,7 +22,34 @@ def Test_direct():
     x2 = my_LU(A,b)
     xscipy = solve(A,b)
 
-    print("\n\nSISTEMA REAL DEL PROYECTO")
+    print("SISTEMA REAL DEL PROYECTO")
+    print("Gauss solution: x =", x1)
+    print("Gauss Error =", xsol-x1)
+    comprobar(x1, xscipy, xsol)
+
+    print("\nLU solution: x =", x2)
+    print("LU Error =", xsol-x2)
+    comprobar(x2, xscipy, xsol)
+
+    print("\nScipy solution: x =", xscipy)
+    print("Scipy Error =", xsol-xscipy)
+
+
+    # Sistema de prueba
+    A = array([[ 9,  2, -1,  0],
+                [ 2, 12,  3, -2],
+                [-1,  3, 11,  1],
+                [ 0, -2,  1,  7]])
+
+    b = array([22, -23, 6, 33])
+
+    xsol = array([3, -2, 1, 4])
+
+    x1 = my_Gauss(A.copy(),b.copy())
+    x2 = my_LU(A,b)
+    xscipy = solve(A,b)
+
+    print("\n\nSISTEMA DE PRUEBA")
     print("Gauss solution: x =", x1)
     print("Gauss Error =", xsol-x1)
     comprobar(x1, xscipy, xsol)
@@ -66,14 +66,15 @@ def Test_direct():
 
 def Test_iterative():
 
-    A = array([[10, -1,  2,  0],
-               [-1, 11, -1,  3],
-               [ 2, -1, 10, -1],
-               [ 0,  3, -1,  8]])
+    # Sistema de prueba
+    A = array([[ 9,  2, -1,  0],
+                [ 2, 12,  3, -2],
+                [-1,  3, 11,  1],
+                [ 0, -2,  1,  7]])
 
-    b = array([6, 25, -11, 15])
+    b = array([22, -23, 6, 33])
 
-    xsol = array([1, 2, -1, 1])
+    xsol = array([3, -2, 1, 4])
 
     x1 = my_Jacobi(A,b)
     x2 = my_GaussSeidel(A,b)
@@ -90,7 +91,7 @@ def Test_iterative():
     print("\nScipy solution: x =", xscipy)
     print("Scipy Error =", xsol-xscipy)
 
-### COMPROBACIONES (se llaman desde los tests de abajo)
+### COMPROBACIONES
 
 TOLERANCIA_TEST = 1e-8  # [adimensional] diferencia máxima admitida respecto a SciPy / error máximo admitido
 
