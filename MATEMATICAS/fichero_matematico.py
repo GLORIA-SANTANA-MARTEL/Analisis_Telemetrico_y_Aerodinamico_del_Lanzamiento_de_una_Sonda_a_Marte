@@ -228,7 +228,7 @@ def my_secante(f, x0, x1):
   while abs (x1-x0) >= tolerance and n_iterations < 100:
      n_iterations += 1
      x2 = x0 - (f(x0) / (f(x1) - f(x0))) * (x1-x0)
-     x0 = x1 #para la nueva secante descarto descarto solo el punto más viejo (x0) y me quedo con x1 y x2
+     x0 = x1 #para la nueva secante descarto solo el punto más viejo (x0) y me quedo con x1 y x2
      x1 = x2 #ojo se pone aqui y no antes pq sino perderia el dato de x1
   return x1   
   
