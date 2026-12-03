@@ -1,7 +1,12 @@
 import matplotlib.pyplot as plt
 from matplotlib.widgets import RadioButtons, Slider
 from numpy import array, argmax
-from FISICA.fichero_fisico import calcular_masas, calibrar_sensor, V_sensor, P_sensor
+from FISICA.fichero_fisico import (
+    V_sensor, P_sensor, calcular_masas, calibrar_sensor,
+    reconstruir_trayectoria_altitud, estimar_densidad_atmosferica,
+    calcular_aceleracion_estructural, calcular_instante_critico,
+    t_vuelo, v_vuelo
+)
 
 # Constantes del slider de velocidad diana
 VTARGET_INICIAL_MS = 340   # [m/s] valor por defecto del enunciado (Mach 1)
@@ -14,7 +19,7 @@ def grafica_masas(ax, gauss, lu):
     ax.clear()
 
     tanques = ["Tanque 1", "Tanque 2", "Tanque 3"]
-    ax.plot(tanques, gauss, "o-", color="orange", label="Gauss")
+    
     ax.plot(tanques, lu, "x--", color="deeppink", label="LU")
     
     ax.set_title("Balance de Masas de Propelente", fontsize=20)
@@ -147,10 +152,18 @@ def lanzar_dashboard():
     gauss, lu = calcular_masas()
     coeficientes = calibrar_sensor()
 
-    # Provisionales: sustituir cuando estén calculados los apartados 3 a 6
-    tiempo = [0, 0, 0]
-    altitud, densidad = [0, 0, 0], [0, 0, 0]
-    aceleracion, mach = [0, 0, 0], [0, 0, 0]
+    # Apartado 3: Reconstrucción de la trayectoria
+    tiempo = t_vuelo
+    altitud = reconstruir_trayectoria_altitud()
+
+    # Apartado 4: Estimación de la densidad atmosférica
+    densidad = estimar_densidad_atmosferica()
+
+    # Apartado 5: Cálculo de la aceleración estructural
+    aceleracion = calcular_aceleracion_estructural()
+
+    # Apartado 6: Número de Mach
+    mach = v_vuelo / VTARGET_INICIAL_MS
 
     # FIGURA Y MENÚ
     fig, ax = plt.subplots(figsize=(12, 7))
@@ -193,6 +206,7 @@ def lanzar_dashboard():
         elif apartado == "Aceleración":
             grafica_aceleracion(ax, tiempo, aceleracion)
         elif apartado == "Mach 1":
+            mach = v_vuelo / slider.val
             grafica_mach1(ax, tiempo, mach, slider.val)
 
         fig.canvas.draw_idle()
