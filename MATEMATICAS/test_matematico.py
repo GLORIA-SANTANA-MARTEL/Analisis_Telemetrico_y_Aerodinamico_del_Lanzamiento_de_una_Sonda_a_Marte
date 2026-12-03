@@ -1,5 +1,5 @@
 import numpy as np
-from fichero_matematico import my_Gauss, my_LU, my_Jacobi, my_GaussSeidel, my_Vandermonde, my_regression_vandermonde, my_polynomial
+from fichero_matematico import my_Gauss, my_LU, my_Jacobi, my_GaussSeidel, my_Vandermonde, my_regression_vandermonde, my_polynomial, my_sumas_riemann
 from numpy import array
 from numpy.linalg import solve, norm
 
@@ -129,8 +129,18 @@ def Test_polynomial():
         print("Test Polynomial: ERROR") 
 
 
-
-
+# 3.INTEGRACION NUMERICA:
+##SUMAS DE RIEMANN
+def Test_sumas_riemann():
+    x= np.array([0, 1, 2, 3, 4]) 
+    y= np.array([0, 1, 4, 9, 16])
+    I_izquierda,I_derecha= my_sumas_riemann(x,y)
+    I_izquierda_exacto= 14
+    I_derecha_exacto= 30 
+    if abs(I_izquierda - I_izquierda_exacto) < 1e-12 and abs(I_derecha - I_derecha_exacto) < 1e-12:
+        print("Test Sumas Riemann: CORRECTO")
+    else:
+        print("Test Sumas Riemann: ERROR")
 
 
 
