@@ -213,3 +213,21 @@ def lanzar_dashboard():
 
 if __name__ == "__main__":
     lanzar_dashboard()
+
+
+
+from ALERTAS.fichero_alertas import evaluar_alertas
+
+# Dentro de vuestra función de actualización de gráfica:
+mensaje_alerta, color_alerta = evaluar_alertas(masas, v_vuelo, aceleraciones, t_critico)
+
+ax.text(
+    0.98, 0.95, mensaje_alerta,
+    transform=ax.transAxes,
+    fontsize=9,
+    fontweight="bold",
+    color="white",
+    verticalalignment="top",
+    horizontalalignment="right",
+    bbox=dict(boxstyle="round,pad=0.5", facecolor=color_alerta, alpha=0.85)
+)
