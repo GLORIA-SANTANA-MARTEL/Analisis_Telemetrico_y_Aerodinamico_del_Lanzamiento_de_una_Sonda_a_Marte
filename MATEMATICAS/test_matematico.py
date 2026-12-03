@@ -180,7 +180,8 @@ def Test_derivative():
     y = x**2
     dydx_resultado = my_derivative(x,y)
     dydx_esperado = 2*x
-    if norm(dydx_resultado[1:-1] - dydx_esperado[1:-1]) < 1e-2:
+    #Se excluye el primer y el último punto, donde la derivada usa diferencias más aproximadas y calcula la magnitud total del error
+    if norm(dydx_resultado[1:-1] - dydx_esperado[1:-1]) < 1e-2: 
         print("Test Derivative: CORRECTO")
     else:
         print("Test Derivative: ERROR")
