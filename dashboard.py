@@ -39,7 +39,7 @@ def grafica_masas(ax, gauss, lu, color):
     ax.tick_params(axis="both", labelsize=14)
 
     ax.text(0.02, 0.95,
-            f"Total Gauss: {sum(gauss):.2f} kg\nTotal LU: {sum(lu):.2f} kg",
+            f"Total LU: {sum(lu):.2f} kg",
             transform=ax.transAxes, va="top", fontsize=11)
 
     ax.grid(True)
@@ -175,11 +175,11 @@ def lanzar_dashboard():
 
     # FIGURA Y MENÚ
     fig, ax = plt.subplots(figsize=(12, 7))
-    plt.subplots_adjust(left=0.30, bottom=0.20, top=0.85)
+    plt.subplots_adjust(left=0.30, bottom=0.32, top=0.71)
 
-    fig.suptitle("Análisis Telemétrico y Aerodinámico del Lanzamiento de una Sonda a Marte", fontsize=25)
+    fig.suptitle("Análisis Telemétrico y Aerodinámico\n del Lanzamiento de una Sonda a Marte", fontsize=25)
 
-    ax_radio = plt.axes([0.04, 0.35, 0.18, 0.40])
+    ax_radio = plt.axes([0.029, 0.28, 0.16, 0.40])
     radio = RadioButtons(ax_radio,
                         ["Masas", "Sensor", "Altitud", "Densidad", "Aceleración", "Mach 1"],
                         activecolor="deeppink")
@@ -189,7 +189,7 @@ def lanzar_dashboard():
         etiqueta.set_fontsize(16)
 
     # Título del menú
-    ax_radio.set_title("Seleccionar apartado", fontsize=20, pad=20)
+    ax_radio.set_title("Seleccionar\napartado", fontsize=20, pad=20)
 
 
 
