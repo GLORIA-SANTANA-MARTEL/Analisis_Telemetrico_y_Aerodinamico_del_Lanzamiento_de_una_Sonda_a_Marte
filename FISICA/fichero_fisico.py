@@ -14,6 +14,7 @@ t_vuelo = np.linspace(0, 120, 121)
 # Perfil de velocidad simulado [m/s] (modelo logistico)
 v_vuelo = 2500 * (1 / (1 + np.exp(-0.05 * (t_vuelo- 60))))- 118
 
+
 #1.BALANCE DE MASAS DE PROPELENTE
 def calcular_masas():
     A = np.array([[1.0, 1.0, 1.0],[1.0, 1.0, -1.0],[1.0, -2.0, 0.0]])
@@ -29,6 +30,7 @@ def calcular_masas():
 def calibrar_sensor():
     coeficientes= my_regression_vandermonde(V_sensor, P_sensor, 2)
     return coeficientes
+
 
 #3.RECONSTRUCCION DE LA TRAYECTORIA (ALTITUD)
 def reconstruir_trayectoria_altitud():
@@ -50,19 +52,10 @@ def calcular_aceleracion_estructural():
     return aceleraciones
 
 
-
-
-#6.INSTANTE CRITICO DEL VUELO (MACH TARGET)
-def calcular_instante_critico():
-    v_target= 340.0 #velocidad que queremos alcanzar 
+# 6. INSTANTE CRITICO DEL VUELO (MACH TARGET)
+def calcular_instante_critico(v_target=340.0):
     def f(t):
         v_actual = 2500 * (1 / (1 + np.exp(-0.05 * (t - 60)))) - 118
         return v_actual - v_target
-    # Aplicamos tu método de bisección entre los segundos 0 y 120 del vuelo
     t_critico = my_bisection(f, 0.0, 120.0)
     return t_critico
-<<<<<<< HEAD
-   
-return oki if oki #jefa
-=======
->>>>>>> 750889a6f0f8dbac98c4863f1dd9f401d7c3215a
