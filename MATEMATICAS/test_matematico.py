@@ -1,5 +1,5 @@
 import numpy as np
-from fichero_matematico import my_Gauss, my_LU, my_Jacobi, my_GaussSeidel, my_Vandermonde, my_regression_vandermonde, my_polynomial, my_trapecio_compuesto, my_interpolante, my_derivative, my_bisection
+from fichero_matematico import my_Gauss, my_LU, my_Jacobi, my_GaussSeidel, my_Vandermonde, my_regression_vandermonde, my_polynomial, my_trapecio_compuesto, my_interpolante, my_derivative, my_newton, my_secante, my_bisection
 from numpy import array
 from numpy.linalg import solve, norm
 
@@ -8,33 +8,6 @@ from numpy.linalg import solve, norm
 ## DIRECTOS
 
 def Test_direct():
-
-    # Sistema de prueba
-    A = array([[10, -1,  2,  0],
-               [-1, 11, -1,  3],
-               [ 2, -1, 10, -1],
-               [ 0,  3, -1,  8]])
-
-    b = array([6, 25, -11, 15])
-
-    xsol = array([1, 2, -1, 1])
-
-    x1 = my_Gauss(A.copy(),b.copy())
-    x2 = my_LU(A,b)
-    xscipy = solve(A,b)
-
-    print("SISTEMA DE PRUEBA")
-    print("Gauss solution: x =", x1)
-    print("Gauss Error =", xsol-x1)
-    comprobar(x1, xscipy, xsol)
-
-    print("\nLU solution: x =", x2)
-    print("LU Error =", xsol-x2)
-    comprobar(x2, xscipy, xsol)
-
-    print("\nScipy solution: x =", xscipy)
-    print("Scipy Error =", xsol-xscipy)
-
 
     # Sistema real del proyecto
     A = array([[1, 1, 1],
@@ -49,7 +22,34 @@ def Test_direct():
     x2 = my_LU(A,b)
     xscipy = solve(A,b)
 
-    print("\n\nSISTEMA REAL DEL PROYECTO")
+    print("SISTEMA REAL DEL PROYECTO")
+    print("Gauss solution: x =", x1)
+    print("Gauss Error =", xsol-x1)
+    comprobar(x1, xscipy, xsol)
+
+    print("\nLU solution: x =", x2)
+    print("LU Error =", xsol-x2)
+    comprobar(x2, xscipy, xsol)
+
+    print("\nScipy solution: x =", xscipy)
+    print("Scipy Error =", xsol-xscipy)
+
+
+    # Sistema de prueba
+    A = array([[ 9,  2, -1,  0],
+                [ 2, 12,  3, -2],
+                [-1,  3, 11,  1],
+                [ 0, -2,  1,  7]])
+
+    b = array([22, -23, 6, 33])
+
+    xsol = array([3, -2, 1, 4])
+
+    x1 = my_Gauss(A.copy(),b.copy())
+    x2 = my_LU(A,b)
+    xscipy = solve(A,b)
+
+    print("\n\nSISTEMA DE PRUEBA")
     print("Gauss solution: x =", x1)
     print("Gauss Error =", xsol-x1)
     comprobar(x1, xscipy, xsol)
@@ -66,14 +66,15 @@ def Test_direct():
 
 def Test_iterative():
 
-    A = array([[10, -1,  2,  0],
-               [-1, 11, -1,  3],
-               [ 2, -1, 10, -1],
-               [ 0,  3, -1,  8]])
+    # Sistema de prueba
+    A = array([[ 9,  2, -1,  0],
+                [ 2, 12,  3, -2],
+                [-1,  3, 11,  1],
+                [ 0, -2,  1,  7]])
 
-    b = array([6, 25, -11, 15])
+    b = array([22, -23, 6, 33])
 
-    xsol = array([1, 2, -1, 1])
+    xsol = array([3, -2, 1, 4])
 
     x1 = my_Jacobi(A,b)
     x2 = my_GaussSeidel(A,b)
@@ -90,7 +91,7 @@ def Test_iterative():
     print("\nScipy solution: x =", xscipy)
     print("Scipy Error =", xsol-xscipy)
 
-### COMPROBACIONES (se llaman desde los tests de abajo)
+### COMPROBACIONES
 
 TOLERANCIA_TEST = 1e-8  # [adimensional] diferencia máxima admitida respecto a SciPy / error máximo admitido
 
@@ -173,10 +174,50 @@ def Test_integration():
         print("Test Integración: ERROR")
 
 
+## TEST DERIVACIÓN
+def Test_derivative():
+    x = np.linspace(0,10,100)
+    y = x**2
+    dydx_resultado = my_derivative(x,y)
+    dydx_esperado = 2*x
+    if norm(dydx_resultado[1:-1] - dydx_esperado[1:-1]) < 1e-2:
+        print("Test Derivative: CORRECTO")
+    else:
+        print("Test Derivative: ERROR")
 
 
+## TEST NEWTON
+def Test_newton():
+    f = lambda x : x**2 - 4
+    dfdx = lambda x : 2*x
+    raiz_resultado = my_newton(f, dfdx, 3)
+    raiz_esperado = 2
+    if abs(raiz_resultado - raiz_esperado) < 1e-12:
+        print("Test Newton: CORRECTO")
+    else:
+        print("Test Newton: ERROR")
 
 
+## TEST SECANTE
+def Test_secante():
+    f = lambda x : x**2 - 4
+    raiz_secante = my_secante(f,1,3)
+    raiz_actual = 2
+    if abs(raiz_secante-raiz_actual) < 1e-12:
+        print("Test Secante: CORRECTO")
+    else:
+        print("Test Secante: ERROR")
+
+
+## TEST BISECCIÓN
+def Test_bisection():
+    f = lambda x : x**2 - 4
+    raiz_biseccion= my_bisection(f,0,3)
+    raiz_solucion = 2
+    if abs(raiz_biseccion - raiz_solucion) < 1e-12:
+        print("Test Bisection: CORRECTO")
+    else:
+        print("Test Bisection: ERROR")
 
 
 
@@ -187,3 +228,8 @@ if __name__ == "__main__":
     Test_vandermonde()
     Test_regression_vandermonde()
     Test_polynomial()
+    Test_integration()
+    Test_derivative()
+    Test_newton()
+    Test_secante()
+    Test_bisection()

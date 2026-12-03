@@ -61,5 +61,8 @@ def calcular_instante_critico():
     # Aplicamos tu método de bisección entre los segundos 0 y 120 del vuelo
     t_critico = my_bisection(f, 0.0, 120.0)
     return t_critico
+<<<<<<< HEAD
    
 return oki if oki #jefa
+=======
+>>>>>>> 750889a6f0f8dbac98c4863f1dd9f401d7c3215a
