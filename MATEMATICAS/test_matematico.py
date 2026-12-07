@@ -1,5 +1,5 @@
 import numpy as np
-from fichero_matematico import my_Gauss, my_LU, my_Jacobi, my_GaussSeidel, my_Vandermonde, my_regression_vandermonde, my_polynomial, my_sumas_riemann
+from fichero_matematico import my_Gauss, my_LU, my_Jacobi, my_GaussSeidel, my_Vandermonde, my_regression_vandermonde, my_polynomial, my_sumas_riemann, my_trapecio_compuesto, my_simpson, my_interpolante, my_derivative, my_newton, my_secante, my_bisection
 from numpy import array
 from numpy.linalg import solve, norm
 
@@ -140,8 +140,93 @@ def Test_sumas_riemann():
     if abs(I_izquierda - I_izquierda_exacto) < 1e-12 and abs(I_derecha - I_derecha_exacto) < 1e-12:
         print("Test Sumas Riemann: CORRECTO")
     else:
-        print("Test Sumas Riemann: ERROR")
+        print("Test Integración: ERROR")
 
+## TEST INTEGRACIÓN (Regla del Trapecio)
+def Test_integration():
+    # Si integramos f(x) = x entre 0 y 2, el área exacta es 2.0
+    x = np.linspace(0, 2, 100)
+    y = x
+    resultado = my_trapecio_compuesto(x, y)
+    esperado = 2.0
+    if abs(resultado - esperado) < 1e-2:
+        print("Test Integración: CORRECTO")
+    else:
+        print("Test Integración: ERROR")
+
+## TEST SIMPSON #con vectores x,y sencillos
+# x e y deben tener la misma longitud y ser de longitud impar
+def Test_simpson():
+    x= np.array([0, 1, 2, 3, 4])
+    y= np.array([0, 1, 4, 9, 16])
+    resultado= my_simpson(x,y)
+    esperado= 21.333333333333332    
+    if abs(resultado - esperado) < 1e-12:
+        print("Test Simpson: CORRECTO") 
+    else:
+        print("Test Simpson: ERROR")
+
+
+## TEST INTERPOLANTE ATMOSFERA
+def Test_interpolante_atmosfera():
+
+    altitudes = np.array([0, 5000, 10000])
+    densidades = np.array([1.225, 0.736, 0.413])
+
+    resultado = my_interpolante(altitudes, densidades, 7500)
+
+    esperado = 0.5745
+
+    if abs(resultado - esperado) < 1e-4:
+        print("Test Interpolante Atmosfera: CORRECTO")
+    else:
+        print("Test Interpolante Atmosfera: ERROR")
+
+## TEST DERIVACIÓN
+def Test_derivative():
+    x = np.linspace(0,10,100)
+    y = x**2
+    dydx_resultado = my_derivative(x,y)
+    dydx_esperado = 2*x
+    #Se excluye el primer y el último punto, donde la derivada usa diferencias más aproximadas y calcula la magnitud total del error
+    if norm(dydx_resultado[1:-1] - dydx_esperado[1:-1]) < 1e-2: 
+        print("Test Derivative: CORRECTO")
+    else:
+        print("Test Derivative: ERROR")
+
+
+## TEST NEWTON
+def Test_newton():
+    f = lambda x : x**2 - 4
+    dfdx = lambda x : 2*x
+    raiz_resultado = my_newton(f, dfdx, 3)
+    raiz_esperado = 2
+    if abs(raiz_resultado - raiz_esperado) < 1e-12:
+        print("Test Newton: CORRECTO")
+    else:
+        print("Test Newton: ERROR")
+
+
+## TEST SECANTE
+def Test_secante():
+    f = lambda x : x**2 - 4
+    raiz_secante = my_secante(f,1,3)
+    raiz_actual = 2
+    if abs(raiz_secante-raiz_actual) < 1e-12:
+        print("Test Secante: CORRECTO")
+    else:
+        print("Test Secante: ERROR")
+
+
+## TEST BISECCIÓN
+def Test_bisection():
+    f = lambda x : x**2 - 4
+    raiz_biseccion= my_bisection(f,0,3)
+    raiz_solucion = 2
+    if abs(raiz_biseccion - raiz_solucion) < 1e-12:
+        print("Test Bisection: CORRECTO")
+    else:
+        print("Test Bisection: ERROR")
 
 
 
@@ -152,3 +237,11 @@ if __name__ == "__main__":
     Test_vandermonde()
     Test_regression_vandermonde()
     Test_polynomial()
+    Test_sumas_riemann()
+    Test_integration()  
+    Test_simpson()
+    Test_interpolante_atmosfera()
+    Test_derivative()
+    Test_newton()
+    Test_secante()
+    Test_bisection()
