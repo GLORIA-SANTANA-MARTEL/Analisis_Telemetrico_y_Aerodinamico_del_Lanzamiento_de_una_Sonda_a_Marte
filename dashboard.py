@@ -22,7 +22,7 @@ VTARGET_MAX_MS = 1000      # [m/s]
 
 
 # 1. GRÁFICA DE MASAS
-def grafica_masas(ax, gauss, lu, color):
+def grafica_masas(ax, lu, color):
     ax.clear()
 
     tanques = ["Tanque 1", "Tanque 2", "Tanque 3"]
@@ -47,7 +47,7 @@ def grafica_sensor(ax, voltaje, presion, coeficientes, color):
     ax.clear()
 
     v, p = array(voltaje), array(presion)
-    ax.plot(v, p, "o", color=color, label="Datos sensor")
+    ax.plot(v, p, "o", color="orange", label="Datos sensor")
 
     if coeficientes is not None:
         # regression_vandermonde devuelve [ordenada, pendiente]
@@ -154,7 +154,7 @@ def lanzar_dashboard():
     # Crea la ventana única con RadioButtons y Slider y la muestra.
 
     # DATOS
-    gauss, lu = calcular_masas()
+    lu = calcular_masas()
     coeficientes = calibrar_sensor()
 
     # Apartado 3: Reconstrucción de la trayectoria
@@ -202,7 +202,7 @@ def lanzar_dashboard():
 
         if apartado == "Masas":
             hay_alerta, color, texto = alerta_masas(lu)
-            grafica_masas(ax, gauss, lu, color)
+            grafica_masas(ax, lu, color)
             mostrar_cartel_alerta(ax, hay_alerta, texto)
 
         elif apartado == "Sensor":
