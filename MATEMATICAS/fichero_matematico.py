@@ -233,7 +233,24 @@ def my_interpolante(x_datos, y_datos, x):
     y = np.interp(x, x_datos, y_datos)
     return y
 
+def my_lagrange(x_datos, y_datos, x):
 
+    n = len(x_datos)
+
+    P = 0
+
+    for i in range(n):
+
+        Li = 1
+
+        for j in range(n):
+
+            if j != i:
+                Li = Li * (x - x_datos[j]) / (x_datos[i] - x_datos[j])
+
+        P = P + y_datos[i] * Li
+
+    return P
 
 # 5.DERIVACION NUMERICA 1D
 def my_derivative(x, y):  # x:vector tiempo ; y:vector velocidad PARA EL APARTADO 5 SI, LUEGO NO
