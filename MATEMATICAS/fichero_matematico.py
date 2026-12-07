@@ -228,10 +228,7 @@ def my_simpson(x,y):
 
 
 # 4.INTERPOLACION 1D
-def my_interpolante(x_datos, y_datos, x):
     # Interpolación lineal entre los puntos conocidos
-    y = np.interp(x, x_datos, y_datos)
-    return y
 
 def my_lagrange(x_datos, y_datos, x):
 
