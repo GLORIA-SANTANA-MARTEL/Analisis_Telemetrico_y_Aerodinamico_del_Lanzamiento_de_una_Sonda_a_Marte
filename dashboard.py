@@ -15,9 +15,6 @@ from ALERTAS.fichero_alertas import (
     mostrar_cartel_alerta
 )
 
-
-
-
 # Constantes del slider de velocidad diana
 VTARGET_INICIAL_MS = 340   # [m/s] valor por defecto del enunciado (Mach 1)
 VTARGET_MIN_MS = 300       # [m/s]

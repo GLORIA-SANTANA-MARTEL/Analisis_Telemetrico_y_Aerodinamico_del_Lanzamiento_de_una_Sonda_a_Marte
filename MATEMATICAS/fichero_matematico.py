@@ -2,7 +2,7 @@
 from numpy import dot, array, zeros, matmul, transpose
 from numpy.linalg import norm
 import numpy as np
-from numpy.linalg import cond, solve
+from numpy.linalg import cond
 
 #1.RESOLUCION DE SISTEMAS LINEALES
 
@@ -162,24 +162,23 @@ def my_GaussSeidel(A,b):
 #2.REGRESION LINEAL
 
 ## Vandermonde
-def my_Vandermonde(x, N, M): 
+def my_Vandermonde(x, M, N): 
    
     return array( [  [ x[j]**i for i in range(N) ] for j in range(M) ] ) 
 
 ## Regression Vandermonde
 def my_regression_vandermonde(x, y, N): 
 
-      M = len(x)
-      A = my_Vandermonde(x, N, M) 
+    M = len(x)
+    A = my_Vandermonde(x, M, N) 
      
-      return solve( matmul(transpose(A), A ), matmul(transpose(A), y) ) 
+    return my_Gauss(matmul(transpose(A), A), matmul(transpose(A), y))
 
 ## Polynomial
-def my_polynomial(w, x): 
+def my_polynomial(w, x): #w es el vector de coeficientes con a0 y a1 que calculó la funcion anterior, x es el voltaje q mide el sensor
 
    N = len(w)
-   return sum(   w[k] * x**k for k in range(N) )
-
+   return sum(   w[k] * x**k for k in range(N) ) #devuleve la presion dinamica real ya (a0 + a1*V)
 
 # 3.INTEGRACION NUMERICA 1: TODAS SON GENERALES, VALEN SI NO SON EQUISPACIADOS (la variable respecto a la cual integro) LOS INTERVALOS (NO LOS SACO F.COMUN)
  
@@ -228,10 +227,7 @@ def my_simpson(x,y):
 
 
 # 4.INTERPOLACION 1D
-def my_interpolante(x_datos, y_datos, x):
-    # Interpolación lineal entre los puntos conocidos
-    y = np.interp(x, x_datos, y_datos)
-    return y
+
 
 
 
