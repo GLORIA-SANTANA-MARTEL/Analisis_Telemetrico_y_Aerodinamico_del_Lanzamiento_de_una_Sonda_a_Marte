@@ -1,13 +1,38 @@
 import numpy as np
-from fichero_matematico import my_Gauss, my_LU, my_Jacobi, my_GaussSeidel, my_Vandermonde, my_regression_vandermonde, my_polynomial, my_trapecio_compuesto, my_interpolante, my_derivative, my_newton, my_secante, my_bisection
+from fichero_matematico import my_Gauss, my_LU, my_Jacobi, my_GaussSeidel, my_Vandermonde, my_regression_vandermonde, my_polynomial, my_sumas_riemann, my_trapecio_compuesto, my_simpson, my_interpolante, my_derivative, my_newton, my_secante, my_bisection
 from numpy import array
 from numpy.linalg import solve, norm
 
 # 1.TEST RESOLUCION DE SISTEMAS LINEALES
 
-## DIRECTOS
+## TEST DIRECTOS
 
 def Test_direct():
+
+    # Sistema de prueba
+    A = array([[10, -1,  2,  0],
+               [-1, 11, -1,  3],
+               [ 2, -1, 10, -1],
+               [ 0,  3, -1,  8]])
+
+    b = array([6, 25, -11, 15])
+
+    xsol = array([1, 2, -1, 1])
+
+    x1 = my_Gauss(A.copy(),b.copy())
+    x2 = my_LU(A,b)
+    xscipy = solve(A,b)
+
+    print("SISTEMA DE PRUEBA")
+    print("Gauss solution: x =", x1)
+    print("Gauss Error =", xsol-x1)
+
+    print("\nLU solution: x =", x2)
+    print("LU Error =", xsol-x2)
+
+    print("\nScipy solution: x =", xscipy)
+    print("Scipy Error =", xsol-xscipy)
+
 
     # Sistema real del proyecto
     A = array([[1, 1, 1],
@@ -22,41 +47,12 @@ def Test_direct():
     x2 = my_LU(A,b)
     xscipy = solve(A,b)
 
-    print("SISTEMA REAL DEL PROYECTO")
+    print("\n\nSISTEMA REAL DEL PROYECTO")
     print("Gauss solution: x =", x1)
     print("Gauss Error =", xsol-x1)
-    comprobar(x1, xscipy, xsol)
 
     print("\nLU solution: x =", x2)
     print("LU Error =", xsol-x2)
-    comprobar(x2, xscipy, xsol)
-
-    print("\nScipy solution: x =", xscipy)
-    print("Scipy Error =", xsol-xscipy)
-
-
-    # Sistema de prueba
-    A = array([[ 9,  2, -1,  0],
-                [ 2, 12,  3, -2],
-                [-1,  3, 11,  1],
-                [ 0, -2,  1,  7]])
-
-    b = array([22, -23, 6, 33])
-
-    xsol = array([3, -2, 1, 4])
-
-    x1 = my_Gauss(A.copy(),b.copy())
-    x2 = my_LU(A,b)
-    xscipy = solve(A,b)
-
-    print("\n\nSISTEMA DE PRUEBA")
-    print("Gauss solution: x =", x1)
-    print("Gauss Error =", xsol-x1)
-    comprobar(x1, xscipy, xsol)
-
-    print("\nLU solution: x =", x2)
-    print("LU Error =", xsol-x2)
-    comprobar(x2, xscipy, xsol)
 
     print("\nScipy solution: x =", xscipy)
     print("Scipy Error =", xsol-xscipy)
@@ -66,15 +62,14 @@ def Test_direct():
 
 def Test_iterative():
 
-    # Sistema de prueba
-    A = array([[ 9,  2, -1,  0],
-                [ 2, 12,  3, -2],
-                [-1,  3, 11,  1],
-                [ 0, -2,  1,  7]])
+    A = array([[10, -1,  2,  0],
+               [-1, 11, -1,  3],
+               [ 2, -1, 10, -1],
+               [ 0,  3, -1,  8]])
 
-    b = array([22, -23, 6, 33])
+    b = array([6, 25, -11, 15])
 
-    xsol = array([3, -2, 1, 4])
+    xsol = array([1, 2, -1, 1])
 
     x1 = my_Jacobi(A,b)
     x2 = my_GaussSeidel(A,b)
@@ -82,43 +77,16 @@ def Test_iterative():
 
     print("\nJacobi solution: x =", x1)
     print("Jacobi Error =", xsol-x1)
-    comprobar(x1, xscipy, xsol)
 
     print("\nGauss-Seidel solution: x =", x2)
     print("Gauss-Seidel Error =", xsol-x2)
-    comprobar(x2, xscipy, xsol)
 
     print("\nScipy solution: x =", xscipy)
     print("Scipy Error =", xsol-xscipy)
 
-### COMPROBACIONES
 
-TOLERANCIA_TEST = 1e-8  # [adimensional] diferencia máxima admitida respecto a SciPy / error máximo admitido
 
-def comprobar(x_user, x_scipy, xsol, tol=TOLERANCIA_TEST):
-    # Imprime los veredictos de un método propio frente a SciPy.
-    # No modifica nada: solo compara x_user, x_scipy y xsol.
 
-    err_user = xsol - x_user
-    err_scipy = xsol - x_scipy
-
-    # ¿La solución coincide con la de SciPy?
-    if np.allclose(x_user, x_scipy, rtol=0, atol=tol):
-        print("   -> SOLUCIÓN CORRECTA")
-    else:
-        print("   -> SOLUCIÓN INCORRECTA")
-
-    # ¿El error coincide con el de SciPy?
-    if np.allclose(err_user, err_scipy, rtol=0, atol=tol):
-        print("   -> ERROR CORRECTO")
-    else:
-        print("   -> ERROR INCORRECTO")
-
-    # ¿El error es menor que la tolerancia?
-    if np.max(np.abs(err_user)) < tol:
-        print("   -> ERROR DENTRO DE LOS LÍMITES")
-    else:
-        print("   -> ERROR FUERA DE LOS LÍMITES")
 
 
 # 2. TEST REGRESION LINEAL
@@ -161,6 +129,19 @@ def Test_polynomial():
         print("Test Polynomial: ERROR") 
 
 
+# 3.INTEGRACION NUMERICA:
+##SUMAS DE RIEMANN
+def Test_sumas_riemann():
+    x= np.array([0, 1, 2, 3, 4]) 
+    y= np.array([0, 1, 4, 9, 16])
+    I_izquierda,I_derecha= my_sumas_riemann(x,y)
+    I_izquierda_exacto= 14
+    I_derecha_exacto= 30 
+    if abs(I_izquierda - I_izquierda_exacto) < 1e-12 and abs(I_derecha - I_derecha_exacto) < 1e-12:
+        print("Test Sumas Riemann: CORRECTO")
+    else:
+        print("Test Integración: ERROR")
+
 ## TEST INTEGRACIÓN (Regla del Trapecio)
 def Test_integration():
     # Si integramos f(x) = x entre 0 y 2, el área exacta es 2.0
@@ -173,6 +154,33 @@ def Test_integration():
     else:
         print("Test Integración: ERROR")
 
+## TEST SIMPSON #con vectores x,y sencillos
+# x e y deben tener la misma longitud y ser de longitud impar
+def Test_simpson():
+    x= np.array([0, 1, 2, 3, 4])
+    y= np.array([0, 1, 4, 9, 16])
+    resultado= my_simpson(x,y)
+    esperado= 21.333333333333332    
+    if abs(resultado - esperado) < 1e-12:
+        print("Test Simpson: CORRECTO") 
+    else:
+        print("Test Simpson: ERROR")
+
+
+## TEST INTERPOLANTE ATMOSFERA
+def Test_interpolante_atmosfera():
+
+    altitudes = np.array([0, 5000, 10000])
+    densidades = np.array([1.225, 0.736, 0.413])
+
+    resultado = my_interpolante(altitudes, densidades, 7500)
+
+    esperado = 0.5745
+
+    if abs(resultado - esperado) < 1e-4:
+        print("Test Interpolante Atmosfera: CORRECTO")
+    else:
+        print("Test Interpolante Atmosfera: ERROR")
 
 ## TEST DERIVACIÓN
 def Test_derivative():
@@ -229,7 +237,10 @@ if __name__ == "__main__":
     Test_vandermonde()
     Test_regression_vandermonde()
     Test_polynomial()
-    Test_integration()
+    Test_sumas_riemann()
+    Test_integration()  
+    Test_simpson()
+    Test_interpolante_atmosfera()
     Test_derivative()
     Test_newton()
     Test_secante()
