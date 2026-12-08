@@ -52,9 +52,11 @@ def alerta_instante_critico(t_critico):
     return hay_alerta, color, "¡ALERTA! Retraso en velocidad objetivo"
 
 
-# Función única para plantar el cartel rojo encima de cualquier gráfica
+# Función única para mostrar el cartel rojo encima de cualquier gráfica
 def mostrar_cartel_alerta(ax, hay_alerta, texto):
     if hay_alerta:
-        ax.text(0.5, 0.5, texto, transform=ax.transAxes,
-                color="white", fontsize=14, fontweight="bold", ha="center",
-                bbox=dict(facecolor="red", alpha=0.85, pad=8))
+        ax.text(0.5, 1.25, texto, transform=ax.transAxes,
+        color="white", fontsize=14, fontweight="bold",
+        ha="center", va="center",
+        bbox=dict(facecolor="red", alpha=0.85, pad=8))
+        
