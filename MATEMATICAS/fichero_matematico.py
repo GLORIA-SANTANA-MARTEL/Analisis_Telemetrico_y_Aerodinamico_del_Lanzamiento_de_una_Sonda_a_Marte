@@ -199,7 +199,7 @@ def my_trapecio_acumulado(x, y):
     I_trapecio_acumulado = np.zeros (len(x)) # Vector de 121 ceros (el primero en t=0 ya vale 0)
     I_trapecio_acumulado[1:] = np.cumsum(areas)  #Rellenamos desde t_1 hasta t_N con la suma acumulada, ESTO HACE CUMSUM [A1,  A1 + A2,  A1 + A2 + A3,  ...,  suma_total], el cero en t=0 lo pongo yo en la linea anterior, no cumsum ( no puede caluclar la integral de 0 a 0 pq no tiene sentido al no existir dx)
     return I_trapecio_acumulado
-#uso np.cumsum pq np.insert obliga a Python a crear una copia nueva del array y desplazar todos los elementos una posición a la derecha, tardaria mas
+
 
 ##Regla de Simpson (grado q=2, parábolas) numero intervalos par => numero nodos impar, 120 intervalos si es par pero no sirve para dar la trayectoria en segundos impares y la necesito para graficar, si el número de nodos fuera par, quedarían subintervalos impares y tendrías que resolver el último subintervalo suelto con la regla del trapecio
 def my_simpson(x,y):
@@ -243,7 +243,7 @@ def my_derivative(x, y):  # x:vector tiempo ; y:vector velocidad PARA EL APARTAD
 # 6.ECUACION NO LINEAL  busco las raices                                                 
 ##NEWTON
 def my_newton(f, dfdx, x0):
-    tolerance = 1e-15
+    tolerance = 1e-10
     n_iterations = 0
     x1 = x0
     dx = 1.0  #mayor q tol para poder entrar al while la 1vez (luego se sustituye)
@@ -256,7 +256,7 @@ def my_newton(f, dfdx, x0):
 
 ##SECANTE 
 def my_secante(f, x0, x1):
-    tolerance = 1e-15
+    tolerance = 1e-10
     n_iterations = 0
     while abs (x1-x0) >= tolerance and n_iterations < 100:
         n_iterations += 1
@@ -270,7 +270,7 @@ def my_secante(f, x0, x1):
 def my_bisection(f, a, b):
     x1, x2 = a, b
     n_iterations = 0 #empezamos en 0
-    tolerance = 1e-15
+    tolerance = 1e-10
     while abs (x1-x2) >= tolerance and n_iterations < 100:  #si pongo or y ya ha encontrado la raiz seguiria buscando
         n_iterations += 1
         xm = (x1+x2) / 2
