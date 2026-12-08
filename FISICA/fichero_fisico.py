@@ -19,11 +19,10 @@ v_vuelo = 2500 * (1 / (1 + np.exp(-0.05 * (t_vuelo- 60))))- 118
 def calcular_masas():
     A = np.array([[1.0, 1.0, 1.0],[1.0, 1.0, -1.0],[1.0, -2.0, 0.0]])
     b = np.array([50000.0, 15000.0, 0.0])
-##GAUSS
-    resultado_gauss=my_Gauss(A.copy(), b.copy())
+
 ##LU
     resultado_lu=my_LU(A.copy(), b.copy())
-    return resultado_gauss, resultado_lu
+    return resultado_lu
 
 
 #2.CALIBRACION DEL SENSOR DE PRESION DINAMICA

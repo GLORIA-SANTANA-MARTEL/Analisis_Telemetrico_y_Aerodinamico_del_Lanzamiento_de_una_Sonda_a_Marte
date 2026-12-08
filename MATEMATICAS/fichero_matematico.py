@@ -1,8 +1,8 @@
 ### Librerías de importación
-from numpy import dot, array, zeros, matmul, transpose
+from numpy import dot, array, zeros, matmul, transpose, searchsorted, clip
 from numpy.linalg import norm
 import numpy as np
-from numpy.linalg import cond, solve
+from numpy.linalg import cond
 
 #1.RESOLUCION DE SISTEMAS LINEALES
 
@@ -162,24 +162,23 @@ def my_GaussSeidel(A,b):
 #2.REGRESION LINEAL
 
 ## Vandermonde
-def my_Vandermonde(x, N, M): 
+def my_Vandermonde(x, M, N): 
    
     return array( [  [ x[j]**i for i in range(N) ] for j in range(M) ] ) 
 
 ## Regression Vandermonde
 def my_regression_vandermonde(x, y, N): 
 
-      M = len(x)
-      A = my_Vandermonde(x, N, M) 
+    M = len(x)
+    A = my_Vandermonde(x, M, N) 
      
-      return solve( matmul(transpose(A), A ), matmul(transpose(A), y) ) 
+    return my_Gauss(matmul(transpose(A), A), matmul(transpose(A), y))
 
 ## Polynomial
-def my_polynomial(w, x): 
+def my_polynomial(w, x): #w es el vector de coeficientes con a0 y a1 que calculó la funcion anterior, x es el voltaje q mide el sensor
 
    N = len(w)
-   return sum(   w[k] * x**k for k in range(N) )
-
+   return sum(   w[k] * x**k for k in range(N) ) #devuleve la presion dinamica real ya (a0 + a1*V)
 
 # 3.INTEGRACION NUMERICA 1: TODAS SON GENERALES, VALEN SI NO SON EQUISPACIADOS (la variable respecto a la cual integro) LOS INTERVALOS (NO LOS SACO F.COMUN)
  
@@ -230,24 +229,21 @@ def my_simpson(x,y):
 # 4.INTERPOLACION 1D
     # Interpolación lineal entre los puntos conocidos
 
-def my_lagrange(x_datos, y_datos, x):
+def my_interpolante(x_datos, y_datos, x):
 
-    n = len(x_datos)
+    i= np.searchsorted(x_datos, x) - 1
+    i = np.clip(i, 0, len(x_datos)-2)
 
-    P = 0
+    x1 = x_datos[i]
+    x2 = x_datos[i+1]
+    
+    y1 = y_datos[i]
+    y2 = y_datos[i+1]
 
-    for i in range(n):
+    y = y1 + (x-x1)*(y2-y1)/(x2-x1)
 
-        Li = 1
+    return y
 
-        for j in range(n):
-
-            if j != i:
-                Li = Li * (x - x_datos[j]) / (x_datos[i] - x_datos[j])
-
-        P = P + y_datos[i] * Li
-
-    return P
 
 # 5.DERIVACION NUMERICA 1D
 def my_derivative(x, y):  # x:vector tiempo ; y:vector velocidad PARA EL APARTADO 5 SI, LUEGO NO
