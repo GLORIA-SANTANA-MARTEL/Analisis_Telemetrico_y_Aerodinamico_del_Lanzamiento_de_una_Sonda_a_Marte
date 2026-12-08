@@ -1,5 +1,5 @@
 import numpy as np
-from MATEMATICAS.fichero_matematico import my_LU, my_bisection, my_derivative, my_lagrange, my_regression_vandermonde, my_trapecio_acumulado
+from A_MATEMATICAS.fichero_matematico import my_LU, my_bisection, my_derivative, my_lagrange, my_regression_vandermonde, my_trapecio_acumulado
 
 #0.DATOS DE PARTIDA
 

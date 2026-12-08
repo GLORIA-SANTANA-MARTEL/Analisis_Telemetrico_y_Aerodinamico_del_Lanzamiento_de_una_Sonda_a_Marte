@@ -2,14 +2,14 @@ import matplotlib.pyplot as plt
 from matplotlib.widgets import RadioButtons, Slider
 from numpy import array, argmax
 
-from FISICA.fichero_fisico import (
+from B_FISICA.fichero_fisico import (
     V_sensor, P_sensor, calcular_masas, calibrar_sensor,
     reconstruir_trayectoria_altitud, estimar_densidad_atmosferica,
     calcular_aceleracion_estructural, calcular_instante_critico,
     t_vuelo, v_vuelo
 )
 
-from ALERTAS.fichero_alertas import (
+from C_ALERTAS.fichero_alertas import (
     alerta_masas, alerta_calibracion, alerta_altitud,
     alerta_densidad, alerta_aceleracion, alerta_instante_critico,
     mostrar_cartel_alerta
