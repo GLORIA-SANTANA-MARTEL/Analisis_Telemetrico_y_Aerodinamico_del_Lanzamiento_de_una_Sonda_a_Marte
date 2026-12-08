@@ -159,19 +159,20 @@ def my_GaussSeidel(A, b, tol=1e-10, max_iter=100):
 #2.REGRESION LINEAL
 
 ## Vandermonde
-def my_Vandermonde(x, M, N): 
-    return array( [  [ x[j]**i for i in range(N) ] for j in range(M) ] ) 
+def my_Vandermonde(x, N):
+    x = np.array(x, dtype=float)
+    return x[:, None] ** np.arange(N)
 
 ## Regression Vandermonde
 def my_regression_vandermonde(x, y, N): 
-    M = len(x)
-    A = my_Vandermonde(x, M, N) 
+    A = my_Vandermonde(x, N) 
     return my_Gauss(matmul(transpose(A), A), matmul(transpose(A), y))
 
 ## Polynomial
 def my_polynomial(w, x): #w es el vector de coeficientes con a0 y a1 que calculó la funcion anterior, x es el voltaje q mide el sensor
+    x = np.array(x, dtype=float)
     N = len(w)
-    return sum(   w[k] * x**k for k in range(N) ) #devuleve la presion dinamica real ya (a0 + a1*V)
+    return sum( w[k] * x**k for k in range(N) ) #devuleve la presion dinamica real ya (a0 + a1*V)
 
 # 3.INTEGRACION NUMERICA 1: TODAS SON GENERALES, VALEN SI NO SON EQUISPACIADOS (la variable respecto a la cual integro) LOS INTERVALOS (NO LOS SACO F.COMUN)
 
