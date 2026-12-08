@@ -1,5 +1,5 @@
 import numpy as np
-from fichero_matematico import my_Gauss, my_LU, my_Jacobi, my_GaussSeidel, my_Vandermonde, my_interpolante, my_regression_vandermonde, my_polynomial, my_sumas_riemann, my_trapecio_compuesto, my_simpson,  my_derivative, my_newton, my_secante, my_bisection
+from fichero_matematico import my_Gauss, my_LU, my_Jacobi, my_GaussSeidel, my_Vandermonde, my_regression_vandermonde, my_polynomial, my_sumas_riemann, my_trapecio_compuesto, my_simpson, my_interpolante, my_derivative, my_newton, my_secante, my_bisection
 from numpy import array
 from numpy.linalg import solve, norm
 
@@ -95,7 +95,7 @@ def Test_vandermonde():
     x = np.array([0.5, 1.2, 2.3, 3.1, 4.0, 4.8]) # Vector de entrada: voltajes reales del tubo Pitot
     M = len(x) # Número de filas: cantidad de puntos experimentales (6)
     N = 2  ## Grado + 1 (número de coeficientes: x^0 y x^1), 
-    A = my_Vandermonde(x, N, M) #Matriz calculada con nuestra función
+    A = my_Vandermonde(x, N) #Matriz calculada con nuestra función
     Asol = np.vander(x, N, increasing=True) # Matriz exacta de referencia con NumPy (increasing=True ordena de x^0 a x^(N-1))
     if norm(Asol - A) < 1e-15:  #es nuestro cero
         print("Test Vandermonde: CORRECTO") #si coinciden
@@ -172,7 +172,7 @@ def Test_interpolante_atmosfera():
     altitudes = np.array([0, 5000, 10000])
     densidades = np.array([1.225, 0.736, 0.413])
 
-    resultado = my_interpolante(altitudes, densidades, 7500)
+    resultado = my_lagrange(altitudes, densidades, 7500)
 
     esperado = 0.5745
 
@@ -181,17 +181,34 @@ def Test_interpolante_atmosfera():
     else:
         print("Test Interpolante Atmosfera: ERROR")
 
+
 ## TEST DERIVACIÓN
 def Test_derivative():
-    x = np.linspace(0,10,100)
+    x = np.linspace(0, 10, 100)
+    h = x[1] - x[0]
     y = x**2
-    dydx_resultado = my_derivative(x,y)
+    dydx_resultado = my_derivative(x, y)
     dydx_esperado = 2*x
-    #Se excluye el primer y el último punto, donde la derivada usa diferencias más aproximadas y calcula la magnitud total del error
-    if norm(dydx_resultado[1:-1] - dydx_esperado[1:-1]) < 1e-2: 
-        print("Test Derivative: CORRECTO")
+
+    # Interior: la diferencia centrada es exacta para parábolas
+    if norm(dydx_resultado[1:-1] - dydx_esperado[1:-1]) < 1e-10:
+        print("Test Derivative interior: CORRECTO")
     else:
-        print("Test Derivative: ERROR")
+        print("Test Derivative interior: ERROR")
+
+    # Extremos: la adelantada y la atrasada fallan exactamente h (orden 1)
+    error_inicio = dydx_resultado[0] - dydx_esperado[0]   # esperado +h
+    error_final = dydx_resultado[-1] - dydx_esperado[-1]  # esperado -h
+    if abs(error_inicio - h) < 1e-9 and abs(error_final + h) < 1e-9:
+        print("Test Derivative extremos: CORRECTO")
+    else:
+        print("Test Derivative extremos: ERROR")
+
+    # Versión user: np.gradient debe dar lo mismo en malla uniforme
+    if np.allclose(dydx_resultado, np.gradient(y, x), rtol=1e-12):
+        print("Test Derivative vs np.gradient: CORRECTO")
+    else:
+        print("Test Derivative vs np.gradient: ERROR")
 
 
 ## TEST NEWTON

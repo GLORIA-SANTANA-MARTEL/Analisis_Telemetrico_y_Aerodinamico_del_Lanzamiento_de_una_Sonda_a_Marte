@@ -1,5 +1,5 @@
 import numpy as np
-from MATEMATICAS.fichero_matematico import my_Gauss, my_LU, my_bisection, my_derivative, my_interpolante, my_regression_vandermonde, my_polynomial, my_trapecio_acumulado
+from A_MATEMATICAS.fichero_matematico import my_LU, my_bisection, my_derivative, my_lagrange, my_regression_vandermonde, my_trapecio_acumulado
 
 #0.DATOS DE PARTIDA
 
@@ -40,7 +40,7 @@ def reconstruir_trayectoria_altitud():
 #4.ESTIMACION DE LA DENSIDAD ATMOSFERICA
 def estimar_densidad_atmosferica():
     altitudes= reconstruir_trayectoria_altitud()
-    densidades= my_interpolante(altitudes_tab, densidades_tab, altitudes)
+    densidades= my_lagrange(altitudes_tab, densidades_tab, altitudes)
     return densidades
 
 
@@ -58,3 +58,16 @@ def calcular_instante_critico(v_target=340.0):
         return v_actual - v_target
     t_critico = my_bisection(f, 0.0, 120.0)
     return t_critico
+
+
+
+
+
+
+
+
+
+
+
+
+
