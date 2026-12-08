@@ -1,5 +1,5 @@
 import numpy as np
-from fichero_matematico import my_Gauss, my_LU, my_Jacobi, my_GaussSeidel, my_Vandermonde, my_lagrange, my_regression_vandermonde, my_polynomial, my_sumas_riemann, my_trapecio_compuesto, my_simpson, my_interpolante, my_derivative, my_newton, my_secante, my_bisection
+from fichero_matematico import my_Gauss, my_LU, my_Jacobi, my_GaussSeidel, my_Vandermonde, my_interpolante, my_regression_vandermonde, my_polynomial, my_sumas_riemann, my_trapecio_compuesto, my_simpson,  my_derivative, my_newton, my_secante, my_bisection
 from numpy import array
 from numpy.linalg import solve, norm
 
@@ -83,7 +83,6 @@ def Test_iterative():
 
     print("\nScipy solution: x =", xscipy)
     print("Scipy Error =", xsol-xscipy)
-
 
 
 
@@ -173,7 +172,7 @@ def Test_interpolante_atmosfera():
     altitudes = np.array([0, 5000, 10000])
     densidades = np.array([1.225, 0.736, 0.413])
 
-    resultado = my_lagrange(altitudes, densidades, 7500)
+    resultado = my_interpolante(altitudes, densidades, 7500)
 
     esperado = 0.5745
 
