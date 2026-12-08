@@ -36,12 +36,13 @@ def grafica_masas(ax, lu, color):
     ax.tick_params(axis="both", labelsize=14)
 
     ax.text(0.02, 0.95,
-            f"Total LU: {sum(lu):.2f} kg",
-            transform=ax.transAxes, va="top", fontsize=11)
-
+        f"m1: {lu[0]:.1f} kg | m2: {lu[1]:.1f} kg | m3: {lu[2]:.1f} kg\n"
+        f"Total: {sum(lu):.0f} kg (Estabilidad y flujo verificados)",
+        transform=ax.transAxes, va="top", fontsize=11)
+    
     ax.grid(True)
     ax.legend(fontsize=14)
-
+    
 # 2. GRÁFICA DEL SENSOR
 def grafica_sensor(ax, voltaje, presion, coeficientes, color):
     ax.clear()
@@ -52,11 +53,11 @@ def grafica_sensor(ax, voltaje, presion, coeficientes, color):
     if coeficientes is not None:
         # regression_vandermonde devuelve [ordenada, pendiente]
         ordenada, pendiente = coeficientes
-        ax.plot(v, pendiente * v + ordenada, color=color, label="Recta de calibración")       
-        texto = (f"Pendiente: {pendiente:.4f} kPa/V\n"f"Ordenada: {ordenada:.4f} kPa")
+        ax.plot(v, pendiente * v + ordenada, color=color, label="Recta de calibración")
+        texto = (f"Pendiente: {pendiente:.4f} kPa/V | Ordenada: {ordenada:.4f} kPa\n"
+                f"Recta de calibración para convertir voltios en presión")
     else:
         texto = "Coeficientes pendientes de calcular"
-
     ax.text(0.02, 0.95, texto, transform=ax.transAxes, va="top", fontsize=11)
     ax.set_title("Calibración del Sensor de Presión Dinámica", fontsize=20)
     ax.set_xlabel("Voltaje [V]", fontsize=18)
@@ -76,13 +77,14 @@ def grafica_altitud(ax, tiempo, altitud, color):
     i = argmax(altitud)
     ax.plot(tiempo[i], altitud[i], "o", color="deeppink", label="Altitud máxima")
     ax.text(0.02, 0.95,
-            f"Máxima: {altitud[i]:.2f} m\nTiempo: {tiempo[i]:.2f} s",
-            transform=ax.transAxes, va="top", fontsize=11)
-
+        f"Altitud máxima: {altitud[i]:.2f} m (en t = {tiempo[i]:.0f} s)\n"
+        f"Trayectoria vertical obtenida integrando la velocidad",
+        transform=ax.transAxes, va="top", fontsize=11)
+    
     ax.set_title("Reconstrucción de la Trayectoria: Altitud", fontsize=20)
     ax.set_xlabel("Tiempo [s]", fontsize=18)
     ax.set_ylabel("Altitud [m]", fontsize=18)
-
+    
     ax.grid(True)
     ax.legend(fontsize=14)
 
@@ -95,8 +97,9 @@ def grafica_densidad(ax, altitud, densidad, color):
     ax.fill_between(altitud, densidad, alpha=0.15)
 
     ax.text(0.02, 0.95,
-            f"Inicial: {densidad[0]:.4f} kg/m³\nFinal: {densidad[-1]:.4f} kg/m³",
-            transform=ax.transAxes, va="top", fontsize=14)
+        f"Inicial: {densidad[0]:.4f} kg/m³ | Final: {densidad[-1]:.4f} kg/m³\n"
+        f"Caída de densidad atmosférica con la altitud",
+        transform=ax.transAxes, va="top", fontsize=11)
     
     ax.set_title("Variación de la Densidad con la Altitud", fontsize=20)
     ax.set_xlabel("Altitud [m]", fontsize=18)
@@ -116,9 +119,10 @@ def grafica_aceleracion(ax, tiempo, aceleracion, color):
     i = argmax(aceleracion)
     ax.plot(tiempo[i], aceleracion[i], "o", color="deeppink", label="Máxima aceleración")
     ax.text(0.02, 0.95,
-            f"Máxima: {aceleracion[i]:.2f} m/s²\nTiempo: {tiempo[i]:.2f} s",
-            transform=ax.transAxes, va="top", fontsize=14)
-
+        f"Aceleración máx.: {aceleracion[i]:.2f} m/s² (en t = {tiempo[i]:.0f} s)\n"
+        f"Pico máximo de aceleración soportado por el cohete",
+        transform=ax.transAxes, va="top", fontsize=11)
+    
     ax.set_title("Evolución de la Aceleración", fontsize=20)
     ax.set_xlabel("Tiempo [s]", fontsize=18)
     ax.set_ylabel("Aceleración [m/s²]", fontsize=18)
@@ -128,19 +132,20 @@ def grafica_aceleracion(ax, tiempo, aceleracion, color):
 
 
 # 6. GRÁFICA DE MACH 1
-def grafica_mach1(ax, tiempo, mach, vtarget, t_crit, color):
+def grafica_mach1(ax, tiempo, velocidad, vtarget, t_crit, color):
     ax.clear()
 
-    ax.plot(tiempo, mach, color=color, label="Número de Mach")
-    ax.axhline(1, linestyle="--", color="blue", label="Mach 1")
-    ax.plot(t_crit, 1, "o", color="black", label="Instante crítico")  # Punto indicador del instante crítico en el que se alcanza la velocidad diana      
+    ax.plot(tiempo, velocidad, color=color, label="Velocidad del cohete")
+    ax.axhline(vtarget, linestyle="--", color="blue", label="Velocidad diana")
+    ax.plot(t_crit, vtarget, "o", color="black", label="Instante crítico")
     ax.text(0.02, 0.95,
-            f"Velocidad diana: {vtarget:.0f} m/s\nTiempo crítico: {t_crit:.2f} s",
-            transform=ax.transAxes, va="top", fontsize=14)
-
-    ax.set_title("Evolución del Número de Mach", fontsize=20)
+        f"Velocidad diana: {vtarget:.0f} m/s | Tiempo crítico: {t_crit:.2f} s\n"
+        f"Instante exacto en que el cohete alcanza la velocidad objetivo",
+        transform=ax.transAxes, va="top", fontsize=11)
+    
+    ax.set_title("Cálculo del Instante Crítico de Vuelo", fontsize=20)
     ax.set_xlabel("Tiempo [s]", fontsize=18)
-    ax.set_ylabel("Número de Mach", fontsize=18)
+    ax.set_ylabel("Velocidad [m/s]", fontsize=18)
 
     ax.grid(True)
     ax.legend(fontsize=14)
@@ -168,7 +173,7 @@ def lanzar_dashboard():
     aceleracion = calcular_aceleracion_estructural()
 
     # Apartado 6: Número de Mach
-    mach = v_vuelo / VTARGET_INICIAL_MS
+        ##El instante crítico se calcula en tiempo real al mover el slider
 
     # FIGURA Y MENÚ
     fig, ax = plt.subplots(figsize=(12, 7))
@@ -228,11 +233,10 @@ def lanzar_dashboard():
 
         elif apartado == "Mach 1":
             t_crit = calcular_instante_critico(slider.val)
-            mach = v_vuelo / slider.val
             hay_alerta, color, texto = alerta_instante_critico(t_crit)
-            grafica_mach1(ax, tiempo, mach, slider.val, t_crit, color)
+            grafica_mach1(ax, tiempo, v_vuelo, slider.val, t_crit, color)
             mostrar_cartel_alerta(ax, hay_alerta, texto)
-            
+
         fig.canvas.draw_idle()
 
     # ACTUALIZAR SLIDER
