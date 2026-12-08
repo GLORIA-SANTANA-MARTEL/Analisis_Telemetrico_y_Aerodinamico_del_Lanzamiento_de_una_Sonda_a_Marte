@@ -1,5 +1,6 @@
 ### Librerías de importación
 from numpy import dot, array, zeros, matmul, transpose, searchsorted, clip
+import numpy as np
 from numpy.linalg import norm
 from numpy.linalg import cond
 

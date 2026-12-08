@@ -172,7 +172,7 @@ def Test_interpolante_atmosfera():
     altitudes = np.array([0, 5000, 10000])
     densidades = np.array([1.225, 0.736, 0.413])
 
-    resultado = my_lagrange(altitudes, densidades, 7500)
+    resultado = my_interpolante(altitudes, densidades, 7500)
 
     esperado = 0.5745
 
