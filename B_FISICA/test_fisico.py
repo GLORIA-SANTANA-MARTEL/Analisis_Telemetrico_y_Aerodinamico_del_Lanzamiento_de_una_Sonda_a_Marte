@@ -4,7 +4,7 @@ sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))) # O
 import numpy as np
 from numpy.linalg import solve, norm
 from A_MATEMATICAS.fichero_matematico import my_LU, my_bisection, my_derivative, my_interpolante, my_regression_vandermonde, my_trapecio_acumulado
-from fichero_fisico import (
+from .fichero_fisico import (
     calcular_masas,
     calibrar_sensor,
     reconstruir_trayectoria_altitud,
