@@ -1,4 +1,4 @@
-# Análisis Telemétrico y Aerodinámico del Lanzamiento de una Sonda a Marte
+# GRUPO 3. Análisis Telemétrico y Aerodinámico del Lanzamiento de una Sonda a Marte
 
 ### Gloria Santana Martel
 ### Eleonora Zubach Dumich
