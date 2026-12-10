@@ -52,35 +52,41 @@ def datos_de_partida():
 
 
 def perfil_velocidad(t):
-    # v(t) = 2500 * logística - 118 [m/s]
+    # Perfil de velocidad del enunciado [m/s]: sube desde ~0 hasta ~2300 m/s,
+    # con la subida más rápida alrededor de t = 60 s
     return 2500 * (1 / (1 + np.exp(-0.05 * (t - 60)))) - 118
-
 
 # 1. BALANCE DE MASAS DE PROPELENTE
 
 def calcular_masas(A, b):
-    resultado_lu = my_LU(A, b)  # [kg] m1, m2, m3
+    resultado_lu = my_LU(A, b)  # Masas de los tres tanques [kg]
+                                # Comprobación: m1 ≈ 21667 kg, m2 ≈ 10833 kg y m3 = 17500 kg; suman 50000 kg y m1 = 2·m2
     return resultado_lu
 
 
 # 2. CALIBRACIÓN DEL SENSOR DE PRESIÓN DINÁMICA
 
 def calibrar_sensor(V_sensor, P_sensor):
-    coeficientes = my_regression_vandermonde(V_sensor, P_sensor, 2)
-    return coeficientes
-
+    coeficientes = my_regression_vandermonde(V_sensor, P_sensor, 2)     # Devuelve [ordenada [kPa], pendiente [kPa/V]]
+                                                                        # Comprobación: pendiente ≈ 21.1 kPa/V, coherente con los datos (0.5 V → ≈ 10 kPa, 4.8 V → ≈ 101 kPa)
+    return coeficientes 
 
 # 3. RECONSTRUCCIÓN DE LA TRAYECTORIA (ALTITUD)
 
 def reconstruir_trayectoria_altitud(t_vuelo, v_vuelo):
-    altitudes = my_trapecio_acumulado(t_vuelo, v_vuelo)
+    altitudes = my_trapecio_acumulado(t_vuelo, v_vuelo)     # Altitud [m] en cada segundo, integrando la velocidad con el trapecio acumulado
+                                                            # Comprobación: la integral exacta de la expresión de v(t) entre 0 y 120 s es 135840 m (≈ 136 km),
+                                                            # y el trapecio la reproduce porque el paso (1 s) es pequeño
     return altitudes
 
 
 # 4. ESTIMACIÓN DE LA DENSIDAD ATMOSFÉRICA
 
 def estimar_densidad_atmosferica(altitudes, altitudes_tab, densidades_tab):
-    # Por encima de 30 km se mantiene el último valor de la tabla
+    # Densidad [kg/m^3] en cada instante, interpolando linealmente la tabla
+    # La tabla solo llega a 30 km, pero la sonda alcanza ≈ 136 km: por encima de 30 km se mantiene
+    # el último valor (0.018 kg/m^3), que sobreestima la densidad real (≈ 1e-8 kg/m^3 a 135 km).
+    # Es una limitación del modelo simplificado del enunciado
     densidades = my_interpolante(altitudes_tab, densidades_tab, altitudes)
     return densidades
 
@@ -88,13 +94,18 @@ def estimar_densidad_atmosferica(altitudes, altitudes_tab, densidades_tab):
 # 5. CÁLCULO DE ACELERACIÓN ESTRUCTURAL
 
 def calcular_aceleracion_estructural(t_vuelo, v_vuelo):
-    aceleraciones = my_derivative(t_vuelo, v_vuelo)
+    aceleraciones = my_derivative(t_vuelo, v_vuelo)     # Aceleración [m/s^2] derivando la velocidad
+                                                        # Comprobación: la aceleración máxima teórica es 2500·0.05/4 = 31.25 m/s^2 y ocurre en t = 60 s
     return aceleraciones
 
 
 # 6. INSTANTE CRÍTICO DEL VUELO (MACH TARGET)
 
-def calcular_instante_critico(v_target=340.0, t_min=0.0, t_max=120.0):
+def calcular_instante_critico(v_target=340.0, t_min=0.0, t_max=120.0):      # Se busca el tiempo [s] en el que la velocidad iguala a v_target por bisección en [0, 120] s.
+                                                                            # Por qué este intervalo: en t = 0 la velocidad es ≈ 0.56 m/s (menor que 300 m/s) y en t = 120 s
+                                                                            # es ≈ 2263 m/s (mayor que 1000 m/s), y la velocidad siempre crece. Por tanto, para cualquier
+                                                                            # velocidad del slider (300-1000 m/s) hay un cambio de signo y una única solución.
+                                                                            # Comprobación: para 340 m/s el resultado es ≈ 30.1 s
 
     def f(t):
         return perfil_velocidad(t) - v_target

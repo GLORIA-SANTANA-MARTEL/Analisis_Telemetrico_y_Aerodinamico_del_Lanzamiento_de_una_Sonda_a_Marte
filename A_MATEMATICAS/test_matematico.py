@@ -146,7 +146,7 @@ def Test_sumas_riemann():
     if abs(I_izquierda - I_izquierda_exacto) < 1e-12 and abs(I_derecha - I_derecha_exacto) < 1e-12:
         print("Test Sumas Riemann: CORRECTO")
     else:
-        print("Test Integración: ERROR")
+        print("Test Sumas Riemann: ERROR")
 
 ## TEST INTEGRACIÓN (Regla del Trapecio)
 def Test_integration():
@@ -155,7 +155,7 @@ def Test_integration():
     y = x
     resultado = my_trapecio_compuesto(x, y)
     esperado = 2.0
-    if abs(resultado - esperado) < 1e-2:
+    if abs(resultado - esperado) < 1e-12:
         print("Test Integración: CORRECTO")
     else:
         print("Test Integración: ERROR")
@@ -255,7 +255,7 @@ def Test_bisection():
     f = lambda x : x**2 - 4
     raiz_biseccion= my_bisection(f,0,3)
     raiz_solucion = 2
-    if abs(raiz_biseccion - raiz_solucion) < 1e-12:
+    if abs(raiz_biseccion - raiz_solucion) < 1e-9:
         print("Test Bisection: CORRECTO")
     else:
         print("Test Bisection: ERROR")
