@@ -221,7 +221,7 @@ def Test_derivative():
         print("Test Derivative extremos: ERROR")
 
     # Versión user: np.gradient debe dar lo mismo en malla uniforme
-    if np.allclose(dydx_resultado, np.gradient(y, x), rtol=1e-12):
+    if norm(dydx_resultado - np.gradient(y, x)) < 1e-12:
         print("Test Derivative vs np.gradient: CORRECTO")
     else:
         print("Test Derivative vs np.gradient: ERROR")
