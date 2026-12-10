@@ -1,13 +1,12 @@
 import numpy as np
 
-
-# CONSTANTES DE SEGURIDAD DE LA MISIÓN
-MASA_MIN = 12000.0             # Ap. 1 [kg]
-PRESION_MAX = 120.0            # Ap. 2 [kPa]
-ALTITUD_MIN_ESPACIO = 100000.0 # Ap. 3 [m]
-DENSIDAD_FIN_MAX = 0.05        # Ap. 4 [kg/m^3]
-ACELERACION_MAX = 35.0         # Ap. 5 [m/s^2]
-TIEMPO_MAX_TARGET = 45.0       # Ap. 6 [s]
+#LIMITES DE ALERTA (valores de una sonda general, no tienen porque ser exactos pero son logicos fisicamente)
+MASA_MIN = 12000.0              # Ap. 1 [kg]: reserva mínima por tanque (≈ 24 % de los 50000 kg totales)
+PRESION_MAX = 120.0             # Ap. 2 [kPa]: límite del rango de calibración del sensor (la calibración llega a ≈ 101 kPa)
+ALTITUD_MIN_ESPACIO = 100000.0  # Ap. 3 [m]: línea de Kármán, frontera convencional del espacio
+DENSIDAD_FIN_MAX = 0.05         # Ap. 4 [kg/m^3]: por encima, la atmósfera sigue siendo demasiado densa para considerar que la sonda salió de ella
+ACELERACION_MAX = 35.0          # Ap. 5 [m/s^2]: ≈ 3.6 g, límite estructural de la carga de pago
+TIEMPO_MAX_TARGET = 45.0        # Ap. 6 [s]: retraso máximo aceptable para alcanzar la velocidad diana
 
 
 # 1. Alerta de Masas (devuelve una lista de colores, uno por cada barra)
@@ -16,6 +15,7 @@ def alerta_masas(masas):
     hay_alerta = np.any(masas_arr < MASA_MIN)
     colores = list(np.where(masas_arr < MASA_MIN, "red", "green"))
     return hay_alerta, colores, "¡ALERTA! Reserva de combustible baja"
+    # El tanque 2 (≈ 10833 kg) queda por debajo del mínimo, por eso salta la alerta al abrir el dashboard
 
 # 2. Alerta de Calibración del Sensor
 def alerta_calibracion(presiones):

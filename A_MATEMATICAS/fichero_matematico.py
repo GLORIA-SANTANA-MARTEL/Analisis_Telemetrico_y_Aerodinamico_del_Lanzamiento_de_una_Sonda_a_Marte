@@ -219,44 +219,15 @@ def my_simpson(x,y):
 
 
 # 4.INTERPOLACION 1D
-
 def my_clip(x, minimo, maximo):
-    # Caso 1: si x es un número suelto
-    if np.ndim(x) == 0:
-        if x < minimo:
-            return minimo
-        elif x > maximo:
-            return maximo
-        return x
-
-    # Caso 2: si x es un vector, recorremos elemento a elemento
-    resultado = np.array(x)
-    for k in range(len(x)):
-        if resultado[k] < minimo:
-            resultado[k] = minimo
-        elif resultado[k] > maximo:
-            resultado[k] = maximo
-    return resultado
+    # Satura x al intervalo [minimo, maximo], elemento a elemento y sin bucles
+    return np.minimum(np.maximum(x, minimo), maximo)
 
 
 def my_searchsorted(x_datos, x):
-    # Caso 1: si x es un número suelto, contamos cuántos datos son menores
-    if np.ndim(x) == 0:
-        contador = 0
-        for dato in x_datos:
-            if dato < x:
-                contador += 1
-        return contador
-
-    # Caso 2: si x es un vector, hacemos lo mismo para cada elemento
-    indices = np.zeros(len(x), dtype=int)
-    for k in range(len(x)):
-        contador = 0
-        for dato in x_datos:
-            if dato < x[k]:
-                contador += 1
-        indices[k] = contador
-    return indices
+    # Nº de datos estrictamente menores que x (equivale a searchsorted por la izquierda).
+    # Funciona con escalar o vector: se compara x contra todos los datos a la vez.
+    return np.sum(np.asarray(x_datos) < np.asarray(x)[..., None], axis=-1)
 
 
 def my_interpolante(x_datos, y_datos, x):

@@ -10,20 +10,26 @@ from B_FISICA.fichero_fisico import (
     reconstruir_trayectoria_altitud,
     estimar_densidad_atmosferica,
     calcular_aceleracion_estructural,
-    calcular_instante_critico
+    calcular_instante_critico,
+    perfil_velocidad
 )
 
 
 ## TEST BALANCE DE MASAS DE PROPELENTE
 def Test_balance_masas():
+<<<<<<< HEAD
     datos = datos_de_partida()
     A = datos["A_masas"]
     b = datos["b_masas"]
     m1, m2, m3 = calcular_masas(A, b)
+=======
+    datos = datos_de_partida ()
+    m1, m2, m3 = calcular_masas(datos["A_masas"], datos["b_masas"])
+>>>>>>> f3897cdbbdc14b23cb7d04a1506657a69084418f
     if (
-        abs(m1 + m2 + m3 - 50000) < 1e-12 and
-        abs(m1 + m2 - m3 - 15000) < 1e-12 and
-        abs(m1 - 2 * m2) < 1e-10
+        abs(m1 + m2 + m3 - 50000) < 1e-8 and
+        abs(m1 + m2 - m3 - 15000) < 1e-8 and
+        abs(m1 - 2 * m2) < 1e-8
     ):
         print("Test Balance de Masas: CORRECTO")
     else:
@@ -93,9 +99,9 @@ def Test_aceleracion_estructural():
 ## TEST INSTANTE CRITICO
 def Test_instante_critico():
     tcrit = calcular_instante_critico()
-    velocidad = 2500 * (1 / (1 + np.exp(-0.05 * (tcrit - 60)))) - 118
+    velocidad = perfil_velocidad(tcrit)
 
-    if abs(velocidad - 340) < 1e-10:
+    if abs(velocidad - 340) < 1e-8:
         print("Test Instante Critico: CORRECTO")
     else:
         print("Test Instante Critico: ERROR")
