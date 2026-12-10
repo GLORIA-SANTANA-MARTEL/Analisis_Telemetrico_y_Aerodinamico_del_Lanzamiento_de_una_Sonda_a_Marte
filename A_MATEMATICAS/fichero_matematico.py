@@ -1,5 +1,5 @@
 ### Librerías de importación
-from numpy import dot, array, zeros, matmul, transpose, searchsorted, clip
+from numpy import matmul, transpose
 import numpy as np
 from numpy.linalg import norm
 from numpy.linalg import cond
@@ -219,24 +219,61 @@ def my_simpson(x,y):
 
 
 # 4.INTERPOLACION 1D
-    # Interpolación lineal entre los puntos conocidos
+
+def my_clip(x, minimo, maximo):
+    # Caso 1: si x es un número suelto
+    if np.ndim(x) == 0:
+        if x < minimo:
+            return minimo
+        elif x > maximo:
+            return maximo
+        return x
+
+    # Caso 2: si x es un vector, recorremos elemento a elemento
+    resultado = np.array(x)
+    for k in range(len(x)):
+        if resultado[k] < minimo:
+            resultado[k] = minimo
+        elif resultado[k] > maximo:
+            resultado[k] = maximo
+    return resultado
+
+
+def my_searchsorted(x_datos, x):
+    # Caso 1: si x es un número suelto, contamos cuántos datos son menores
+    if np.ndim(x) == 0:
+        contador = 0
+        for dato in x_datos:
+            if dato < x:
+                contador += 1
+        return contador
+
+    # Caso 2: si x es un vector, hacemos lo mismo para cada elemento
+    indices = np.zeros(len(x), dtype=int)
+    for k in range(len(x)):
+        contador = 0
+        for dato in x_datos:
+            if dato < x[k]:
+                contador += 1
+        indices[k] = contador
+    return indices
+
 
 def my_interpolante(x_datos, y_datos, x):
-    x = np.clip(x, x_datos[0], x_datos[-1])
+    # Interpolación lineal entre los puntos conocidos (satura en los extremos)
+    x = my_clip(x, x_datos[0], x_datos[-1])
 
-    i= np.searchsorted(x_datos, x) - 1
-    i = np.clip(i, 0, len(x_datos)-2)
+    i = my_searchsorted(x_datos, x) - 1
+    i = my_clip(i, 0, len(x_datos) - 2)
 
     x1 = x_datos[i]
-    x2 = x_datos[i+1]
-    
+    x2 = x_datos[i + 1]
+
     y1 = y_datos[i]
-    y2 = y_datos[i+1]
+    y2 = y_datos[i + 1]
 
-    y = y1 + (x-x1)*(y2-y1)/(x2-x1)
-
+    y = y1 + (x - x1) * (y2 - y1) / (x2 - x1)
     return y
-
 
 # 5.DERIVACION NUMERICA 1D
 def my_derivative(x, y):  # x:vector tiempo ; y:vector velocidad PARA EL APARTADO 5 SI, LUEGO NO
