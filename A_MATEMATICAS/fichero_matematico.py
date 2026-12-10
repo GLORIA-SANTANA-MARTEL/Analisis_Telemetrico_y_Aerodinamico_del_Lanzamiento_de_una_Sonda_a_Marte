@@ -1,6 +1,6 @@
 ### Librerías de importación
+from numpy import dot, array, zeros, matmul, transpose, searchsorted, clip
 import numpy as np
-from numpy import dot, array, zeros, matmul, transpose
 from numpy.linalg import norm
 from numpy.linalg import cond
 
@@ -220,16 +220,23 @@ def my_simpson(x,y):
 
 
 # 4.INTERPOLACION 1D
-def my_lagrange(x_datos, y_datos, x):
-    n = len(x_datos)
-    P = 0
-    for i in range(n):
-        Li = 1
-        for j in range(n):
-            if j != i:
-                Li = Li * (x - x_datos[j]) / (x_datos[i] - x_datos[j])
-        P = P + y_datos[i] * Li
-    return P
+    # Interpolación lineal entre los puntos conocidos
+
+def my_interpolante(x_datos, y_datos, x):
+
+    i= np.searchsorted(x_datos, x) - 1
+    i = np.clip(i, 0, len(x_datos)-2)
+
+    x1 = x_datos[i]
+    x2 = x_datos[i+1]
+    
+    y1 = y_datos[i]
+    y2 = y_datos[i+1]
+
+    y = y1 + (x-x1)*(y2-y1)/(x2-x1)
+
+    return y
+
 
 # 5.DERIVACION NUMERICA 1D
 def my_derivative(x, y):  # x:vector tiempo ; y:vector velocidad PARA EL APARTADO 5 SI, LUEGO NO

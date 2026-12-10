@@ -1,5 +1,8 @@
+import sys, os
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))) # Obtiene la ruta absoluta del archivo, sube un nivel: B_FISICA, sube otro nivel: carpeta raíz del proyecto, añade la ruta a la búsqueda de módulos
+
 import numpy as np
-from A_MATEMATICAS.fichero_matematico import my_LU, my_bisection, my_derivative, my_lagrange, my_regression_vandermonde, my_trapecio_acumulado
+from A_MATEMATICAS.fichero_matematico import my_LU, my_bisection, my_derivative, my_interpolante, my_regression_vandermonde, my_trapecio_acumulado
 
 #0.DATOS DE PARTIDA
 
@@ -40,7 +43,7 @@ def reconstruir_trayectoria_altitud():
 #4.ESTIMACION DE LA DENSIDAD ATMOSFERICA
 def estimar_densidad_atmosferica():
     altitudes= reconstruir_trayectoria_altitud()
-    densidades= my_lagrange(altitudes_tab, densidades_tab, altitudes)
+    densidades= my_interpolante(altitudes_tab, densidades_tab, altitudes)
     return densidades
 
 
