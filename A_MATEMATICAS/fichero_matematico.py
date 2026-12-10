@@ -24,7 +24,7 @@ def my_elegir_pivote(U, k, tol=1e-15):
 
 ### Gauss
 
-def my_Gauss(A, b, tol_pivote=1e-15):
+def my_Gauss(A, b, tol_pivote=1e-15, tol_cond=1e12):
     # Resuelve A·x = b por eliminación gaussiana con pivoteo parcial.
 
     # No modifica A ni b. Lanza ValueError si A es singular.
@@ -33,7 +33,7 @@ def my_Gauss(A, b, tol_pivote=1e-15):
     c = np.array(b, dtype=float)
     N = len(c)
 
-    if cond(A) > tol_pivote:
+    if cond(A) > tol_cond:
         raise ValueError("Matriz mal condicionada")
 
     # Bucle justificado: el paso k usa la matriz ya transformada por el paso k-1
@@ -56,12 +56,12 @@ def my_Gauss(A, b, tol_pivote=1e-15):
 
 ### LU
 
-def my_LU(A, b, tol_pivote=1e-15):
+def my_LU(A, b, tol_pivote=1e-15, tol_cond=1e12):
     # Resuelve A·x = b por factorización LU propia (misma firma que antes)
-    L, U, orden = my_LU_factorizar(A, tol_pivote)
+    L, U, orden = my_LU_factorizar(A, tol_pivote, tol_cond)
     return my_LU_resolver(L, U, orden, b)
 
-def my_LU_factorizar(A, tol_pivote=1e-15):
+def my_LU_factorizar(A, tol_pivote=1e-15, tol_cond=1e12):
     # Factoriza A en P·A = L·U con pivoteo parcial, sin modificar A.
     # Devuelve L (triangular inferior con unos en la diagonal), U (triangular superior) y orden, vector de enteros tal que A[orden] == L @ U.
     # Supone A cuadrada. Si es singular lanza ValueError.
@@ -71,7 +71,7 @@ def my_LU_factorizar(A, tol_pivote=1e-15):
     L = np.eye(N)                 # aquí se guardan los multiplicadores
     orden = np.arange(N)          # registra cómo se reordenan las filas
 
-    if cond(A) > tol_pivote:
+    if cond(A) > tol_cond:
         raise ValueError("Matriz mal condicionada")
 
     # Bucle justificado: el paso k usa la matriz ya transformada por el paso k-1
@@ -168,10 +168,10 @@ def my_regression_vandermonde(x, y, N):
     return my_Gauss(matmul(transpose(A), A), matmul(transpose(A), y))
 
 ## Polynomial
-def my_polynomial(w, x): #w es el vector de coeficientes con a0 y a1 que calculó la funcion anterior, x es el voltaje q mide el sensor
+def my_polynomial(w, x):
     x = np.array(x, dtype=float)
-    N = len(w)
-    return sum( w[k] * x**k for k in range(N) ) #devuleve la presion dinamica real ya (a0 + a1*V)
+    V = my_Vandermonde(x, len(w)) if x.ndim > 0 else x ** np.arange(len(w))
+    return V @ w
 
 # 3.INTEGRACION NUMERICA 1: TODAS SON GENERALES, VALEN SI NO SON EQUISPACIADOS (la variable respecto a la cual integro) LOS INTERVALOS (NO LOS SACO F.COMUN)
 

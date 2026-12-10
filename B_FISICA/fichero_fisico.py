@@ -63,7 +63,7 @@ def calcular_aceleracion_estructural(t_vuelo, v_vuelo):
     return aceleraciones
 
 # 6. INSTANTE CRITICO DEL VUELO (MACH TARGET)
-def calcular_instante_critico(v_target, t_min=0.0, t_max=120.0):
+def calcular_instante_critico(v_target=340.0, t_min=0.0, t_max=120.0):
     def f(t):
         return perfil_velocidad(t) - v_target
     # Intervalo inicial [0, 120] s: v(t) es creciente, v(0) ~ 0.56 m/s y v(120) ~ 2264 m/s, asi que para v_target entre 300 y 1000 m/s f cambia de signo

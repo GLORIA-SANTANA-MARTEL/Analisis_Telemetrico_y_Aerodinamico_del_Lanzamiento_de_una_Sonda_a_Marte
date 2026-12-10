@@ -268,6 +268,7 @@ if __name__ == "__main__":
     Test_iterative()
     Test_vandermonde()
     Test_regression_vandermonde()
+    Test_matriz_singular()
     Test_polynomial()
     Test_sumas_riemann()
     Test_integration()  

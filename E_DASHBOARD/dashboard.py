@@ -6,10 +6,9 @@ from matplotlib.widgets import RadioButtons, Slider
 from numpy import array, argmax
 
 from B_FISICA.fichero_fisico import (
-    V_sensor, P_sensor, calcular_masas, calibrar_sensor,
+    datos_de_partida, calcular_masas, calibrar_sensor,
     reconstruir_trayectoria_altitud, estimar_densidad_atmosferica,
-    calcular_aceleracion_estructural, calcular_instante_critico,
-    t_vuelo, v_vuelo
+    calcular_aceleracion_estructural, calcular_instante_critico
 )
 
 from C_ALERTAS.fichero_alertas import (
@@ -159,24 +158,16 @@ def grafica_mach1(ax, tiempo, velocidad, vtarget, t_crit, color):
 # ============================================================
 
 def lanzar_dashboard():
-    # Crea la ventana única con RadioButtons y Slider y la muestra.
-
+    
     # DATOS
+    datos = datos_de_partida()
+    tiempo = datos["t_vuelo"]
+    v_vuelo = datos["v_vuelo"]
     lu = calcular_masas()
-    coeficientes = calibrar_sensor()
-
-    # Apartado 3: Reconstrucción de la trayectoria
-    tiempo = t_vuelo
-    altitud = reconstruir_trayectoria_altitud()
-
-    # Apartado 4: Estimación de la densidad atmosférica
-    densidad = estimar_densidad_atmosferica()
-
-    # Apartado 5: Cálculo de la aceleración estructural
-    aceleracion = calcular_aceleracion_estructural()
-
-    # Apartado 6: Número de Mach
-        ##El instante crítico se calcula en tiempo real al mover el slider
+    altitud = reconstruir_trayectoria_altitud(tiempo, v_vuelo)
+    densidad = estimar_densidad_atmosferica(altitud, datos["altitudes_tab"], datos["densidades_tab"])
+    aceleracion = calcular_aceleracion_estructural(tiempo, v_vuelo)
+    coeficientes = calibrar_sensor(datos["V_sensor"], datos["P_sensor"])
 
     # FIGURA Y MENÚ
     fig, ax = plt.subplots(figsize=(12, 7))
@@ -214,11 +205,11 @@ def lanzar_dashboard():
             mostrar_cartel_alerta(ax, hay_alerta, texto)
 
         elif apartado == "Sensor":
-            ajuste = coeficientes[0] + coeficientes[1] * V_sensor
+            ajuste = coeficientes[0] + coeficientes[1] * datos["V_sensor"]
             hay_alerta, color, texto = alerta_calibracion(ajuste)
-            grafica_sensor(ax, V_sensor, P_sensor, coeficientes, color)
+            grafica_sensor(ax, datos["V_sensor"], datos["P_sensor"], coeficientes, color)
             mostrar_cartel_alerta(ax, hay_alerta, texto)
-
+        
         elif apartado == "Altitud":
             hay_alerta, color, texto = alerta_altitud(altitud)
             grafica_altitud(ax, tiempo, altitud, color)

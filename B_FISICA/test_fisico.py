@@ -1,135 +1,105 @@
 import sys, os
-sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))) # Obtiene la ruta absoluta del archivo, sube un nivel: B_FISICA, sube otro nivel: carpeta raíz del proyecto, añade la ruta a la búsqueda de módulos
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import numpy as np
-from numpy.linalg import solve, norm
-from A_MATEMATICAS.fichero_matematico import my_LU, my_bisection, my_derivative, my_interpolante, my_regression_vandermonde, my_trapecio_acumulado
-from .fichero_fisico import (
+from numpy.linalg import norm
+from B_FISICA.fichero_fisico import (
+    datos_de_partida,
     calcular_masas,
     calibrar_sensor,
     reconstruir_trayectoria_altitud,
     estimar_densidad_atmosferica,
     calcular_aceleracion_estructural,
-    calcular_instante_critico,
-    V_sensor,
-    P_sensor,
-    altitudes_tab,
-    densidades_tab,
-    t_vuelo,
-    v_vuelo
+    calcular_instante_critico
 )
 
 
-
 ## TEST BALANCE DE MASAS DE PROPELENTE
-
 def Test_balance_masas():
-
     m1, m2, m3 = calcular_masas()
-
     if (
         abs(m1 + m2 + m3 - 50000) < 1e-12 and
         abs(m1 + m2 - m3 - 15000) < 1e-12 and
-        abs(m1 - 2*m2) < 1e-10
-       ):
-
+        abs(m1 - 2 * m2) < 1e-10
+    ):
         print("Test Balance de Masas: CORRECTO")
-
     else:
-
         print("Test Balance de Masas: ERROR")
 
 
 ## TEST CALIBRACION DEL SENSOR DE PRESION DINAMICA
-
 def Test_calibrar_sensor():
+    datos = datos_de_partida()
+    V_sensor, P_sensor = datos["V_sensor"], datos["P_sensor"]
 
-    coeficientes = calibrar_sensor()
+    coeficientes = calibrar_sensor(V_sensor, P_sensor)
     coeficientes_sol = np.polyfit(V_sensor, P_sensor, 1)[::-1]
-    #ployfit devuelve los resultados en orden inverso, por eso se hace [::-1] para invertir el orden y que coincida con la salida de my_regression_vandermonde
 
-    if norm(coeficientes - coeficientes_sol) < 1e-3:
+    if norm(coeficientes - coeficientes_sol) < 1e-12:
         print("Test Calibracion Sensor: CORRECTO")
     else:
         print("Test Calibracion Sensor: ERROR")
 
 
-
 ## TEST ALTITUD
-
 def Test_altitud():
+    datos = datos_de_partida()
+    t_vuelo, v_vuelo = datos["t_vuelo"], datos["v_vuelo"]
 
-    altitud = reconstruir_trayectoria_altitud()
+    altitud = reconstruir_trayectoria_altitud(t_vuelo, v_vuelo)
 
     dx = t_vuelo[1:] - t_vuelo[:-1]
-    areas = (v_vuelo[1:] + v_vuelo[:-1])*dx/2
-
+    areas = (v_vuelo[1:] + v_vuelo[:-1]) * dx / 2
     referencia = np.zeros(len(t_vuelo))
     referencia[1:] = np.cumsum(areas)
 
-    if norm(referencia-altitud) < 1e-10:
+    if norm(referencia - altitud) < 1e-10:
         print("Test Altitud: CORRECTO")
     else:
         print("Test Altitud: ERROR")
 
 
-
 ## TEST DENSIDAD
-
 def Test_densidad_atmosferica():
+    datos = datos_de_partida()
+    altitud = reconstruir_trayectoria_altitud(datos["t_vuelo"], datos["v_vuelo"])
+    densidad = estimar_densidad_atmosferica(altitud, datos["altitudes_tab"], datos["densidades_tab"])
 
-    densidad = estimar_densidad_atmosferica()
+    referencia = np.interp(altitud, datos["altitudes_tab"], datos["densidades_tab"])
 
-    altitud = reconstruir_trayectoria_altitud()
-
-    referencia = np.interp(
-        altitud,
-        altitudes_tab,
-        densidades_tab
-    )
-
-    if norm(referencia-densidad) < 1e-10:
+    if norm(referencia - densidad) < 1e-10:
         print("Test Densidad: CORRECTO")
     else:
         print("Test Densidad: ERROR")
 
 
-
 ## TEST ACELERACION
-
 def Test_aceleracion_estructural():
+    datos = datos_de_partida()
+    t_vuelo, v_vuelo = datos["t_vuelo"], datos["v_vuelo"]
 
-    aceleracion = calcular_aceleracion_estructural()
+    aceleracion = calcular_aceleracion_estructural(t_vuelo, v_vuelo)
+    referencia = np.gradient(v_vuelo, t_vuelo)
 
-    referencia = np.gradient(v_vuelo,t_vuelo)
-
-    if norm(aceleracion[1:-1]-referencia[1:-1]) < 1e-6:
+    if norm(aceleracion[1:-1] - referencia[1:-1]) < 1e-10:
         print("Test Aceleracion: CORRECTO")
     else:
         print("Test Aceleracion: ERROR")
 
 
-
 ## TEST INSTANTE CRITICO
-
 def Test_instante_critico():
-
     tcrit = calcular_instante_critico()
+    velocidad = 2500 * (1 / (1 + np.exp(-0.05 * (tcrit - 60)))) - 118
 
-    velocidad = 2500*(1/(1+np.exp(-0.05*(tcrit-60)))) - 118
-    #verifica con el tiempo calculado que la velocidad es la deseada (Mach target)
-
-    if abs(velocidad-340) < 1e-6:
+    if abs(velocidad - 340) < 1e-10:
         print("Test Instante Critico: CORRECTO")
     else:
         print("Test Instante Critico: ERROR")
 
 
-
 ## EJECUCION
-
 if __name__ == "__main__":
-
     Test_balance_masas()
     Test_calibrar_sensor()
     Test_altitud()
