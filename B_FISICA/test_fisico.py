@@ -37,6 +37,7 @@ def Test_calibrar_sensor():
     V_sensor, P_sensor = datos["V_sensor"], datos["P_sensor"]
 
     coeficientes = calibrar_sensor(V_sensor, P_sensor)
+    # polyfit devuelve [pendiente, ordenada]; se invierte para igualar el orden de my_regression_vandermonde
     coeficientes_sol = np.polyfit(V_sensor, P_sensor, 1)[::-1]
 
     if norm(coeficientes - coeficientes_sol) < 1e-12:
@@ -64,6 +65,7 @@ def Test_altitud():
 
 
 ## TEST DENSIDAD
+# np.interp también mantiene el valor del extremo fuera de la tabla, igual que my_interpolante
 def Test_densidad_atmosferica():
     datos = datos_de_partida()
     altitud = reconstruir_trayectoria_altitud(datos["t_vuelo"], datos["v_vuelo"])
@@ -85,13 +87,13 @@ def Test_aceleracion_estructural():
     aceleracion = calcular_aceleracion_estructural(t_vuelo, v_vuelo)
     referencia = np.gradient(v_vuelo, t_vuelo)
 
-    if norm(aceleracion[1:-1] - referencia[1:-1]) < 1e-10:
-        print("Test Aceleracion: CORRECTO")
+    if norm(aceleracion - referencia) < 1e-10:        print("Test Aceleracion: CORRECTO")
     else:
         print("Test Aceleracion: ERROR")
 
 
 ## TEST INSTANTE CRITICO
+# 1e-8 m/s: la bisección acota t a 1e-10 s, y con a ≈ 19 m/s² el error en v es de ~1e-9 m/s
 def Test_instante_critico():
     tcrit = calcular_instante_critico()
     velocidad = perfil_velocidad(tcrit)

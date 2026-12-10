@@ -59,16 +59,19 @@ def perfil_velocidad(t):
 # 1. BALANCE DE MASAS DE PROPELENTE
 
 def calcular_masas(A, b):
-    resultado_lu = my_LU(A, b)  # Masas de los tres tanques [kg]
-                                # Comprobación: m1 ≈ 21667 kg, m2 ≈ 10833 kg y m3 = 17500 kg; suman 50000 kg y m1 = 2·m2
+    resultado_lu = my_LU(A, b)  
+    # Masas de los tres tanques [kg]
+    # Comprobación: m1 ≈ 21667 kg, m2 ≈ 10833 kg y m3 = 17500 kg; suman 50000 kg y m1 = 2·m2
     return resultado_lu
+
 
 
 # 2. CALIBRACIÓN DEL SENSOR DE PRESIÓN DINÁMICA
 
 def calibrar_sensor(V_sensor, P_sensor):
-    coeficientes = my_regression_vandermonde(V_sensor, P_sensor, 2)     # Devuelve [ordenada [kPa], pendiente [kPa/V]]
-                                                                        # Comprobación: pendiente ≈ 21.1 kPa/V, coherente con los datos (0.5 V → ≈ 10 kPa, 4.8 V → ≈ 101 kPa)
+    coeficientes = my_regression_vandermonde(V_sensor, P_sensor, 2)    
+    # Devuelve [ordenada [kPa], pendiente [kPa/V]]
+    # Comprobación: pendiente ≈ 21.1 kPa/V, coherente con los datos (0.5 V → ≈ 10 kPa, 4.8 V → ≈ 101 kPa)
     return coeficientes 
 
 # 3. RECONSTRUCCIÓN DE LA TRAYECTORIA (ALTITUD)
@@ -85,7 +88,7 @@ def reconstruir_trayectoria_altitud(t_vuelo, v_vuelo):
 def estimar_densidad_atmosferica(altitudes, altitudes_tab, densidades_tab):
     # Densidad [kg/m^3] en cada instante, interpolando linealmente la tabla
     # La tabla solo llega a 30 km, pero la sonda alcanza ≈ 136 km: por encima de 30 km se mantiene
-    # el último valor (0.018 kg/m^3), que sobreestima la densidad real (≈ 1e-8 kg/m^3 a 135 km).
+    # el último valor (0.018 kg/m^3), que sobreestima la densidad real (5e-9 kg/m^3).
     # Es una limitación del modelo simplificado del enunciado
     densidades = my_interpolante(altitudes_tab, densidades_tab, altitudes)
     return densidades

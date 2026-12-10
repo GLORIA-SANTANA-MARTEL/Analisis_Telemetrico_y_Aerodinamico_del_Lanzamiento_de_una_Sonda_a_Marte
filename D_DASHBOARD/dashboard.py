@@ -19,11 +19,6 @@ from C_ALERTAS.fichero_alertas import (
 )
 
 
-# Constantes del slider de velocidad diana
-VTARGET_INICIAL_MS = 340   # [m/s] valor por defecto del enunciado (Mach 1)
-VTARGET_MIN_MS = 300       # [m/s]
-VTARGET_MAX_MS = 1000      # [m/s]
-
 
 # 1. GRÁFICA DE MASAS
 
@@ -36,7 +31,7 @@ def grafica_masas(ax, lu, color):
     ax.set_title("Balance de Masas de Propelente", fontsize=20)
     ax.set_xlabel("Tanques de propelente", fontsize=18)
     ax.set_ylabel("Masa [kg]", fontsize=18)
-    ax.set_ylim(0, 30000)
+    ax.set_ylim(0, 30000) # margen sobre el tanque mayor (≈ 21667 kg)  
 
     ax.tick_params(axis="both", labelsize=14)
 
@@ -60,14 +55,11 @@ def grafica_sensor(ax, voltaje, presion, coeficientes, color):
     v, p = array(voltaje), array(presion)
     ax.plot(v, p, "o", color="orange", label="Datos sensor")
 
-    if coeficientes is not None:
-        # regression_vandermonde devuelve [ordenada, pendiente]
-        ordenada, pendiente = coeficientes
-        ax.plot(v, pendiente * v + ordenada, color=color, label="Recta de calibración")
-        texto = (f"Pendiente: {pendiente:.4f} kPa/V | Ordenada: {ordenada:.4f} kPa\n"
-                 f"Convierte el voltaje en la presión dinámica que soporta el cohete")
-    else:
-        texto = "Coeficientes pendientes de calcular"
+    # regression_vandermonde devuelve [ordenada, pendiente]
+    ordenada, pendiente = coeficientes
+    ax.plot(v, pendiente * v + ordenada, color=color, label="Recta de calibración")
+    texto = (f"Pendiente: {pendiente:.4f} kPa/V | Ordenada: {ordenada:.4f} kPa\n"
+                f"Convierte el voltaje en la presión dinámica que soporta el cohete")
 
     ax.text(
         0.02, 0.95, texto,
@@ -120,7 +112,8 @@ def grafica_densidad(ax, altitud, densidad, color):
     ax.text(
         0.32, 0.65,
         f"Inicial: {densidad[0]:.4f} kg/m³ | Final: {densidad[-1]:.4f} kg/m³\n"
-        f"Al ganar altitud el aire se vuelve muy tenue y apenas frena el ascenso",
+        f"Al ganar altitud el aire se vuelve muy tenue y apenas frena el ascenso\n"
+        f"Por encima de 30 km la tabla termina: se mantiene el último valor",
         transform=ax.transAxes, va="top", fontsize=11,
         bbox=dict(boxstyle="round", facecolor="white", alpha=0.85)
     )
@@ -142,6 +135,7 @@ def grafica_aceleracion(ax, tiempo, aceleracion, color):
 
     i = argmax(aceleracion)
     ax.plot(tiempo[i], aceleracion[i], "o", color="deeppink", label="Máxima aceleración")
+    # g = 9.81 m/s²     
     ax.text(
         0.02, 0.96,
         f"Aceleración máx.: {aceleracion[i]:.2f} m/s² ({aceleracion[i]/9.81:.1f} g) en t = {tiempo[i]:.0f} s\n"
@@ -150,7 +144,7 @@ def grafica_aceleracion(ax, tiempo, aceleracion, color):
         bbox=dict(boxstyle="round", facecolor="white", alpha=0.85)
     )
 
-    ax.set_ylim(-2, 41)
+    ax.set_ylim(-2, 41) # el pico teórico es 31.25 m/s² 
     ax.set_title("Evolución de la Aceleración", fontsize=20)
     ax.set_xlabel("Tiempo [s]", fontsize=18)
     ax.set_ylabel("Aceleración [m/s²]", fontsize=18)
@@ -242,16 +236,22 @@ def lanzar_dashboard():
     # Título del menú
     ax_radio.set_title("Seleccionar\napartado", fontsize=20, pad=20)
 
+    # LÍMITES DEL SLIDER DE VELOCIDAD DIANA [m/s]
+    v_target_inicial = 340.0    # valor por defecto del enunciado (Mach 1)
+    v_target_min = 300.0        # rango que pide el enunciado
+    v_target_max = 1000.0
+
     # SLIDER
     ax_slider = plt.axes([0.40, 0.08, 0.48, 0.04])
 
     slider = Slider(
-        ax_slider,
-        "Velocidad diana [m/s]",
-        VTARGET_MIN_MS,
-        VTARGET_MAX_MS,
-        valinit=VTARGET_INICIAL_MS
-    )
+    ax_slider,
+    "Velocidad diana [m/s]",
+    v_target_min,
+    v_target_max,
+    valinit=v_target_inicial
+)
+    
 
     ax_slider.set_visible(False)
 

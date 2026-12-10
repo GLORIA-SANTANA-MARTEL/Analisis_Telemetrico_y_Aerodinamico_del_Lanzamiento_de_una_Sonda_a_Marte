@@ -100,14 +100,13 @@ def Test_matriz_singular():
 ##TEST VANDERMONDE
 def Test_vandermonde(): 
     x = np.array([0.5, 1.2, 2.3, 3.1, 4.0, 4.8]) # Vector de entrada: voltajes reales del tubo Pitot
-    M = len(x) # Número de filas: cantidad de puntos experimentales (6)
-    N = 2  ## Grado + 1 (número de coeficientes: x^0 y x^1), 
-    A = my_Vandermonde(x, N) #Matriz calculada con nuestra función
+    N = 2  # Grado + 1 (número de coeficientes: x^0 y x^1)
+    A = my_Vandermonde(x, N) 
     Asol = np.vander(x, N, increasing=True) # Matriz exacta de referencia con NumPy (increasing=True ordena de x^0 a x^(N-1))
     if norm(Asol - A) < 1e-15:  
-        print("Test Vandermonde: CORRECTO") #si coinciden
+        print("Test Vandermonde: CORRECTO")
     else:
-        print("Test Vandermonde: ERROR") #no coinciden
+        print("Test Vandermonde: ERROR") 
 
   
 ##TEST REGRESION VANDERMONDE
@@ -117,7 +116,7 @@ def Test_regression_vandermonde():
     N = 2
     w = my_regression_vandermonde(x, y, N)
     wsol = np.polyfit(x, y, N-1)[::-1]  # NumPy devuelve los coeficientes en orden descendente, por lo que se invierte
-    if norm(wsol - w) < 1e-12: # Norma de la diferencia: si es menor que 1e-12, los coeficientes coinciden, # Se usa 1e-12 por los pequeños redondeos de cálculo frente a NumPy
+    if norm(wsol - w) < 1e-12: 
         print("Test Regresion Vandermonde: CORRECTO")
     else:
         print("Test Regresion Vandermonde: ERROR")
@@ -160,7 +159,7 @@ def Test_integration():
     else:
         print("Test Integración: ERROR")
 
-## TEST SIMPSON #con vectores x,y sencillos
+## TEST SIMPSON
 # x e y deben tener la misma longitud y ser de longitud impar
 def Test_simpson():
     x= np.array([0, 1, 2, 3, 4])
@@ -188,6 +187,7 @@ def Test_interpolante_atmosfera():
     else:
         print("Test Interpolante Atmosfera: ERROR")
 
+# Fuera de la tabla debe dar el valor del extremo, no extrapolar  
 def Test_interpolante_fuera_de_rango():
     altitudes = np.array([0, 5000, 10000])
     densidades = np.array([1.225, 0.736, 0.413])
@@ -255,6 +255,7 @@ def Test_bisection():
     f = lambda x : x**2 - 4
     raiz_biseccion= my_bisection(f,0,3)
     raiz_solucion = 2
+    # 1e-9: la bisección se para cuando el intervalo es menor que tol=1e-10  
     if abs(raiz_biseccion - raiz_solucion) < 1e-9:
         print("Test Bisection: CORRECTO")
     else:
