@@ -1,5 +1,6 @@
 import sys, os
-sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))) # Obtiene la ruta absoluta del archivo, sube un nivel: B_FISICA, sube otro nivel: carpeta raíz del proyecto, añade la ruta a la búsqueda de módulos
+
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # Añade la ruta raíz del proyecto a la búsqueda de módulos
 
 import matplotlib.pyplot as plt
 from matplotlib.widgets import RadioButtons, Slider
@@ -17,6 +18,7 @@ from C_ALERTAS.fichero_alertas import (
     mostrar_cartel_alerta
 )
 
+
 # Constantes del slider de velocidad diana
 VTARGET_INICIAL_MS = 340   # [m/s] valor por defecto del enunciado (Mach 1)
 VTARGET_MIN_MS = 300       # [m/s]
@@ -24,12 +26,13 @@ VTARGET_MAX_MS = 1000      # [m/s]
 
 
 # 1. GRÁFICA DE MASAS
+
 def grafica_masas(ax, lu, color):
     ax.clear()
 
     tanques = ["Tanque 1", "Tanque 2", "Tanque 3"]
-    
-    ax.bar(tanques, lu, color=color, label="LU")    
+
+    ax.bar(tanques, lu, color=color, label="LU")
     ax.set_title("Balance de Masas de Propelente", fontsize=20)
     ax.set_xlabel("Tanques de propelente", fontsize=18)
     ax.set_ylabel("Masa [kg]", fontsize=18)
@@ -37,15 +40,19 @@ def grafica_masas(ax, lu, color):
 
     ax.tick_params(axis="both", labelsize=14)
 
-    ax.text(0.02, 0.95,
+    ax.text(
+        0.02, 0.95,
         f"m1: {lu[0]:.1f} kg | m2: {lu[1]:.1f} kg | m3: {lu[2]:.1f} kg\n"
         f"Total: {sum(lu):.0f} kg (Estabilidad y flujo verificados)",
-        transform=ax.transAxes, va="top", fontsize=11)
-    
+        transform=ax.transAxes, va="top", fontsize=11
+    )
+
     ax.grid(True)
     ax.legend(fontsize=14)
-    
+
+
 # 2. GRÁFICA DEL SENSOR
+
 def grafica_sensor(ax, voltaje, presion, coeficientes, color):
     ax.clear()
 
@@ -56,10 +63,13 @@ def grafica_sensor(ax, voltaje, presion, coeficientes, color):
         # regression_vandermonde devuelve [ordenada, pendiente]
         ordenada, pendiente = coeficientes
         ax.plot(v, pendiente * v + ordenada, color=color, label="Recta de calibración")
-        texto = (f"Pendiente: {pendiente:.4f} kPa/V | Ordenada: {ordenada:.4f} kPa\n"
-                f"Recta de calibración para convertir voltios en presión")
+        texto = (
+            f"Pendiente: {pendiente:.4f} kPa/V | Ordenada: {ordenada:.4f} kPa\n"
+            f"Recta de calibración para convertir voltios en presión"
+        )
     else:
         texto = "Coeficientes pendientes de calcular"
+
     ax.text(0.02, 0.95, texto, transform=ax.transAxes, va="top", fontsize=11)
     ax.set_title("Calibración del Sensor de Presión Dinámica", fontsize=20)
     ax.set_xlabel("Voltaje [V]", fontsize=18)
@@ -70,6 +80,7 @@ def grafica_sensor(ax, voltaje, presion, coeficientes, color):
 
 
 # 3. GRÁFICA DE ALTITUD
+
 def grafica_altitud(ax, tiempo, altitud, color):
     ax.clear()
 
@@ -78,31 +89,37 @@ def grafica_altitud(ax, tiempo, altitud, color):
 
     i = argmax(altitud)
     ax.plot(tiempo[i], altitud[i], "o", color="deeppink", label="Altitud máxima")
-    ax.text(0.02, 0.95,
+
+    ax.text(
+        0.02, 0.95,
         f"Altitud máxima: {altitud[i]:.2f} m (en t = {tiempo[i]:.0f} s)\n"
         f"Trayectoria vertical obtenida integrando la velocidad",
-        transform=ax.transAxes, va="top", fontsize=11)
-    
+        transform=ax.transAxes, va="top", fontsize=11
+    )
+
     ax.set_title("Reconstrucción de la Trayectoria: Altitud", fontsize=20)
     ax.set_xlabel("Tiempo [s]", fontsize=18)
     ax.set_ylabel("Altitud [m]", fontsize=18)
-    
+
     ax.grid(True)
     ax.legend(fontsize=14)
 
 
 # 4. GRÁFICA DE DENSIDAD
+
 def grafica_densidad(ax, altitud, densidad, color):
     ax.clear()
 
     ax.plot(altitud, densidad, color=color, label="Densidad")
     ax.fill_between(altitud, densidad, alpha=0.15)
 
-    ax.text(0.02, 0.95,
+    ax.text(
+        0.02, 0.95,
         f"Inicial: {densidad[0]:.4f} kg/m³ | Final: {densidad[-1]:.4f} kg/m³\n"
         f"Caída de densidad atmosférica con la altitud",
-        transform=ax.transAxes, va="top", fontsize=11)
-    
+        transform=ax.transAxes, va="top", fontsize=11
+    )
+
     ax.set_title("Variación de la Densidad con la Altitud", fontsize=20)
     ax.set_xlabel("Altitud [m]", fontsize=18)
     ax.set_ylabel("Densidad [kg/m³]", fontsize=18)
@@ -112,6 +129,7 @@ def grafica_densidad(ax, altitud, densidad, color):
 
 
 # 5. GRÁFICA DE ACELERACIÓN
+
 def grafica_aceleracion(ax, tiempo, aceleracion, color):
     ax.clear()
 
@@ -120,11 +138,14 @@ def grafica_aceleracion(ax, tiempo, aceleracion, color):
 
     i = argmax(aceleracion)
     ax.plot(tiempo[i], aceleracion[i], "o", color="deeppink", label="Máxima aceleración")
-    ax.text(0.02, 0.95,
+
+    ax.text(
+        0.02, 0.95,
         f"Aceleración máx.: {aceleracion[i]:.2f} m/s² (en t = {tiempo[i]:.0f} s)\n"
         f"Pico máximo de aceleración soportado por el cohete",
-        transform=ax.transAxes, va="top", fontsize=11)
-    
+        transform=ax.transAxes, va="top", fontsize=11
+    )
+
     ax.set_title("Evolución de la Aceleración", fontsize=20)
     ax.set_xlabel("Tiempo [s]", fontsize=18)
     ax.set_ylabel("Aceleración [m/s²]", fontsize=18)
@@ -134,17 +155,21 @@ def grafica_aceleracion(ax, tiempo, aceleracion, color):
 
 
 # 6. GRÁFICA DE MACH 1
+
 def grafica_mach1(ax, tiempo, velocidad, vtarget, t_crit, color):
     ax.clear()
 
     ax.plot(tiempo, velocidad, color=color, label="Velocidad del cohete")
     ax.axhline(vtarget, linestyle="--", color="blue", label="Velocidad diana")
     ax.plot(t_crit, vtarget, "o", color="black", label="Instante crítico")
-    ax.text(0.02, 0.95,
+
+    ax.text(
+        0.02, 0.95,
         f"Velocidad diana: {vtarget:.0f} m/s | Tiempo crítico: {t_crit:.2f} s\n"
         f"Instante exacto en que el cohete alcanza la velocidad objetivo",
-        transform=ax.transAxes, va="top", fontsize=11)
-    
+        transform=ax.transAxes, va="top", fontsize=11
+    )
+
     ax.set_title("Cálculo del Instante Crítico de Vuelo", fontsize=20)
     ax.set_xlabel("Tiempo [s]", fontsize=18)
     ax.set_ylabel("Velocidad [m/s]", fontsize=18)
@@ -158,27 +183,51 @@ def grafica_mach1(ax, tiempo, velocidad, vtarget, t_crit, color):
 # ============================================================
 
 def lanzar_dashboard():
-    
-    # DATOS
+
+    # DATOS DE PARTIDA
     datos = datos_de_partida()
+
     tiempo = datos["t_vuelo"]
     v_vuelo = datos["v_vuelo"]
-    lu = calcular_masas()
+
+    V_sensor = datos["V_sensor"]
+    P_sensor = datos["P_sensor"]
+
+    altitudes_tab = datos["altitudes_tab"]
+    densidades_tab = datos["densidades_tab"]
+
+    A_masas = datos["A_masas"]
+    b_masas = datos["b_masas"]
+
+    # CÁLCULOS
+    lu = calcular_masas(A_masas, b_masas)
+
     altitud = reconstruir_trayectoria_altitud(tiempo, v_vuelo)
-    densidad = estimar_densidad_atmosferica(altitud, datos["altitudes_tab"], datos["densidades_tab"])
+
+    densidad = estimar_densidad_atmosferica(
+        altitud, altitudes_tab, densidades_tab
+    )
+
     aceleracion = calcular_aceleracion_estructural(tiempo, v_vuelo)
-    coeficientes = calibrar_sensor(datos["V_sensor"], datos["P_sensor"])
+
+    coeficientes = calibrar_sensor(V_sensor, P_sensor)
 
     # FIGURA Y MENÚ
     fig, ax = plt.subplots(figsize=(12, 7))
     plt.subplots_adjust(left=0.30, bottom=0.32, top=0.71)
 
-    fig.suptitle("Análisis Telemétrico y Aerodinámico\n del Lanzamiento de una Sonda a Marte", fontsize=25)
+    fig.suptitle(
+        "Análisis Telemétrico y Aerodinámico\n del Lanzamiento de una Sonda a Marte",
+        fontsize=25
+    )
 
     ax_radio = plt.axes([0.029, 0.28, 0.16, 0.40])
-    radio = RadioButtons(ax_radio,
-                        ["Masas", "Sensor", "Altitud", "Densidad", "Aceleración", "Mach 1"],
-                        activecolor="deeppink")
+
+    radio = RadioButtons(
+        ax_radio,
+        ["Masas", "Sensor", "Altitud", "Densidad", "Aceleración", "Mach 1"],
+        activecolor="deeppink"
+    )
 
     # Tamaño de las etiquetas
     for etiqueta in radio.labels:
@@ -187,16 +236,22 @@ def lanzar_dashboard():
     # Título del menú
     ax_radio.set_title("Seleccionar\napartado", fontsize=20, pad=20)
 
-
-
     # SLIDER
     ax_slider = plt.axes([0.40, 0.08, 0.48, 0.04])
-    slider = Slider(ax_slider, "Velocidad diana [m/s]",
-                    VTARGET_MIN_MS, VTARGET_MAX_MS, valinit=VTARGET_INICIAL_MS)
+
+    slider = Slider(
+        ax_slider,
+        "Velocidad diana [m/s]",
+        VTARGET_MIN_MS,
+        VTARGET_MAX_MS,
+        valinit=VTARGET_INICIAL_MS
+    )
+
     ax_slider.set_visible(False)
 
     # ACTUALIZAR GRÁFICA
     def actualizar_grafica(apartado):
+
         ax_slider.set_visible(apartado == "Mach 1")
 
         if apartado == "Masas":
@@ -205,11 +260,11 @@ def lanzar_dashboard():
             mostrar_cartel_alerta(ax, hay_alerta, texto)
 
         elif apartado == "Sensor":
-            ajuste = coeficientes[0] + coeficientes[1] * datos["V_sensor"]
+            ajuste = coeficientes[0] + coeficientes[1] * V_sensor
             hay_alerta, color, texto = alerta_calibracion(ajuste)
-            grafica_sensor(ax, datos["V_sensor"], datos["P_sensor"], coeficientes, color)
+            grafica_sensor(ax, V_sensor, P_sensor, coeficientes, color)
             mostrar_cartel_alerta(ax, hay_alerta, texto)
-        
+
         elif apartado == "Altitud":
             hay_alerta, color, texto = alerta_altitud(altitud)
             grafica_altitud(ax, tiempo, altitud, color)
@@ -246,9 +301,5 @@ def lanzar_dashboard():
     plt.show()
 
 
-
 if __name__ == "__main__":
     lanzar_dashboard()
-
-
-
