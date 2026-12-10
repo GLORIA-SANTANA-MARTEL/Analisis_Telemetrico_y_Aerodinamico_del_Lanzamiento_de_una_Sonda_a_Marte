@@ -16,11 +16,12 @@ def my_elegir_pivote(U, k, tol=1e-15):
     # Pivoteo parcial: elige la fila con mayor valor absoluto en la columna k.
     # No modifica U. Lanza ValueError si todos los candidatos son ~0 (singular).
 
-    candidatos = np.abs(U[k:, k])        # solo las filas k..N-1 de la columna k
-    fila_relativa = np.argmax(candidatos)  # posición dentro del trozo [k:]
+    candidatos = np.abs(U[k:, k])        
+    fila_relativa = np.argmax(candidatos)  
     if candidatos[fila_relativa] < tol:
         raise ValueError(f"Matriz singular: sin pivote válido en columna {k}")
-    return k + fila_relativa             # índice en la matriz completa
+    return k + fila_relativa            
+
 
 ### Gauss
 
@@ -29,7 +30,7 @@ def my_Gauss(A, b, tol_pivote=1e-15, tol_cond=1e12):
 
     # No modifica A ni b. Lanza ValueError si A es singular.
     
-    U = np.array(A, dtype=float)  # copias en float: no tocan A ni b
+    U = np.array(A, dtype=float)  
     c = np.array(b, dtype=float)
     N = len(c)
 
@@ -57,7 +58,7 @@ def my_Gauss(A, b, tol_pivote=1e-15, tol_cond=1e12):
 ### LU
 
 def my_LU(A, b, tol_pivote=1e-15, tol_cond=1e12):
-    # Resuelve A·x = b por factorización LU propia (misma firma que antes)
+    # Resuelve A·x = b por factorización LU propia 
     L, U, orden = my_LU_factorizar(A, tol_pivote, tol_cond)
     return my_LU_resolver(L, U, orden, b)
 
@@ -66,7 +67,7 @@ def my_LU_factorizar(A, tol_pivote=1e-15, tol_cond=1e12):
     # Devuelve L (triangular inferior con unos en la diagonal), U (triangular superior) y orden, vector de enteros tal que A[orden] == L @ U.
     # Supone A cuadrada. Si es singular lanza ValueError.
 
-    U = np.array(A, dtype=float)  # copia en float: no toca A y evita el casting
+    U = np.array(A, dtype=float)  
     N = U.shape[0]
     L = np.eye(N)                 # aquí se guardan los multiplicadores
     orden = np.arange(N)          # registra cómo se reordenan las filas
@@ -84,7 +85,6 @@ def my_LU_factorizar(A, tol_pivote=1e-15, tol_cond=1e12):
 
         # Multiplicadores de todas las filas de debajo, a la vez (sin bucle)
         L[k + 1:, k] = U[k + 1:, k] / U[k, k]
-        # Fila_i <- Fila_i - multiplicador_i * Fila_k, para todas las filas a la vez
         U[k + 1:, k:] -= np.outer(L[k + 1:, k], U[k, k:])
         U[k + 1:, k] = 0.0  # por construcción valen 0; evita restos de ~1e-17
 
@@ -96,8 +96,7 @@ def my_LU_resolver(L, U, orden, b):
     # No modifica b. x sale en las unidades de la incógnita del sistema.
 
     N = len(b)
-    b_ordenado = np.array(b, dtype=float)[orden]  # indexar con un array copia
-
+    b_ordenado = np.array(b, dtype=float)[orden]  
     # Bucles justificados: cada y[i] necesita los y anteriores y cada x[i]
     # necesita los x posteriores, así que no se pueden calcular a la vez
     y = np.zeros(N)
@@ -116,13 +115,11 @@ def my_LU_resolver(L, U, orden, b):
 def my_Jacobi(A,b,tol=1e-10, max_iter=100): 
     A = np.array(A, dtype=float)
     b = np.array(b, dtype=float)
-
-    D = np.diag(A)                      # vector con la diagonal
+    D = np.diag(A)                    
     if np.any(np.abs(D) < 1e-15):
         raise ValueError("Cero en la diagonal: Jacobi no es aplicable")
-    R = A - np.diagflat(D)              # A con la diagonal puesta a 0
-    
-    x = np.zeros(len(b))                # suposición inicial
+    R = A - np.diagflat(D)              
+    x = np.zeros(len(b))               
         # Bucle justificado: cada vuelta necesita la anterior
     for k in range(max_iter):
         xn = (b - R @ x) / D            # despejar cada incógnita, todas a la vez
@@ -173,54 +170,55 @@ def my_polynomial(w, x):
     V = my_Vandermonde(x, len(w)) if x.ndim > 0 else x ** np.arange(len(w))
     return V @ w
 
-# 3.INTEGRACION NUMERICA 1: TODAS SON GENERALES, VALEN SI NO SON EQUISPACIADOS (la variable respecto a la cual integro) LOS INTERVALOS (NO LOS SACO F.COMUN)
+# 3.INTEGRACION NUMERICA 1
 
-## Sumas de Riemann (grado q=0, constantes): descartada por error O(dx), pero al ser v(t) monótona acota el área real por tramos (creciente, decreciente)
+## Sumas de Riemann (grado q=0, constantes): 
+# Error O(dx): menos preciso que el trapecio 
 def my_sumas_riemann(x, y):
-    dx = x[1:] - x[:-1]  # Ancho de cada base: general (vale si no es equiespaciada)
-    I_izquierda = np.sum(y[:-1] * dx)  # Suma por la izquierda (no "inferior", ya que depende de si crece o decrece)
-    I_derecha = np.sum(y[1:] * dx) # Suma por la derecha
-    return I_izquierda, I_derecha # Acotan la integral real entre ambas, su media seria la regla del trapecio
+    dx = x[1:] - x[:-1]  
+    I_izquierda = np.sum(y[:-1] * dx) 
+    I_derecha = np.sum(y[1:] * dx) 
+    return I_izquierda, I_derecha 
 
 
 ##Regla del Trapecio (grado q=1, rectas) error de orden O(dx^2) 
 
-###Trapecio compuesto (devuelve un escalar, no sirve, necesito conocer los valores que va tomando para poder hacer la grafica...)
+###Trapecio compuesto 
 def my_trapecio_compuesto(x, y):
-    dx = x[1:] - x[:-1]  # Ancho de cada base
+    dx = x[1:] - x[:-1]  
     I_trapecio = np.sum ( (y[1:] + y[:-1]) * dx / 2 )
     return I_trapecio
 
-###Trapecio acumulado (devuelve un array de 121 numeros en nuestro caso, necesito saber la altitud en un tiempo concreto para poder calcular la densidad del p4)
+###Trapecio acumulado 
+# Devuelve el área acumulada hasta cada punto
 def my_trapecio_acumulado(x, y):
-    dx = x[1:] - x[:-1]  # Ancho de cada base (120 elementos)
-    areas = (y[1:] + y[:-1]) * dx / 2  # Área individual de cada trapecio (120 elementos), asi vemos como va avanzando para graficar
-    I_trapecio_acumulado = np.zeros (len(x)) # Vector de 121 ceros (el primero en t=0 ya vale 0)
-    I_trapecio_acumulado[1:] = np.cumsum(areas)  #Rellenamos desde t_1 hasta t_N con la suma acumulada, ESTO HACE CUMSUM [A1,  A1 + A2,  A1 + A2 + A3,  ...,  suma_total], el cero en t=0 lo pongo yo en la linea anterior, no cumsum ( no puede caluclar la integral de 0 a 0 pq no tiene sentido al no existir dx)
+    dx = x[1:] - x[:-1]  
+    areas = (y[1:] + y[:-1]) * dx / 2  
+    I_trapecio_acumulado = np.zeros (len(x)) 
+    I_trapecio_acumulado[1:] = np.cumsum(areas) 
     return I_trapecio_acumulado
 
 
-##Regla de Simpson (grado q=2, parábolas) numero intervalos par => numero nodos impar, 120 intervalos si es par pero no sirve para dar la trayectoria en segundos impares y la necesito para graficar, si el número de nodos fuera par, quedarían subintervalos impares y tendrías que resolver el último subintervalo suelto con la regla del trapecio
+##Regla de Simpson (grado q=2, parábolas) 
 def my_simpson(x,y):
-    numero_subintervalos = len(x) - 1 #uno menos q el numero de nodos
-    if numero_subintervalos % 2 != 0: #no es par
-        raise ValueError("Número impar de intervalos, no se puede aplicar la regla de Simpson") #esto interrumpe la ejecución y lanza error explicito en la entrada, a diferencia del none q no cortaria el programa ahora sino q crearia errores al llamar a la funcion mas adelante
-    else:
-        dx = x[1:] - x[:-1] #120 anchos
-        subint1 = dx[0::2] #ancho, salta 1 punto entre medias de 2 puntos        
-        subint2 = dx[1::2] #ancho, recorre los índices impares que saltó subint1  #60 parabolas pq tenemos 120 intervalos
-        y_izq = y[0:-2:2]  #60 alturas iniciales de cada parábola (y0, y2, ..., y118)
-        y_med = y[1:-1:2]  #60 alturas centrales de cada parábola (y1, y3, ..., y119)
-        y_der = y[2::2]    #60 alturas finales de cada parábola (y2, y4, ..., y120)
+    numero_subintervalos = len(x) - 1 
+    # Simpson necesita un número par de intervalos 
+    if numero_subintervalos % 2 != 0:
+        raise ValueError("Número impar de intervalos, no se puede aplicar la regla de Simpson")
+    dx = x[1:] - x[:-1] 
+    subint1 = dx[0::2]       
+    subint2 = dx[1::2] 
+    y_izq = y[0:-2:2]  
+    y_med = y[1:-1:2]  
+    y_der = y[2::2]   
 
-        areas_parabolas = ((subint1 + subint2) / 6) * ((2 - subint2 / subint1) * y_izq + ((subint1 + subint2) ** 2 / (subint1 * subint2)) * y_med + (2 - subint1 / subint2) * y_der) #Área bajo cada parábola (el 6 sale de integrar un polinomio de grado 2)
-        I_simpson = np.sum(areas_parabolas) # Sumamos las 60 áreas (una por cada pareja de intervalos) para obtener la integral total
-        return I_simpson
+    areas_parabolas = ((subint1 + subint2) / 6) * ((2 - subint2 / subint1) * y_izq + ((subint1 + subint2) ** 2 / (subint1 * subint2)) * y_med + (2 - subint1 / subint2) * y_der) 
+    I_simpson = np.sum(areas_parabolas)
+    return I_simpson
 
 
 # 4.INTERPOLACION 1D
 def my_clip(x, minimo, maximo):
-    # Satura x al intervalo [minimo, maximo], elemento a elemento y sin bucles
     return np.minimum(np.maximum(x, minimo), maximo)
 
 
@@ -247,8 +245,9 @@ def my_interpolante(x_datos, y_datos, x):
     return y
 
 # 5.DERIVACION NUMERICA 1D
-def my_derivative(x, y):  # x:vector tiempo ; y:vector velocidad PARA EL APARTADO 5 SI, LUEGO NO
-    dydx = np.zeros(len(x))  #Vector de ceros con la misma longitud que x
+# Extremos de primer orden O(h), como pide el enunciado
+def my_derivative(x, y): 
+    dydx = np.zeros(len(x))  
     dydx[0] = (y[1] - y[0]) / (x[1] - x[0])  #Contorno inicial: diferencia finita adelantada
     dydx[1:-1] = (y[2:] - y[:-2]) / (x[2:] - x[:-2])  #Puntos interiores: diferencia finita centrada
     dydx[-1] = (y[-1] - y[-2]) / (x[-1] - x[-2]) #Contorno final: diferencia finita atrasada
@@ -257,41 +256,47 @@ def my_derivative(x, y):  # x:vector tiempo ; y:vector velocidad PARA EL APARTAD
 
 # 6.ECUACION NO LINEAL  busco las raices                                                 
 ##NEWTON
-def my_newton(f, dfdx, x0):
-    tolerance = 1e-10
-    n_iterations = 0
+# Newton necesita un x0 cercano a la raíz y f'(x0) ≠ 0
+def my_newton(f, dfdx, x0, tol=1e-10, max_iter=100):
+    n_iter = 0
     x1 = x0
-    dx = 1.0  #mayor q tol para poder entrar al while la 1vez (luego se sustituye)
-    while abs(dx) >= tolerance and n_iterations < 100:
-        n_iterations += 1
-        dx = -f(x1) / dfdx(x1) #despeja el dx de la ec de la recta tg
-        x2 = x1 + dx #lo q me desplazo para el nuevo punto
-        x1 = x2 #para actualizar el punto donde calculara la nueva tg
+    dx = 1.0
+    while abs(dx) >= tol and n_iter < max_iter:
+        if dfdx(x1) == 0:
+            raise ValueError("Derivada nula: Newton no aplicable desde este punto")
+        n_iter += 1
+        dx = -f(x1) / dfdx(x1)  #despeja el dx de la ec de la recta tg
+        x1 = x1 + dx
+    if abs(dx) >= tol:
+        raise ValueError("Newton no converge en max_iter iteraciones")
     return x1
 
 ##SECANTE 
-def my_secante(f, x0, x1):
-    tolerance = 1e-10
-    n_iterations = 0
-    while abs (x1-x0) >= tolerance and n_iterations < 100:
-        n_iterations += 1
-        x2 = x0 - (f(x0) / (f(x1) - f(x0))) * (x1-x0)
-        x0 = x1 #para la nueva secante descarto solo el punto más viejo (x0) y me quedo con x1 y x2
-        x1 = x2 #ojo se pone aqui y no antes pq sino perderia el dato de x1
-    return x1   
+def my_secante(f, x0, x1, tol=1e-10, max_iter=100):
+    n_iter = 0
+    while abs(x1 - x0) >= tol and n_iter < max_iter:
+        if f(x1) == f(x0):
+            raise ValueError("f(x0) = f(x1): la secante es horizontal")
+        n_iter += 1
+        x2 = x0 - (f(x0) / (f(x1) - f(x0))) * (x1 - x0)
+        x0 = x1  #para la nueva secante descarto solo el punto más viejo (x0) y me quedo con x1 y x2
+        x1 = x2
+    if abs(x1 - x0) >= tol:
+        raise ValueError("Secante no converge en max_iter iteraciones")
+    return x1
 
 
 ##BISECCION 
-def my_bisection(f, a, b):
+def my_bisection(f, a, b, tol=1e-10, max_iter=100):
+    if f(a) * f(b) > 0:
+        raise ValueError("f(a) y f(b) tienen el mismo signo: no hay raíz garantizada en [a, b]")
     x1, x2 = a, b
-    n_iterations = 0 #empezamos en 0
-    tolerance = 1e-10
-    while abs (x1-x2) >= tolerance and n_iterations < 100:  #si pongo or y ya ha encontrado la raiz seguiria buscando
-        n_iterations += 1
-        xm = (x1+x2) / 2
-        if f(xm)*f(x2) >= 0:
+    n_iter = 0
+    while abs(x1 - x2) >= tol and n_iter < max_iter:
+        n_iter += 1
+        xm = (x1 + x2) / 2
+        if f(xm) * f(x2) >= 0:
             x2 = xm
-        else: #si es negativo contiene la raiz si o si
+        else:
             x1 = xm
-    return xm  #se puede poner xm, x1 o x2 pq es representan ahora la misma raiz
-
+    return (x1 + x2) / 2  # punto medio del intervalo final: error máximo tol/2

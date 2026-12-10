@@ -17,15 +17,10 @@ from B_FISICA.fichero_fisico import (
 
 ## TEST BALANCE DE MASAS DE PROPELENTE
 def Test_balance_masas():
-<<<<<<< HEAD
     datos = datos_de_partida()
     A = datos["A_masas"]
     b = datos["b_masas"]
     m1, m2, m3 = calcular_masas(A, b)
-=======
-    datos = datos_de_partida ()
-    m1, m2, m3 = calcular_masas(datos["A_masas"], datos["b_masas"])
->>>>>>> f3897cdbbdc14b23cb7d04a1506657a69084418f
     if (
         abs(m1 + m2 + m3 - 50000) < 1e-8 and
         abs(m1 + m2 - m3 - 15000) < 1e-8 and

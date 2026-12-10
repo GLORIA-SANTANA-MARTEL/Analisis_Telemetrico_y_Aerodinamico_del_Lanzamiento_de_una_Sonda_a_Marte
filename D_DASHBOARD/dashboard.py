@@ -36,15 +36,16 @@ def grafica_masas(ax, lu, color):
     ax.set_title("Balance de Masas de Propelente", fontsize=20)
     ax.set_xlabel("Tanques de propelente", fontsize=18)
     ax.set_ylabel("Masa [kg]", fontsize=18)
-    ax.set_ylim(0, 26000)
+    ax.set_ylim(0, 30000)
 
     ax.tick_params(axis="both", labelsize=14)
 
     ax.text(
         0.02, 0.95,
         f"m1: {lu[0]:.1f} kg | m2: {lu[1]:.1f} kg | m3: {lu[2]:.1f} kg\n"
-        f"Total: {sum(lu):.0f} kg (Estabilidad y flujo verificados)",
-        transform=ax.transAxes, va="top", fontsize=11
+        f"Reparto de los {sum(lu):.0f} kg de propelente para mantener el equilibrio del cohete",
+        transform=ax.transAxes, va="top", fontsize=11,
+        bbox=dict(boxstyle="round", facecolor="white", alpha=0.85)
     )
 
     ax.grid(True)
@@ -63,14 +64,16 @@ def grafica_sensor(ax, voltaje, presion, coeficientes, color):
         # regression_vandermonde devuelve [ordenada, pendiente]
         ordenada, pendiente = coeficientes
         ax.plot(v, pendiente * v + ordenada, color=color, label="Recta de calibración")
-        texto = (
-            f"Pendiente: {pendiente:.4f} kPa/V | Ordenada: {ordenada:.4f} kPa\n"
-            f"Recta de calibración para convertir voltios en presión"
-        )
+        texto = (f"Pendiente: {pendiente:.4f} kPa/V | Ordenada: {ordenada:.4f} kPa\n"
+                 f"Convierte el voltaje en la presión dinámica que soporta el cohete")
     else:
         texto = "Coeficientes pendientes de calcular"
 
-    ax.text(0.02, 0.95, texto, transform=ax.transAxes, va="top", fontsize=11)
+    ax.text(
+        0.02, 0.95, texto,
+        transform=ax.transAxes, va="top", fontsize=11,
+        bbox=dict(boxstyle="round", facecolor="white", alpha=0.85)
+    )
     ax.set_title("Calibración del Sensor de Presión Dinámica", fontsize=20)
     ax.set_xlabel("Voltaje [V]", fontsize=18)
     ax.set_ylabel("Presión dinámica [kPa]", fontsize=18)
@@ -93,8 +96,9 @@ def grafica_altitud(ax, tiempo, altitud, color):
     ax.text(
         0.02, 0.95,
         f"Altitud máxima: {altitud[i]:.2f} m (en t = {tiempo[i]:.0f} s)\n"
-        f"Trayectoria vertical obtenida integrando la velocidad",
-        transform=ax.transAxes, va="top", fontsize=11
+        f"El cohete supera los 100 km de altitud y alcanza el espacio",
+        transform=ax.transAxes, va="top", fontsize=11,
+        bbox=dict(boxstyle="round", facecolor="white", alpha=0.85)
     )
 
     ax.set_title("Reconstrucción de la Trayectoria: Altitud", fontsize=20)
@@ -114,10 +118,11 @@ def grafica_densidad(ax, altitud, densidad, color):
     ax.fill_between(altitud, densidad, alpha=0.15)
 
     ax.text(
-        0.02, 0.95,
+        0.32, 0.65,
         f"Inicial: {densidad[0]:.4f} kg/m³ | Final: {densidad[-1]:.4f} kg/m³\n"
-        f"Caída de densidad atmosférica con la altitud",
-        transform=ax.transAxes, va="top", fontsize=11
+        f"Al ganar altitud el aire se vuelve muy tenue y apenas frena el ascenso",
+        transform=ax.transAxes, va="top", fontsize=11,
+        bbox=dict(boxstyle="round", facecolor="white", alpha=0.85)
     )
 
     ax.set_title("Variación de la Densidad con la Altitud", fontsize=20)
@@ -129,7 +134,6 @@ def grafica_densidad(ax, altitud, densidad, color):
 
 
 # 5. GRÁFICA DE ACELERACIÓN
-
 def grafica_aceleracion(ax, tiempo, aceleracion, color):
     ax.clear()
 
@@ -138,20 +142,21 @@ def grafica_aceleracion(ax, tiempo, aceleracion, color):
 
     i = argmax(aceleracion)
     ax.plot(tiempo[i], aceleracion[i], "o", color="deeppink", label="Máxima aceleración")
-
     ax.text(
-        0.02, 0.95,
-        f"Aceleración máx.: {aceleracion[i]:.2f} m/s² (en t = {tiempo[i]:.0f} s)\n"
-        f"Pico máximo de aceleración soportado por el cohete",
-        transform=ax.transAxes, va="top", fontsize=11
+        0.02, 0.96,
+        f"Aceleración máx.: {aceleracion[i]:.2f} m/s² ({aceleracion[i]/9.81:.1f} g) en t = {tiempo[i]:.0f} s\n"
+        f"Esfuerzo máximo del ascenso: la sonda soporta {aceleracion[i]/9.81:.1f} veces su peso",
+        transform=ax.transAxes, va="top", fontsize=11,
+        bbox=dict(boxstyle="round", facecolor="white", alpha=0.85)
     )
 
+    ax.set_ylim(-2, 41)
     ax.set_title("Evolución de la Aceleración", fontsize=20)
     ax.set_xlabel("Tiempo [s]", fontsize=18)
     ax.set_ylabel("Aceleración [m/s²]", fontsize=18)
 
     ax.grid(True)
-    ax.legend(fontsize=14)
+    ax.legend(loc="center", fontsize=14)
 
 
 # 6. GRÁFICA DE MACH 1
@@ -166,8 +171,9 @@ def grafica_mach1(ax, tiempo, velocidad, vtarget, t_crit, color):
     ax.text(
         0.02, 0.95,
         f"Velocidad diana: {vtarget:.0f} m/s | Tiempo crítico: {t_crit:.2f} s\n"
-        f"Instante exacto en que el cohete alcanza la velocidad objetivo",
-        transform=ax.transAxes, va="top", fontsize=11
+        f"Instante exacto en que el cohete alcanza la velocidad objetivo (Mach 1 = 340 m/s)",
+        transform=ax.transAxes, va="top", fontsize=11,
+        bbox=dict(boxstyle="round", facecolor="white", alpha=0.85)
     )
 
     ax.set_title("Cálculo del Instante Crítico de Vuelo", fontsize=20)

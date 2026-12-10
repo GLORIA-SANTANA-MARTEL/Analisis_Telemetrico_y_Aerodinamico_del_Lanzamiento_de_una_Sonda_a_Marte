@@ -104,7 +104,7 @@ def Test_vandermonde():
     N = 2  ## Grado + 1 (número de coeficientes: x^0 y x^1), 
     A = my_Vandermonde(x, N) #Matriz calculada con nuestra función
     Asol = np.vander(x, N, increasing=True) # Matriz exacta de referencia con NumPy (increasing=True ordena de x^0 a x^(N-1))
-    if norm(Asol - A) < 1e-15:  #es nuestro cero
+    if norm(Asol - A) < 1e-15:  
         print("Test Vandermonde: CORRECTO") #si coinciden
     else:
         print("Test Vandermonde: ERROR") #no coinciden
@@ -212,7 +212,7 @@ def Test_derivative():
     else:
         print("Test Derivative interior: ERROR")
 
-    # Extremos: la adelantada y la atrasada fallan exactamente h (orden 1)
+    # Extremos: la adelantada y la atrasada (orden 1)
     error_inicio = dydx_resultado[0] - dydx_esperado[0]   # esperado +h
     error_final = dydx_resultado[-1] - dydx_esperado[-1]  # esperado -h
     if abs(error_inicio - h) < 1e-9 and abs(error_final + h) < 1e-9:
@@ -220,7 +220,7 @@ def Test_derivative():
     else:
         print("Test Derivative extremos: ERROR")
 
-    # Versión user: np.gradient debe dar lo mismo en malla uniforme
+    #np.gradient debe dar lo mismo en malla uniforme
     if norm(dydx_resultado - np.gradient(y, x)) < 1e-12:
         print("Test Derivative vs np.gradient: CORRECTO")
     else:
