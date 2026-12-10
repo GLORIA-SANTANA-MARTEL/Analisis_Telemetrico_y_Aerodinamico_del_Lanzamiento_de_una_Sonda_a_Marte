@@ -10,22 +10,21 @@ from numpy.linalg import cond
 
 #### Función de definición del pivote
 
-TOLERANCIA_PIVOTE = 1e-15  # [adimensional] pivote menor que esto => matriz singular
 
-def my_elegir_pivote(U, k):
+def my_elegir_pivote(U, k, tol=1e-15):
     # Devuelve la fila (entre k y N-1) que debe ocupar la posición k.
     # Pivoteo parcial: elige la fila con mayor valor absoluto en la columna k.
     # No modifica U. Lanza ValueError si todos los candidatos son ~0 (singular).
 
     candidatos = np.abs(U[k:, k])        # solo las filas k..N-1 de la columna k
     fila_relativa = np.argmax(candidatos)  # posición dentro del trozo [k:]
-    if candidatos[fila_relativa] < TOLERANCIA_PIVOTE:
+    if candidatos[fila_relativa] < tol:
         raise ValueError(f"Matriz singular: sin pivote válido en columna {k}")
     return k + fila_relativa             # índice en la matriz completa
 
 ### Gauss
 
-def my_Gauss(A, b):
+def my_Gauss(A, b, tol_pivote=1e-15):
     # Resuelve A·x = b por eliminación gaussiana con pivoteo parcial.
 
     # No modifica A ni b. Lanza ValueError si A es singular.
@@ -34,12 +33,12 @@ def my_Gauss(A, b):
     c = np.array(b, dtype=float)
     N = len(c)
 
-    if cond(A) > 1e12:
+    if cond(A) > tol_pivote:
         raise ValueError("Matriz mal condicionada")
 
     # Bucle justificado: el paso k usa la matriz ya transformada por el paso k-1
     for k in range(N):
-        fila_pivote = my_elegir_pivote(U, k)
+        fila_pivote = my_elegir_pivote(U, k, tol_pivote)
         if fila_pivote != k:
             U[[k, fila_pivote], :] = U[[fila_pivote, k], :]
             c[[k, fila_pivote]] = c[[fila_pivote, k]]
@@ -57,12 +56,12 @@ def my_Gauss(A, b):
 
 ### LU
 
-def my_LU(A, b):
+def my_LU(A, b, tol_pivote=1e-15):
     # Resuelve A·x = b por factorización LU propia (misma firma que antes)
-    L, U, orden = my_LU_factorizar(A)
+    L, U, orden = my_LU_factorizar(A, tol_pivote)
     return my_LU_resolver(L, U, orden, b)
 
-def my_LU_factorizar(A):
+def my_LU_factorizar(A, tol_pivote=1e-15):
     # Factoriza A en P·A = L·U con pivoteo parcial, sin modificar A.
     # Devuelve L (triangular inferior con unos en la diagonal), U (triangular superior) y orden, vector de enteros tal que A[orden] == L @ U.
     # Supone A cuadrada. Si es singular lanza ValueError.
@@ -72,12 +71,12 @@ def my_LU_factorizar(A):
     L = np.eye(N)                 # aquí se guardan los multiplicadores
     orden = np.arange(N)          # registra cómo se reordenan las filas
 
-    if cond(A) > 1e12:
+    if cond(A) > tol_pivote:
         raise ValueError("Matriz mal condicionada")
 
     # Bucle justificado: el paso k usa la matriz ya transformada por el paso k-1
     for k in range(N):
-        fila_pivote = my_elegir_pivote(U, k)
+        fila_pivote = my_elegir_pivote(U, k, tol_pivote)
         if fila_pivote != k:
             U[[k, fila_pivote], :] = U[[fila_pivote, k], :]
             orden[[k, fila_pivote]] = orden[[fila_pivote, k]]
@@ -223,6 +222,7 @@ def my_simpson(x,y):
     # Interpolación lineal entre los puntos conocidos
 
 def my_interpolante(x_datos, y_datos, x):
+    x = np.clip(x, x_datos[0], x_datos[-1])
 
     i= np.searchsorted(x_datos, x) - 1
     i = np.clip(i, 0, len(x_datos)-2)

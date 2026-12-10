@@ -84,8 +84,15 @@ def Test_iterative():
     print("\nScipy solution: x =", xscipy)
     print("Scipy Error =", xsol-xscipy)
 
-
-
+#TEST MATRIZ SINGULAR
+def Test_matriz_singular():
+    A = array([[1, 2], [2, 4]])  # segunda fila = 2 * primera => singular
+    b = array([1, 2])
+    try:
+        my_Gauss(A, b)
+        print("Test Matriz Singular: ERROR (no lanzó excepción)")
+    except ValueError:
+        print("Test Matriz Singular: CORRECTO")
 
 
 # 2. TEST REGRESION LINEAL
@@ -181,6 +188,15 @@ def Test_interpolante_atmosfera():
     else:
         print("Test Interpolante Atmosfera: ERROR")
 
+def Test_interpolante_fuera_de_rango():
+    altitudes = np.array([0, 5000, 10000])
+    densidades = np.array([1.225, 0.736, 0.413])
+    if my_interpolante(altitudes, densidades, 50000) == 0.413 and my_interpolante(altitudes, densidades, -100) == 1.225:
+        print("Test Interpolante fuera de rango: CORRECTO")
+    else:
+        print("Test Interpolante fuera de rango: ERROR")
+
+
 
 ## TEST DERIVACIÓN
 def Test_derivative():
@@ -257,6 +273,7 @@ if __name__ == "__main__":
     Test_integration()  
     Test_simpson()
     Test_interpolante_atmosfera()
+    Test_interpolante_fuera_de_rango()
     Test_derivative()
     Test_newton()
     Test_secante()
