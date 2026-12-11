@@ -103,11 +103,11 @@ def grafica_altitud(ax, tiempo, altitud, color):
 
 # 4. GRÁFICA DE DENSIDAD
 
-def grafica_densidad(ax, altitud, densidad, color):
+def grafica_densidad(ax, tiempo, densidad, color):
     ax.clear()
 
-    ax.plot(altitud, densidad, color=color, label="Densidad")
-    ax.fill_between(altitud, densidad, alpha=0.15)
+    ax.plot(tiempo, densidad, color=color, label="Densidad")
+    ax.fill_between(tiempo, densidad, alpha=0.15)
 
     ax.text(
         0.32, 0.65,
@@ -118,8 +118,8 @@ def grafica_densidad(ax, altitud, densidad, color):
         bbox=dict(boxstyle="round", facecolor="white", alpha=0.85)
     )
 
-    ax.set_title("Variación de la Densidad con la Altitud", fontsize=20)
-    ax.set_xlabel("Altitud [m]", fontsize=18)
+    ax.set_title("Variación de la Densidad con el Tiempo", fontsize=20)
+    ax.set_xlabel("Tiempo [s]", fontsize=18)
     ax.set_ylabel("Densidad [kg/m³]", fontsize=18)
 
     ax.grid(True)
@@ -278,7 +278,7 @@ def lanzar_dashboard():
 
         elif apartado == "Densidad":
             hay_alerta, color, texto = alerta_densidad(densidad)
-            grafica_densidad(ax, altitud, densidad, color)
+            grafica_densidad(ax, tiempo, densidad, color)
             mostrar_cartel_alerta(ax, hay_alerta, texto)
 
         elif apartado == "Aceleración":
