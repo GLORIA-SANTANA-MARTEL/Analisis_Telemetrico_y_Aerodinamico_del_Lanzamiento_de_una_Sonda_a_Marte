@@ -35,7 +35,7 @@ def alerta_densidad(densidades, densidad_fin_max=0.05):  # [kg/m^3] por encima, 
 
 
 # 5. Alerta de Aceleración Estructural
-def alerta_aceleracion(aceleraciones, aceleracion_max=35.0):  # [m/s^2] ≈ 3.2 g, límite estructural de la carga de pago
+def alerta_aceleracion(aceleraciones, aceleracion_max=35.0):  # [m/s^2] ≈ 3.6 g, límite estructural de la carga de pago
     hay_alerta = np.max(aceleraciones) > aceleracion_max
     color = "red" if hay_alerta else "green"
     # El pico real es ≈ 31 m/s² (< 35), por eso no salta la alerta con los datos del enunciado
