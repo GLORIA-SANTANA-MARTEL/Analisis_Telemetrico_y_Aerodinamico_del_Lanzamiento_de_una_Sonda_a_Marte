@@ -132,7 +132,7 @@ def grafica_aceleracion(ax, tiempo, aceleracion, color):
 
     ax.plot(tiempo, aceleracion, color=color, label="Aceleración")
     ax.axhline(0, linestyle="--", color="blue", label="Aceleración nula")
-
+    
     i = argmax(aceleracion)
     ax.plot(tiempo[i], aceleracion[i], "o", color="deeppink", label="Máxima aceleración")
     # g = 9.81 m/s²     
