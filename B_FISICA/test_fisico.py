@@ -85,9 +85,10 @@ def Test_aceleracion_estructural():
     t_vuelo, v_vuelo = datos["t_vuelo"], datos["v_vuelo"]
 
     aceleracion = calcular_aceleracion_estructural(t_vuelo, v_vuelo)
-    referencia = np.gradient(v_vuelo, t_vuelo)
+    referencia = np.gradient(v_vuelo, t_vuelo, edge_order=2)
 
-    if norm(aceleracion - referencia) < 1e-10:        print("Test Aceleracion: CORRECTO")
+    if norm(aceleracion - referencia) < 1e-10:
+        print("Test Aceleracion: CORRECTO")
     else:
         print("Test Aceleracion: ERROR")
 

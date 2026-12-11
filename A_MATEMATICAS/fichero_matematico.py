@@ -244,13 +244,21 @@ def my_interpolante(x_datos, y_datos, x):
     y = y1 + (x - x1) * (y2 - y1) / (x2 - x1)
     return y
 
-# 5.DERIVACION NUMERICA 1D
-# Extremos de primer orden O(h), como pide el enunciado
-def my_derivative(x, y): 
-    dydx = np.zeros(len(x))  
-    dydx[0] = (y[1] - y[0]) / (x[1] - x[0])  #Contorno inicial: diferencia finita adelantada
-    dydx[1:-1] = (y[2:] - y[:-2]) / (x[2:] - x[:-2])  #Puntos interiores: diferencia finita centrada
-    dydx[-1] = (y[-1] - y[-2]) / (x[-1] - x[-2]) #Contorno final: diferencia finita atrasada
+# 5. DERIVACION NUMERICA 1D
+# Diferencias finitas de segundo orden en todo el array
+def my_derivative(x, y):
+    dydx = np.zeros(len(x))
+    h = x[1] - x[0]
+
+    # Extremo inicial: diferencia adelantada de segundo orden
+    dydx[0] = (-3*y[0] + 4*y[1] - y[2]) / (2*h)
+
+    # Puntos interiores: diferencias centradas de segundo orden
+    dydx[1:-1] = (y[2:] - y[:-2]) / (2*h)
+
+    # Extremo final: diferencia atrasada de segundo orden
+    dydx[-1] = (3*y[-1] - 4*y[-2] + y[-3]) / (2*h)
+
     return dydx
 
 

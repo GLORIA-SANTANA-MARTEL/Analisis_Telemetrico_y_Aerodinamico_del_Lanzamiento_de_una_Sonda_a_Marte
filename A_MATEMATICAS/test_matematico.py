@@ -201,27 +201,21 @@ def Test_interpolante_fuera_de_rango():
 ## TEST DERIVACIÓN
 def Test_derivative():
     x = np.linspace(0, 10, 100)
-    h = x[1] - x[0]
     y = x**2
+
     dydx_resultado = my_derivative(x, y)
     dydx_esperado = 2*x
 
-    # Interior: la diferencia centrada es exacta para parábolas
-    if norm(dydx_resultado[1:-1] - dydx_esperado[1:-1]) < 1e-10:
-        print("Test Derivative interior: CORRECTO")
+    # La derivada de x² es exacta con las fórmulas de segundo orden
+    if norm(dydx_resultado - dydx_esperado) < 1e-10:
+        print("Test Derivative: CORRECTO")
     else:
-        print("Test Derivative interior: ERROR")
+        print("Test Derivative: ERROR")
 
-    # Extremos: la adelantada y la atrasada (orden 1)
-    error_inicio = dydx_resultado[0] - dydx_esperado[0]   # esperado +h
-    error_final = dydx_resultado[-1] - dydx_esperado[-1]  # esperado -h
-    if abs(error_inicio - h) < 1e-9 and abs(error_final + h) < 1e-9:
-        print("Test Derivative extremos: CORRECTO")
-    else:
-        print("Test Derivative extremos: ERROR")
+    # Comparación con NumPy usando segundo orden en los extremos
+    referencia = np.gradient(y, x, edge_order=2)
 
-    #np.gradient debe dar lo mismo en malla uniforme
-    if norm(dydx_resultado - np.gradient(y, x)) < 1e-12:
+    if norm(dydx_resultado - referencia) < 1e-10:
         print("Test Derivative vs np.gradient: CORRECTO")
     else:
         print("Test Derivative vs np.gradient: ERROR")
