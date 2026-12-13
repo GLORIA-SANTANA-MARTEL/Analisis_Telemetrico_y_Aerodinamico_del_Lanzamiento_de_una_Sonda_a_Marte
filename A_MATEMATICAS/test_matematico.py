@@ -255,8 +255,6 @@ def Test_bisection():
     else:
         print("Test Bisection: ERROR")
 
-
-
 # EJECUCION
 if __name__ == "__main__":
     Test_direct()

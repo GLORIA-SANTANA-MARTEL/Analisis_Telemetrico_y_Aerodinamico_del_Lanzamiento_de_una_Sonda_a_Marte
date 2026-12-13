@@ -13,7 +13,7 @@ from B_FISICA.fichero_fisico import (
     calcular_instante_critico,
     perfil_velocidad
 )
-
+from A_MATEMATICAS.fichero_matematico import my_simpson
 
 ## TEST BALANCE DE MASAS DE PROPELENTE
 def Test_balance_masas():
@@ -104,6 +104,14 @@ def Test_instante_critico():
     else:
         print("Test Instante Critico: ERROR")
 
+## TEST ALTITUD CON SIMPSON
+def Test_altitud_simpson():
+    datos = datos_de_partida()
+    altitud_final = reconstruir_trayectoria_altitud(datos["t_vuelo"], datos["v_vuelo"])[-1]
+    if abs(my_simpson(datos["t_vuelo"], datos["v_vuelo"]) - altitud_final) < 1e-6:
+        print("Test Altitud Simpson: CORRECTO")
+    else:
+        print("Test Altitud Simpson: ERROR")
 
 ## EJECUCION
 if __name__ == "__main__":
@@ -113,3 +121,4 @@ if __name__ == "__main__":
     Test_densidad_atmosferica()
     Test_aceleracion_estructural()
     Test_instante_critico()
+    Test_altitud_simpson()

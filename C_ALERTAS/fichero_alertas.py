@@ -14,7 +14,7 @@ def alerta_masas(masas, masa_min=12000.0):  # [kg] reserva mínima por tanque (�
 
 
 # 2. Alerta de Calibración del Sensor
-def alerta_calibracion(presiones, presion_max=120.0):  # [kPa] límite del rango de calibración del sensor (la calibración llega a ≈ 101 kPa)
+def alerta_calibracion(presiones, presion_max=120.0): # [kPa] margen de seguridad ≈ 18 % sobre el máximo calibrado (101 kPa)
     hay_alerta = np.max(presiones) > presion_max
     color = "red" if hay_alerta else "green"
     return hay_alerta, color, "¡ALERTA! Presión fuera de rango"
@@ -35,12 +35,11 @@ def alerta_densidad(densidades, densidad_fin_max=0.05):  # [kg/m^3] por encima, 
 
 
 # 5. Alerta de Aceleración Estructural
-def alerta_aceleracion(aceleraciones, aceleracion_max=35.0):  # [m/s^2] ≈ 3.2 g, límite estructural de la carga de pago
+def alerta_aceleracion(aceleraciones, aceleracion_max=35.0):  # [m/s^2] ≈ 3.6 g, límite estructural de la carga de pago
     hay_alerta = np.max(aceleraciones) > aceleracion_max
     color = "red" if hay_alerta else "green"
-    # El pico real es ≈ 31.24 m/s² (< 35), por eso no salta la alerta con los datos del enunciado
+    # El pico real es ≈ 31.24 m/s² (≈ 3.2 g, < 35), por eso no salta la alerta con los datos del enunciado   
     return hay_alerta, color, f"¡ALERTA! Aceleración superior a {aceleracion_max:.0f} m/s²"
-
 
 # 6. Alerta de Instante Crítico (Slider)
 def alerta_instante_critico(t_critico, tiempo_max_target=45.0):  # [s] retraso máximo aceptable para alcanzar la velocidad diana
