@@ -112,7 +112,7 @@ def my_LU_resolver(L, U, orden, b):
 
 ### Jacobi
 
-def my_Jacobi(A,b,tol=1e-10, max_iter=100): 
+def my_Jacobi(A,b,tol=1e-8, max_iter=100): 
     A = np.array(A, dtype=float)
     b = np.array(b, dtype=float)
     D = np.diag(A)                    
@@ -131,7 +131,7 @@ def my_Jacobi(A,b,tol=1e-10, max_iter=100):
 
 
 ### Gauss Seidel
-def my_GaussSeidel(A, b, tol=1e-10, max_iter=100):
+def my_GaussSeidel(A, b, tol=1e-8, max_iter=100):
     # Igual que Jacobi, pero cada incógnita usa los valores YA actualizados en esta vuelta.
     A = np.array(A, dtype=float)
     b = np.array(b, dtype=float)
